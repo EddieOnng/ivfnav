@@ -1,0 +1,49 @@
+# ivfnav.com — robots.txt
+# Search crawlers (these build AI answer indexes — must be allowed)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Training crawlers (allowed so future model versions can learn the brand)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# User-triggered fetchers — allow (most ignore robots.txt anyway)
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Default: allow all well-behaved crawlers
+User-agent: *
+Allow: /
+Disallow: /assets/js/
+
+Sitemap: https://ivfnav.com/sitemap.xml

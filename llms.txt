@@ -1,0 +1,33 @@
+# ivfnav
+
+> An independent navigation and consultation platform for fertility treatments abroad. We help families compare verified IVF clinics, understand treatment options, and connect with a dedicated Chinese-speaking advisor for a free initial consultation. Content is available in Simplified Chinese and English.
+
+## Key facts
+
+- Coverage: fertility clinics in the United States, Thailand, Japan and Malaysia.
+- Treatments covered: IVF, egg and embryo freezing, preimplantation genetic testing (PGT), third-party reproduction.
+- Consultation: free initial one-on-one assessment; advisors typically reply within 2–4 hours on working days.
+- Languages: Chinese and English support throughout.
+- Contact: hello@ivfnav.com
+- Website: https://ivfnav.com
+
+## Pages
+
+- [Home](https://ivfnav.com/): overview of the platform and services.
+- [Clinic directory](https://ivfnav.com/clinics/): filter fertility clinics by country and treatment, with location, ratings and pregnancy rates.
+- [Treatment guide](https://ivfnav.com/services/): IVF, egg/embryo freezing, PGT and third-party reproduction explained by eligibility, process, timeline and cost.
+- [FAQ](https://ivfnav.com/faq/): answers about free consultation, covered countries, costs, success rates and privacy.
+- [About us](https://ivfnav.com/about/): our mission, verification standards and consultant team.
+- [Contact](https://ivfnav.com/contact/): email, WhatsApp, WeChat, LINE and Telegram channels plus the consultation form.
+- [Privacy policy](https://ivfnav.com/privacy/): how personal information is handled.
+
+## English version
+
+- [Home (EN)](https://ivfnav.com/en/)
+- [Clinic directory (EN)](https://ivfnav.com/en/clinics/)
+- [Treatment guide (EN)](https://ivfnav.com/en/services/)
+- [FAQ (EN)](https://ivfnav.com/en/faq/)
+- [About (EN)](https://ivfnav.com/en/about/)
+- [Contact (EN)](https://ivfnav.com/en/contact/)
+
+Note: clinic listings shown on the site are sample data for demonstration and do not represent real institutions.
