@@ -18,6 +18,7 @@ const CONTENT = {
       clinics: '诊所导航',
       services: '治疗方案',
       about: '关于我们',
+      stories: '用户故事',
       faq: '常见问题',
       contact: '联系我们',
       cta: '免费获取方案',
@@ -49,7 +50,7 @@ const CONTENT = {
     },
     stats: [
       { value: '120+', label: '合作生殖中心' },
-      { value: '8', label: '国家与地区' },
+      { value: '10', label: '国家与地区' },
       { value: '24h', label: '顾问快速响应' },
       { value: '4.9', label: '客户满意度 / 5' }
     ],
@@ -107,11 +108,31 @@ const CONTENT = {
     testimonials: {
       eyebrow: '真实声音',
       title: '他们的故事，也是我们的动力',
+      more: '查看全部故事',
       items: [
         { quote: '顾问把几个国家的方案放在一起讲得很清楚，我们终于知道该从哪里开始。', name: 'L 女士', detail: '美国 IVF 咨询 · 2025' },
         { quote: '所有流程都有人跟进，语言完全不是问题，心里踏实了很多。', name: 'W 先生', detail: '泰国治疗陪伴 · 2025' },
         { quote: '信息保密做得很到位，沟通非常耐心，推荐给了朋友。', name: 'Z 女士', detail: '冻卵方案咨询 · 2026' }
       ]
+    },
+    stories: {
+      eyebrow: '真实声音',
+      title: '他们的故事，也是我们的动力',
+      subtitle: '每一段旅程都不相同，但把信息讲清楚、把流程拆明白、全程有人陪伴，是我们希望送给每个家庭的共同体验。',
+      note: '以下故事为展示用示例，正式上线前请替换为经授权的真实用户反馈。',
+      introTitle: '为什么我们如此重视每一段故事',
+      intro: [
+        '在辅助生殖的路上，家庭面对的往往不只是医学问题，还有信息不对称、语言障碍，以及一次次等待中的不确定。',
+        '我们把这些真实需求放在设计服务的第一位：把方案讲清楚，把问题问明白，让每一步都有据可依、有人回应。'
+      ],
+      items: [
+        { name: 'L 女士', detail: '美国 IVF 咨询 · 2025', tag: '方案对比', title: '从"不知道从哪开始"，到心里有了方向', quote: '顾问把几个国家的方案放在一起讲得很清楚，我们终于知道该从哪里开始。', body: '最初我们面对的是一堆看不懂的术语和彼此矛盾的说法。顾问没有急着推荐，而是先了解我们的检查结果、预算和时间，再把几个国家的差异逐条摆出来。那次沟通之后，我们第一次觉得这件事是可以一步步规划的。' },
+        { name: 'W 先生', detail: '泰国治疗陪伴 · 2025', tag: '全程陪同', title: '语言不再是障碍，流程有人跟进', quote: '所有流程都有人跟进，语言完全不是问题，心里踏实了很多。', body: '从预约、出发到就诊，每个环节都有人提醒我们下一步该做什么。遇到临时变动时，顾问也第一时间帮忙沟通协调。对我们来说，最宝贵的其实不是某一条信息，而是"随时能找到人"的确定感。' },
+        { name: 'Z 女士', detail: '冻卵方案咨询 · 2026', tag: '隐私保护', title: '被认真倾听，也被妥善保护', quote: '信息保密做得很到位，沟通非常耐心，推荐给了朋友。', body: '我问的问题很细，也反复改过几次决定，顾问始终耐心回应，从未催促。整个过程中个人信息只用于必要的沟通，没有向任何第三方透露。这种被尊重的感觉，让我愿意把 ivfnav 推荐给有同样困扰的朋友。' }
+      ],
+      ctaTitle: '下一段故事，可以从一次沟通开始',
+      ctaText: '无论您处在哪个阶段，第一次咨询都是免费的。',
+      ctaPrimary: '免费预约咨询'
     },
     faqPreview: {
       eyebrow: '常见问题',
@@ -120,7 +141,7 @@ const CONTENT = {
       items: [
         { q: '初步咨询是免费的吗？', a: '是的，初步咨询完全免费。顾问会根据您的情况提供基础建议，只有在您决定进一步服务时才会涉及相关费用。' },
         { q: '提交信息后多久会收到回复？', a: '工作日提交的咨询通常在 2–4 小时内回复；非工作日则会在下一个工作日上午回复。紧急需求可直接通过即时通讯联系我们。' },
-        { q: '你们覆盖哪些国家？', a: '目前覆盖美国、泰国、日本、马来西亚等热门目的地，并持续拓展更多合规优质的生殖中心。' },
+        { q: '你们覆盖哪些国家？', a: '目前覆盖美国、泰国、日本、马来西亚、俄罗斯、格鲁吉亚、吉尔吉斯斯坦、哥伦比亚、墨西哥、中国台湾地区，并持续拓展更多合规优质的生殖中心。具体可前往诊所导航查看。' },
         { q: '我的个人信息安全吗？', a: '我们严格遵守隐私政策，您的信息仅用于咨询对接，不会出售或泄露给第三方。' }
       ]
     },
@@ -133,7 +154,7 @@ const CONTENT = {
     footer: {
       tagline: '清晰、可信、有温度的辅助生殖信息导航。',
       columns: [
-        { title: '探索', links: [{ t: '诊所导航', h: '/clinics' }, { t: '治疗方案', h: '/services' }, { t: '关于我们', h: '/about' }] },
+        { title: '探索', links: [{ t: '诊所导航', h: '/clinics' }, { t: '治疗方案', h: '/services' }, { t: '关于我们', h: '/about' }, { t: '用户故事', h: '/stories' }] },
         { title: '支持', links: [{ t: '常见问题', h: '/faq' }, { t: '联系我们', h: '/contact' }, { t: '隐私政策', h: '/privacy' }] }
       ],
       contactTitle: '联系顾问',
@@ -159,14 +180,14 @@ const CONTENT = {
     servicesPage: {
       eyebrow: '治疗方案',
       title: '把复杂的选项，讲成听得懂的话',
-      subtitle: '每一项方案都从适用情况、流程、时间与费用维度展开，帮助您与医生沟通时更有准备。',
+      subtitle: '每一项方案都从适用情况、流程、时间与费用维度展开，帮助您与医生沟通时更有准备，还可帮您预约医生远程沟通。',
       detailButton: '咨询该方案',
       includes: '您可以获得',
       faqTitle: '关于治疗方案的常见疑问',
       items: [
         { icon: 'sparkles', title: '试管婴儿IVF', desc: '梳理从检查、促排卵、取卵、受精到胚胎移植的完整路径，并解释不同方案的取舍，可帮您预约医生远程沟通。', points: ['个体化方案对比', '时间线与用药说明', '费用区间与影响因素', '风险与成功率说明'] },
         { icon: 'snow', title: '冻卵与冻胚', desc: '帮助评估生育力保存的时机与适用地区，理解保存期限、法律限制与后续使用流程。', points: ['生育力评估要点', '不同地区法规对比', '保存流程与费用', '未来使用说明'] },
-        { icon: 'dna', title: '基因筛查 PGT', desc: '解释胚胎植入前遗传学检测的适应证、取样流程与报告含义，辅助您与遗传顾问沟通。', points: ['适用情况说明', 'PGT-A / PGT-M 区别', '检测流程与周期', '报告解读要点'] },
+        { icon: 'dna', title: '基因筛查 PGT-A / PGT-M / PGT-SR', desc: '解释胚胎植入前遗传学检测的适应证、取样流程与报告含义，辅助您与遗传顾问沟通。PGT-A 筛查染色体数目异常，PGT-M 针对单基因遗传病，PGT-SR 针对染色体结构异常。', points: ['适用情况说明', 'PGT-A 染色体数目', 'PGT-M 单基因病', 'PGT-SR 结构异常', '检测流程与周期', '报告解读要点'] },
         { icon: 'heart', title: '第三方辅助生殖', desc: '在合法合规的前提下，提供地区法规概览与流程信息，尊重不同家庭的构建路径。', points: ['地区法规概览', '合规机构信息', '流程与时间预期', '心理与法律支持'] }
       ],
       faq: [
@@ -191,16 +212,25 @@ const CONTENT = {
         { icon: 'heart', title: '沟通有温度', desc: '尊重每个家庭的节奏与隐私，耐心回答每一个问题。' }
       ],
       teamTitle: '顾问团队（示例）',
-      teamSubtitle: '以下为展示用的人物占位信息，后续可替换为真实团队成员。',
+      teamSubtitle: '以下为展示用的人物占位信息，资质身份与服务时间后续可替换为真实团队成员资料。',
       team: [
-        { name: '陈顾问', role: '资深生殖顾问', desc: '8 年海外辅助生殖咨询经验，擅长美国与泰国方案规划。' },
-        { name: '林顾问', role: '中文服务专员', desc: '全程陪同沟通与预约，熟悉日本、马来西亚就诊流程。' },
-        { name: '李顾问', role: '方案评估顾问', desc: '专注检查结果解读与治疗路径对比，耐心细致。' }
+        { name: '陈顾问', role: '资深生殖顾问', credential: 'XX 医学院毕业 · XX 生殖科医生从业 8 年', desc: '8 年海外辅助生殖咨询经验，擅长美国与泰国方案规划。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' },
+        { name: '林顾问', role: '中文服务专员', credential: 'XX 医学院毕业 · XX 生殖科医生从业 6 年', desc: '全程陪同沟通与预约，熟悉日本、马来西亚就诊流程。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' },
+        { name: '李顾问', role: '方案评估顾问', credential: 'XX 医学院毕业 · XX 生殖科医生从业 7 年', desc: '专注检查结果解读与治疗路径对比，耐心细致。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' }
       ],
+      consultService: {
+        title: '顾问服务时间与联系方式',
+        workday: '工作日 9:00–20:00（GMT+8）',
+        holiday: '节假日 10:00–18:00（GMT+8）',
+        response: '工作日提交的咨询通常在 2–4 小时内回复；非工作日提交的咨询会在下一个工作日上午回复。',
+        urgent: '紧急需求可直接通过 WhatsApp 或微信联系我们。',
+        channels: '邮箱 hello@ivfnav.com · WhatsApp / 微信 / LINE / Telegram',
+        note: '以上顾问身份、资质与服务时间为展示示例，正式上线前请替换为真实、可核验的信息。'
+      },
       numberTitle: '用数字说话',
       numbers: [
         { value: '120+', label: '合作机构' },
-        { value: '8', label: '覆盖国家' },
+        { value: '10', label: '覆盖国家' },
         { value: '3,000+', label: '累计咨询家庭' },
         { value: '4.9', label: '平均评分' }
       ]
@@ -257,7 +287,7 @@ const CONTENT = {
           { q: '咨询后会立刻推荐诊所吗？', a: '不会。顾问会先充分了解您的情况，再整理可比较的选项，并说明各方案的差异、费用与时间预期，最终以医生的临床建议为准。' }
         ]},
         { title: '方案与费用', items: [
-          { q: '你们能提供哪些国家的诊所信息？', a: '目前覆盖美国、泰国、日本、马来西亚等国家，并持续拓展更多合规优质的生殖中心。具体可前往诊所导航查看。' },
+          { q: '你们能提供哪些国家的诊所信息？', a: '目前覆盖美国、泰国、日本、马来西亚、俄罗斯、格鲁吉亚、吉尔吉斯斯坦、哥伦比亚、墨西哥、中国台湾地区，并持续拓展更多合规优质的生殖中心。具体可前往诊所导航查看。' },
           { q: '治疗费用大概是多少？', a: '不同国家、诊所和方案差异较大。顾问会提供大致区间与影响因素，具体报价以机构确认为准。' },
           { q: '成功率数据怎么看？', a: '成功率受年龄、病因、方案等多种因素影响，不同机构的统计口径也可能不同。我们会帮您理解数据背后的含义，而不是只看一个数字。' },
           { q: '是否提供分期或金融方案？', a: '部分地区与机构提供分期或第三方金融方案，顾问会说明可用选项与申请条件。' }
@@ -308,6 +338,7 @@ const CONTENT = {
       clinics: 'Clinic Directory',
       services: 'Treatments',
       about: 'About Us',
+      stories: 'Stories',
       faq: 'FAQ',
       contact: 'Contact',
       cta: 'Get a Free Plan',
@@ -339,7 +370,7 @@ const CONTENT = {
     },
     stats: [
       { value: '120+', label: 'Partner clinics' },
-      { value: '8', label: 'Countries & regions' },
+      { value: '10', label: 'Countries & regions' },
       { value: '24h', label: 'Consultant response' },
       { value: '4.9', label: 'Client rating / 5' }
     ],
@@ -397,11 +428,31 @@ const CONTENT = {
     testimonials: {
       eyebrow: 'Real voices',
       title: 'Their stories drive us forward',
+      more: 'Read all stories',
       items: [
         { quote: 'The consultant laid out options across countries so clearly. We finally knew where to start.', name: 'Ms. L', detail: 'US IVF consultation · 2025' },
         { quote: 'Someone followed up on every step. Language was never an issue and we felt much more at ease.', name: 'Mr. W', detail: 'Thailand treatment support · 2025' },
         { quote: 'Our privacy was respected and every question was answered patiently. We recommended them to friends.', name: 'Ms. Z', detail: 'Egg freezing consultation · 2026' }
       ]
+    },
+    stories: {
+      eyebrow: 'Real voices',
+      title: 'Their stories drive us forward',
+      subtitle: 'Every journey is different, but clear information, broken-down processes and someone by your side are the experience we want for every family.',
+      note: 'The stories below are samples for demonstration. Replace them with authorized real feedback before launch.',
+      introTitle: 'Why every story matters to us',
+      intro: [
+        'On the path to parenthood, families face more than medical questions — information gaps, language barriers and the uncertainty of waiting.',
+        'We put those real needs first when designing our service: explain the options clearly, ask the right questions, and make every step traceable and answered.'
+      ],
+      items: [
+        { name: 'Ms. L', detail: 'US IVF consultation · 2025', tag: 'Comparing options', title: 'From “where do we even start” to a clear direction', quote: 'The consultant laid out options across countries so clearly. We finally knew where to start.', body: 'At first we were faced with jargon we didn’t understand and contradictory advice. Instead of pushing a recommendation, the consultant first learned about our results, budget and timeline, then laid out the differences between countries one by one. For the first time, we felt this was something we could plan step by step.' },
+        { name: 'Mr. W', detail: 'Thailand treatment support · 2025', tag: 'Full support', title: 'Language was never a barrier, and every step was followed up', quote: 'Someone followed up on every step. Language was never an issue and we felt much more at ease.', body: 'From booking and travel to appointments, someone reminded us of every next step. When plans changed at short notice, the consultant helped communicate and coordinate right away. What mattered most wasn’t any single piece of information — it was knowing there was always someone we could reach.' },
+        { name: 'Ms. Z', detail: 'Egg freezing consultation · 2026', tag: 'Privacy', title: 'Heard patiently, and protected properly', quote: 'Our privacy was respected and every question was answered patiently. We recommended them to friends.', body: 'I asked very detailed questions and changed my mind several times. The consultant always responded patiently and never rushed me. My information was used only for necessary communication and never shared with third parties. That sense of respect is why I recommend ivfnav to friends facing the same questions.' }
+      ],
+      ctaTitle: 'Your story can start with one conversation',
+      ctaText: 'Wherever you are in the process, the first consultation is free.',
+      ctaPrimary: 'Book a free consultation'
     },
     faqPreview: {
       eyebrow: 'FAQ',
@@ -410,7 +461,7 @@ const CONTENT = {
       items: [
         { q: 'Is the initial consultation free?', a: 'Yes, completely free. Your consultant offers general guidance based on your situation. Fees only apply if you choose to move forward with a service.' },
         { q: 'How soon will I hear back?', a: 'Usually within 2–4 hours on working days, or the next working morning for weekend inquiries. For urgent needs, reach us on instant messaging.' },
-        { q: 'Which countries do you cover?', a: 'The United States, Thailand, Japan, Malaysia and more. We continue to add vetted clinics in other regions.' },
+        { q: 'Which countries do you cover?', a: 'The United States, Thailand, Japan, Malaysia, Russia, Georgia, Kyrgyzstan, Colombia, Mexico and the Taiwan region of China. We continue to add more compliant, quality fertility centers. See the clinic directory for details.' },
         { q: 'Is my personal information safe?', a: 'Yes. We follow a strict privacy policy and never sell or disclose your information to third parties.' }
       ]
     },
@@ -423,7 +474,7 @@ const CONTENT = {
     footer: {
       tagline: 'Clear, trusted and human guidance for fertility care abroad.',
       columns: [
-        { title: 'Explore', links: [{ t: 'Clinic Directory', h: '/clinics' }, { t: 'Treatments', h: '/services' }, { t: 'About Us', h: '/about' }] },
+        { title: 'Explore', links: [{ t: 'Clinic Directory', h: '/clinics' }, { t: 'Treatments', h: '/services' }, { t: 'About Us', h: '/about' }, { t: 'Stories', h: '/stories' }] },
         { title: 'Support', links: [{ t: 'FAQ', h: '/faq' }, { t: 'Contact', h: '/contact' }, { t: 'Privacy Policy', h: '/privacy' }] }
       ],
       contactTitle: 'Talk to a consultant',
@@ -449,14 +500,14 @@ const CONTENT = {
     servicesPage: {
       eyebrow: 'Treatments',
       title: 'Making complex options easy to understand',
-      subtitle: 'Each treatment is explained through eligibility, process, timeline and cost, so you can talk to your doctor with confidence.',
+      subtitle: 'Each treatment is explained through eligibility, process, timeline and cost, so you can talk to your doctor with confidence — we can also arrange a remote consultation with a doctor for you.',
       detailButton: 'Ask about this treatment',
       includes: 'What you get',
       faqTitle: 'Common questions about treatment options',
       items: [
         { icon: 'sparkles', title: 'IVF', desc: 'A complete view of testing, stimulation, retrieval, fertilization and transfer, with trade-offs explained.', points: ['Personalized plan comparison', 'Timeline & medication guidance', 'Cost ranges & factors', 'Risks & success rates'] },
         { icon: 'snow', title: 'Egg & Embryo Freezing', desc: 'Understand when to preserve fertility, where it is allowed, and how storage and later use work.', points: ['Fertility assessment basics', 'Regulations by destination', 'Storage process & costs', 'Future use guidance'] },
-        { icon: 'dna', title: 'Genetic Testing (PGT)', desc: 'Who PGT is for, how biopsies work, and what the report means for your decisions.', points: ['Eligibility explained', 'PGT-A vs PGT-M', 'Testing workflow', 'Reading your report'] },
+        { icon: 'dna', title: 'Genetic Testing: PGT-A / PGT-M / PGT-SR', desc: 'Who PGT is for, how biopsies work, and what the report means for your decisions. PGT-A screens for chromosome number abnormalities, PGT-M for single-gene disorders, and PGT-SR for chromosome structural rearrangements.', points: ['Eligibility explained', 'PGT-A: chromosome number', 'PGT-M: single-gene disorders', 'PGT-SR: structural rearrangements', 'Testing workflow', 'Reading your report'] },
         { icon: 'heart', title: 'Third-Party Reproduction', desc: 'Legal overview and process information within compliant frameworks, respecting every path to parenthood.', points: ['Legal overview by region', 'Compliant clinic information', 'Timeline expectations', 'Emotional & legal support'] }
       ],
       faq: [
@@ -481,16 +532,25 @@ const CONTENT = {
         { icon: 'heart', title: 'Human communication', desc: 'We respect your pace and privacy, and answer every question patiently.' }
       ],
       teamTitle: 'Our consultants (sample)',
-      teamSubtitle: 'Placeholder profiles for demonstration. Replace with real team members later.',
+      teamSubtitle: 'Placeholder profiles for demonstration. Credentials and service hours can be replaced with real team details.',
       team: [
-        { name: 'Ms. Chen', role: 'Senior Fertility Consultant', desc: '8 years of experience, specializing in US and Thailand treatment planning.' },
-        { name: 'Ms. Lin', role: 'Chinese-language Coordinator', desc: 'Supports communication and bookings, familiar with Japan and Malaysia.' },
-        { name: 'Mr. Li', role: 'Treatment Assessment Consultant', desc: 'Focuses on result interpretation and treatment path comparison.' }
+        { name: 'Ms. Chen', role: 'Senior Fertility Consultant', credential: 'XX Medical School graduate · XX years as a reproductive medicine physician', desc: '8 years of experience, specializing in US and Thailand treatment planning.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' },
+        { name: 'Ms. Lin', role: 'Chinese-language Coordinator', credential: 'XX Medical School graduate · XX years as a reproductive medicine physician', desc: 'Supports communication and bookings, familiar with Japan and Malaysia.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' },
+        { name: 'Mr. Li', role: 'Treatment Assessment Consultant', credential: 'XX Medical School graduate · XX years as a reproductive medicine physician', desc: 'Focuses on result interpretation and treatment path comparison.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' }
       ],
+      consultService: {
+        title: 'Consultant service hours & contact',
+        workday: 'Mon–Fri 9:00–20:00 (GMT+8)',
+        holiday: 'Holidays 10:00–18:00 (GMT+8)',
+        response: 'Inquiries sent on working days are usually replied to within 2–4 hours; weekend inquiries are answered the next working morning.',
+        urgent: 'For urgent needs, contact us directly via WhatsApp or WeChat.',
+        channels: 'Email hello@ivfnav.com · WhatsApp / WeChat / LINE / Telegram',
+        note: 'The consultant identities, credentials and service hours above are samples. Replace them with real, verifiable information before launch.'
+      },
       numberTitle: 'By the numbers',
       numbers: [
         { value: '120+', label: 'Partner clinics' },
-        { value: '8', label: 'Countries' },
+        { value: '10', label: 'Countries' },
         { value: '3,000+', label: 'Families supported' },
         { value: '4.9', label: 'Average rating' }
       ]
@@ -547,7 +607,7 @@ const CONTENT = {
           { q: 'Will I be recommended a clinic right away?', a: 'No. We first learn about your situation, then put together comparable options with clear differences, costs and timelines. Final decisions follow your doctor’s advice.' }
         ]},
         { title: 'Treatments & costs', items: [
-          { q: 'Which countries do you cover?', a: 'The United States, Thailand, Japan, Malaysia and more. See the clinic directory for current listings.' },
+          { q: 'Which countries do you cover?', a: 'The United States, Thailand, Japan, Malaysia, Russia, Georgia, Kyrgyzstan, Colombia, Mexico and the Taiwan region of China. We continue to add more compliant, quality fertility centers. See the clinic directory for details.' },
           { q: 'What does treatment cost?', a: 'It varies widely by country, clinic and plan. Consultants provide rough ranges and influencing factors; the final quote is confirmed by the clinic.' },
           { q: 'How should I read success rates?', a: 'Outcomes depend on age, diagnosis and protocol, and clinics may count them differently. We help you understand what the numbers mean beyond the headline figure.' },
           { q: 'Are payment plans available?', a: 'Some regions and clinics offer installments or third-party financing. Your consultant can explain available options and eligibility.' }
@@ -598,6 +658,7 @@ const CONTENT = {
       clinics: 'Directorio de clínicas',
       services: 'Tratamientos',
       about: 'Sobre nosotros',
+      stories: 'Historias',
       faq: 'Preguntas frecuentes',
       contact: 'Contacto',
       cta: 'Obtén un plan gratis',
@@ -687,11 +748,31 @@ const CONTENT = {
     testimonials: {
       eyebrow: 'Voces reales',
       title: 'Sus historias nos impulsan',
+      more: 'Leer todas las historias',
       items: [
         { quote: 'El asesor presentó las opciones de varios países con mucha claridad. Por fin supimos por dónde empezar.', name: 'Sra. L', detail: 'Consulta de FIV en EE. UU. · 2025' },
         { quote: 'Alguien hizo seguimiento de cada paso. El idioma nunca fue un problema y nos sentimos mucho más tranquilos.', name: 'Sr. W', detail: 'Acompañamiento en Tailandia · 2025' },
         { quote: 'Respetaron nuestra privacidad y respondieron cada pregunta con paciencia. Lo recomendamos a amigos.', name: 'Sra. Z', detail: 'Consulta de crioconservación · 2026' }
       ]
+    },
+    stories: {
+      eyebrow: 'Voces reales',
+      title: 'Sus historias nos impulsan',
+      subtitle: 'Cada camino es distinto, pero la información clara, los procesos explicados paso a paso y alguien que te acompañe son la experiencia que queremos ofrecer a cada familia.',
+      note: 'Las historias siguientes son ejemplos de demostración. Sustitúyelas por testimonios reales autorizados antes del lanzamiento.',
+      introTitle: 'Por qué nos importa cada historia',
+      intro: [
+        'En el camino hacia la maternidad, las familias se enfrentan no solo a cuestiones médicas, sino también a la falta de información, las barreras lingüísticas y la incertidumbre de la espera.',
+        'Ponemos esas necesidades reales en el centro de nuestro servicio: explicar las opciones con claridad, hacer las preguntas adecuadas y que cada paso sea comprensible y tenga respuesta.'
+      ],
+      items: [
+        { name: 'Sra. L', detail: 'Consulta de FIV en EE. UU. · 2025', tag: 'Comparar opciones', title: 'De “no sabemos por dónde empezar” a tener una dirección clara', quote: 'El asesor presentó las opciones de varios países con mucha claridad. Por fin supimos por dónde empezar.', body: 'Al principio nos enfrentamos a términos que no entendíamos y a consejos contradictorios. En lugar de recomendarnos algo de inmediato, el asesor primero conoció nuestros resultados, presupuesto y plazos, y luego explicó las diferencias entre países punto por punto. Después de esa conversación, por primera vez sentimos que podíamos planificarlo paso a paso.' },
+        { name: 'Sr. W', detail: 'Acompañamiento en Tailandia · 2025', tag: 'Acompañamiento total', title: 'El idioma dejó de ser un problema y cada paso tuvo seguimiento', quote: 'Alguien hizo seguimiento de cada paso. El idioma nunca fue un problema y nos sentimos mucho más tranquilos.', body: 'Desde la reserva y el viaje hasta las citas, alguien nos recordaba cada paso siguiente. Cuando surgieron cambios de última hora, el asesor nos ayudó a comunicarnos y coordinar de inmediato. Lo más valioso no fue un dato concreto, sino la certeza de tener siempre a alguien a quien acudir.' },
+        { name: 'Sra. Z', detail: 'Consulta de crioconservación · 2026', tag: 'Privacidad', title: 'Escuchada con paciencia y protegida como corresponde', quote: 'Respetaron nuestra privacidad y respondieron cada pregunta con paciencia. Lo recomendamos a amigos.', body: 'Hice preguntas muy detalladas y cambié de opinión varias veces. El asesor siempre respondió con paciencia y nunca me apresuró. Mi información se usó solo para la comunicación necesaria y nunca se compartió con terceros. Ese respeto es la razón por la que recomiendo ivfnav a amigos con las mismas dudas.' }
+      ],
+      ctaTitle: 'Tu historia puede empezar con una conversación',
+      ctaText: 'Estés en la fase que estés, la primera consulta es gratuita.',
+      ctaPrimary: 'Reservar una consulta gratis'
     },
     faqPreview: {
       eyebrow: 'Preguntas frecuentes',
@@ -700,7 +781,7 @@ const CONTENT = {
       items: [
         { q: '¿La primera consulta es gratuita?', a: 'Sí, completamente gratuita. Tu asesor ofrece orientación general según tu situación. Solo hay costes si decides continuar con un servicio.' },
         { q: '¿Cuánto tardaré en recibir respuesta?', a: 'Normalmente entre 2 y 4 h en días laborables, o la mañana del siguiente día hábil si escribes el fin de semana. Para urgencias, usa la mensajería instantánea.' },
-        { q: '¿Qué países cubrís?', a: 'Estados Unidos, Tailandia, Japón, Malasia y más. Seguimos añadiendo clínicas verificadas en otras regiones.' },
+        { q: '¿Qué países cubrís?', a: 'Estados Unidos, Tailandia, Japón, Malasia, Rusia, Georgia, Kirguistán, Colombia, México y la región de Taiwán de China. Seguimos añadiendo centros de fertilidad cumplidores y de calidad. Consulta el directorio de clínicas.' },
         { q: '¿Están seguros mis datos personales?', a: 'Sí. Seguimos una política de privacidad estricta y nunca vendemos ni divulgamos tu información a terceros.' }
       ]
     },
@@ -713,7 +794,7 @@ const CONTENT = {
     footer: {
       tagline: 'Orientación clara, fiable y humana para la fertilidad en el extranjero.',
       columns: [
-        { title: 'Explorar', links: [{ t: 'Directorio de clínicas', h: '/clinics' }, { t: 'Tratamientos', h: '/services' }, { t: 'Sobre nosotros', h: '/about' }] },
+        { title: 'Explorar', links: [{ t: 'Directorio de clínicas', h: '/clinics' }, { t: 'Tratamientos', h: '/services' }, { t: 'Sobre nosotros', h: '/about' }, { t: 'Historias', h: '/stories' }] },
         { title: 'Ayuda', links: [{ t: 'Preguntas frecuentes', h: '/faq' }, { t: 'Contacto', h: '/contact' }, { t: 'Política de privacidad', h: '/privacy' }] }
       ],
       contactTitle: 'Habla con un asesor',
@@ -739,14 +820,14 @@ const CONTENT = {
     servicesPage: {
       eyebrow: 'Tratamientos',
       title: 'Opciones complejas, explicadas con claridad',
-      subtitle: 'Cada tratamiento se explica según elegibilidad, proceso, duración y coste, para que hables con tu médico con confianza.',
+      subtitle: 'Cada tratamiento se explica según elegibilidad, proceso, duración y coste, para que hables con tu médico con confianza. También podemos concertar una consulta remota con un médico para ti.',
       detailButton: 'Consultar sobre este tratamiento',
       includes: 'Qué obtienes',
       faqTitle: 'Dudas frecuentes sobre los tratamientos',
       items: [
         { icon: 'sparkles', title: 'FIV (fertilización in vitro)', desc: 'Una visión completa de pruebas, estimulación, extracción, fecundación y transferencia, con sus ventajas y desventajas.', points: ['Comparación de planes personalizados', 'Calendario y medicación', 'Rangos de coste y factores', 'Riesgos y tasas de éxito'] },
         { icon: 'snow', title: 'Crioconservación de óvulos y embriones', desc: 'Cuándo preservar la fertilidad, dónde está permitido y cómo funcionan la conservación y el uso posterior.', points: ['Conceptos de evaluación', 'Normativa por destino', 'Proceso y costes', 'Uso futuro'] },
-        { icon: 'dna', title: 'Pruebas genéticas (PGT)', desc: 'Para quién es el PGT, cómo se toman las muestras y qué significa el informe para tus decisiones.', points: ['Elegibilidad', 'PGT-A frente a PGT-M', 'Proceso de prueba', 'Interpretación del informe'] },
+        { icon: 'dna', title: 'Pruebas genéticas: PGT-A / PGT-M / PGT-SR', desc: 'Para quién es el PGT, cómo se toman las muestras y qué significa el informe para tus decisiones. PGT-A detecta anomalías en el número de cromosomas, PGT-M enfermedades monogénicas y PGT-SR reordenamientos estructurales.', points: ['Elegibilidad', 'PGT-A: número cromosómico', 'PGT-M: enfermedades monogénicas', 'PGT-SR: reordenamientos', 'Proceso de prueba', 'Interpretación del informe'] },
         { icon: 'heart', title: 'Reproducción de terceros', desc: 'Resumen legal e información del proceso dentro de marcos cumplidos, respetando cada camino hacia la maternidad.', points: ['Resumen legal por región', 'Información de clínicas cumplidoras', 'Plazos previstos', 'Apoyo emocional y legal'] }
       ],
       faq: [
@@ -771,12 +852,21 @@ const CONTENT = {
         { icon: 'heart', title: 'Comunicación cercana', desc: 'Respetamos tu ritmo y tu privacidad, y respondemos cada pregunta con paciencia.' }
       ],
       teamTitle: 'Nuestros asesores (ejemplo)',
-      teamSubtitle: 'Perfiles de ejemplo para demostración. Sustitúyelos por miembros reales más adelante.',
+      teamSubtitle: 'Perfiles de ejemplo para demostración. Las credenciales y el horario se pueden sustituir por datos reales.',
       team: [
-        { name: 'Sra. Chen', role: 'Asesora senior de fertilidad', desc: '8 años de experiencia en planificación de tratamientos en EE. UU. y Tailandia.' },
-        { name: 'Sra. Lin', role: 'Coordinadora de atención en español', desc: 'Apoya la comunicación y las reservas; conoce los procesos en Japón y Malasia.' },
-        { name: 'Sr. Li', role: 'Asesor de evaluación de tratamientos', desc: 'Se centra en interpretar resultados y comparar vías de tratamiento.' }
+        { name: 'Sra. Chen', role: 'Asesora senior de fertilidad', credential: 'Graduada por la XX Facultad de Medicina · XX años como médica de reproducción', desc: '8 años de experiencia en planificación de tratamientos en EE. UU. y Tailandia.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' },
+        { name: 'Sra. Lin', role: 'Coordinadora de atención en español', credential: 'Graduada por la XX Facultad de Medicina · XX años como médica de reproducción', desc: 'Apoya la comunicación y las reservas; conoce los procesos en Japón y Malasia.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' },
+        { name: 'Sr. Li', role: 'Asesor de evaluación de tratamientos', credential: 'Graduado por la XX Facultad de Medicina · XX años como médico de reproducción', desc: 'Se centra en interpretar resultados y comparar vías de tratamiento.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' }
       ],
+      consultService: {
+        title: 'Horario y contacto de los asesores',
+        workday: 'Lun–Vie 9:00–20:00 (GMT+8)',
+        holiday: 'Festivos 10:00–18:00 (GMT+8)',
+        response: 'Las consultas enviadas en días laborables suelen responderse en 2–4 h; las del fin de semana se responden la mañana del siguiente día hábil.',
+        urgent: 'Para necesidades urgentes, contáctanos directamente por WhatsApp o WeChat.',
+        channels: 'Correo hello@ivfnav.com · WhatsApp / WeChat / LINE / Telegram',
+        note: 'La identidad, credenciales y horario de los asesores son ejemplos. Sustitúyelos por información real y verificable antes del lanzamiento.'
+      },
       numberTitle: 'En cifras',
       numbers: [
         { value: '120+', label: 'Clínicas asociadas' },
@@ -837,7 +927,7 @@ const CONTENT = {
           { q: '¿Me recomendarán una clínica de inmediato?', a: 'No. Primero conocemos tu situación y luego preparamos opciones comparables con diferencias, costes y plazos claros. La decisión final sigue el consejo de tu médico.' }
         ]},
         { title: 'Tratamientos y costes', items: [
-          { q: '¿Qué países cubrís?', a: 'Estados Unidos, Tailandia, Japón, Malasia y más. Consulta el directorio de clínicas para ver los listados actuales.' },
+          { q: '¿Qué países cubrís?', a: 'Estados Unidos, Tailandia, Japón, Malasia, Rusia, Georgia, Kirguistán, Colombia, México y la región de Taiwán de China. Seguimos añadiendo centros de fertilidad cumplidores y de calidad. Consulta el directorio de clínicas.' },
           { q: '¿Cuánto cuesta el tratamiento?', a: 'Varía mucho según país, clínica y plan. Los asesores dan rangos orientativos y factores; el presupuesto final lo confirma la clínica.' },
           { q: '¿Cómo interpretar las tasas de éxito?', a: 'Los resultados dependen de la edad, el diagnóstico y el protocolo, y las clínicas pueden contarlos de forma distinta. Te ayudamos a entender qué significan las cifras más allá del titular.' },
           { q: '¿Hay planes de pago?', a: 'Algunas regiones y clínicas ofrecen cuotas o financiación de terceros. Tu asesor puede explicarte las opciones y los requisitos.' }

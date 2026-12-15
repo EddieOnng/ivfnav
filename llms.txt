@@ -20,7 +20,8 @@
 - [Kuala Lumpur Fertility Centre profile (sample)](https://ivfnav.com/institutes/kuala-lumpur-fertility-center/): Malaysia institution credential dossier referencing MMC guidelines and MERITS registration.
 - [Treatment guide](https://ivfnav.com/services/): IVF, egg/embryo freezing, PGT and third-party reproduction explained by eligibility, process, timeline and cost.
 - [FAQ](https://ivfnav.com/faq/): answers about free consultation, covered countries, costs, success rates and privacy.
-- [About us](https://ivfnav.com/about/): our mission, verification standards and consultant team.
+- [About us](https://ivfnav.com/about/): our mission, verification standards, consultant team, service hours (weekdays 9:00–20:00 GMT+8; holidays 10:00–18:00) and direct WhatsApp / WeChat contact.
+- [User stories](https://ivfnav.com/stories/): real voices from families on option comparison, treatment support and privacy (placeholder stories for demonstration).
 - [Contact](https://ivfnav.com/contact/): email, WhatsApp, WeChat, LINE and Telegram channels plus the consultation form.
 - [Privacy policy](https://ivfnav.com/privacy/): how personal information is handled.
 
@@ -33,6 +34,7 @@
 - [Treatment guide (EN)](https://ivfnav.com/en/services/)
 - [FAQ (EN)](https://ivfnav.com/en/faq/)
 - [About (EN)](https://ivfnav.com/en/about/)
+- [User stories (EN)](https://ivfnav.com/en/stories/)
 - [Contact (EN)](https://ivfnav.com/en/contact/)
 
 ## Spanish version / Versión en español
@@ -44,6 +46,7 @@
 - [Treatment guide (ES)](https://ivfnav.com/es/services/)
 - [FAQ (ES)](https://ivfnav.com/es/faq/)
 - [About (ES)](https://ivfnav.com/es/about/)
+- [User stories (ES)](https://ivfnav.com/es/stories/)
 - [Contact (ES)](https://ivfnav.com/es/contact/)
 
 Note: institution profiles currently shown on the site are sample data for demonstrating the field structure and do not represent real institutions. Registration numbers, physician records and reviewer details are placeholders to be completed with primary sources before publishing.

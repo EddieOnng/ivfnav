@@ -497,3 +497,50 @@ p { color: var(--muted); }
 .dest-visual.co::before { background: linear-gradient(135deg, #f0e6d8, #dfc39c); }
 .dest-visual.mx::before { background: linear-gradient(135deg, #e7ebdd, #c8d6b2); }
 .dest-visual.tw::before { background: linear-gradient(135deg, #dfe7ec, #b9cbd9); }
+
+/* ---------- Consultant credentials & service time (About) ---------- */
+.team-credential { display:inline-flex; align-items:center; gap:5px; font-size:.74rem; color:var(--ink); background:var(--cream); border-radius:999px; padding:4px 10px; margin-bottom:10px; line-height:1.4; }
+.team-credential .ico { width:13px; height:13px; color:var(--gold); flex:none; }
+.team-credential .ico svg { stroke:currentColor; fill:none; stroke-width:2; }
+.team-hours { display:flex; align-items:center; justify-content:center; gap:5px; font-size:.72rem; color:var(--muted); border-top:1px solid var(--line); margin-top:16px; padding-top:14px; }
+.team-hours .ico { width:13px; height:13px; color:var(--green); flex:none; }
+.team-hours .ico svg { stroke:currentColor; fill:none; stroke-width:2; }
+.service-time-card { display:grid; grid-template-columns:1.6fr 1fr; gap:48px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:40px; box-shadow:var(--shadow); align-items:center; }
+.service-time-card .eyebrow { display:block; margin-bottom:22px; }
+.stc-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px 28px; }
+.stc-item { display:flex; gap:12px; align-items:flex-start; }
+.stc-item .ico { width:22px; height:22px; color:var(--green); flex:none; margin-top:2px; }
+.stc-item .ico svg { stroke:currentColor; fill:none; stroke-width:1.8; }
+.stc-item strong { display:block; font-size:.86rem; color:var(--ink); margin-bottom:4px; }
+.stc-item span { display:block; font-size:.82rem; color:var(--text); line-height:1.6; }
+.stc-urgent { margin-top:22px; font-size:.86rem; color:var(--ink); font-weight:600; }
+.stc-note { margin-top:10px; font-size:.72rem; color:var(--muted); }
+.stc-actions { display:flex; flex-direction:column; gap:10px; }
+.stc-actions .btn { justify-content:center; }
+@media (max-width: 900px) {
+  .service-time-card { grid-template-columns:1fr; gap:26px; padding:28px; }
+}
+@media (max-width: 560px) {
+  .stc-grid { grid-template-columns:1fr; }
+}
+
+/* ---------- Stories page ---------- */
+.story-note { font-size:.76rem; color:var(--muted); text-align:center; margin:0; }
+.story-intro { display:grid; grid-template-columns:.8fr 1.2fr; gap:60px; align-items:start; }
+.story-intro h2 { font-size:2rem; }
+.story-intro-text p { margin-bottom:16px; }
+.story-list { display:grid; gap:0; }
+.story-item { display:grid; grid-template-columns:220px 1fr; gap:48px; padding:48px 0; border-bottom:1px solid var(--line); }
+.story-item:last-child { border-bottom:0; }
+.story-side { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+.story-tag { display:inline-block; font-size:.72rem; color:var(--gold); font-weight:700; border:1px solid var(--gold); border-radius:999px; padding:3px 10px; margin-bottom:10px; }
+.story-avatar { width:64px; height:64px; border-radius:50%; background:linear-gradient(140deg, var(--sage-light), #e8d9c5); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:1.8rem; color:var(--ink); margin-bottom:6px; }
+.story-side strong { font-size:1rem; color:var(--ink); }
+.story-side span:last-child { font-size:.78rem; color:var(--muted); }
+.story-body h3 { font-size:1.5rem; margin-bottom:16px; color:var(--ink); }
+.story-body blockquote { font-family:var(--serif); font-size:1.12rem; color:var(--green); line-height:1.6; margin:0 0 18px; padding-left:18px; border-left:3px solid var(--gold); }
+.story-body p { font-size:.92rem; line-height:1.85; color:var(--text); margin:0; }
+@media (max-width: 900px) {
+  .story-intro { grid-template-columns:1fr; gap:24px; }
+  .story-item { grid-template-columns:1fr; gap:24px; }
+}

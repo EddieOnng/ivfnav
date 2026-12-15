@@ -14,6 +14,7 @@
     shield: '<path d="M12 2.5l7.5 3v6c0 5-3.2 8.6-7.5 10-4.3-1.4-7.5-5-7.5-10v-6l7.5-3z"/><path d="M9 12l2 2 4-4"/>',
     message: '<path d="M20.5 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.4-.7L4 20.5l1.7-5a8 8 0 1 1 14.8-4z"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     lock: '<rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
     gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8C9.5 8 7 7 7 5.2 7 4 8 3.3 9.2 3.3c1.5 0 2.5 1.6 2.8 4.7zM12 8c2.5 0 5-1 5-2.8 0-1.2-1-1.9-2.2-1.9-1.5 0-2.5 1.6-2.8 4.7z"/>',
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.7 5.5 3.7 9S14.5 18.5 12 21c-2.5-2.5-3.7-5.5-3.7-9S9.5 5.5 12 3z"/>',
@@ -142,7 +143,7 @@
       <div class="container inner">
         <a class="brand" href="/" data-link aria-label="ivfnav"><img src="/assets/img/logo.png" alt="ivfnav" width="666" height="203"></a>
         <nav class="nav" id="main-nav">
-          ${[['/', c.nav.home], ['/clinics', c.nav.clinics], ['/services', c.nav.services], ['/about', c.nav.about], ['/faq', c.nav.faq], ['/contact', c.nav.contact]]
+          ${[['/', c.nav.home], ['/clinics', c.nav.clinics], ['/services', c.nav.services], ['/about', c.nav.about], ['/stories', c.nav.stories], ['/faq', c.nav.faq], ['/contact', c.nav.contact]]
             .map(([h, label]) => `<a href="${h}" data-link class="${state.path === h ? 'active' : ''}">${esc(label)}</a>`).join('')}
         </nav>
         <div class="header-actions">
@@ -288,6 +289,7 @@
             <blockquote>${esc(q.quote)}</blockquote>
             <div class="quote-by"><div class="quote-avatar">${esc(q.name.slice(0,1))}</div><div><strong>${esc(q.name)}</strong><span>${esc(q.detail)}</span></div></div>
           </div>`).join('')}</div>
+        <div style="text-align:center;margin-top:30px"><a href="/stories" data-link class="btn btn-outline">${esc(c.testimonials.more)} ${icon('arrow', 'ico-sm')}</a></div>
       </div></section>
 
       <section class="section-sm section-white"><div class="container-narrow">
@@ -528,7 +530,34 @@
       </div></section>
       <section class="section"><div class="container">
         ${sectionHead('', a.teamTitle, a.teamSubtitle, true)}
-        <div class="grid-3">${a.team.map(m => `<div class="team-card"><div class="team-avatar">${esc(m.name.slice(0,1))}</div><h3>${esc(m.name)}</h3><div class="role">${esc(m.role)}</div><p>${esc(m.desc)}</p></div>`).join('')}</div>
+        <div class="grid-3">${a.team.map(m => `<div class="team-card">
+          <div class="team-avatar">${esc(m.name.slice(0,1))}</div>
+          <h3>${esc(m.name)}</h3>
+          <div class="role">${esc(m.role)}</div>
+          ${m.credential ? `<div class="team-credential">${icon('shield', 'ico-sm')} ${esc(m.credential)}</div>` : ''}
+          <p>${esc(m.desc)}</p>
+          ${m.hours ? `<div class="team-hours">${icon('clock', 'ico-sm')} ${esc(m.hours)}${m.holiday ? ' · ' + esc(m.holiday) : ''}</div>` : ''}
+        </div>`).join('')}</div>
+      </div></section>
+      <section class="section section-cream"><div class="container">
+        <div class="service-time-card">
+          <div class="stc-main">
+            <span class="eyebrow">${esc(a.consultService.title)}</span>
+            <div class="stc-grid">
+              <div class="stc-item">${icon('clock')}<div><strong>${esc(L('工作日', 'Working days', 'Días laborables'))}</strong><span>${esc(a.consultService.workday)}</span></div></div>
+              <div class="stc-item">${icon('calendar', '')}<div><strong>${esc(L('节假日', 'Holidays', 'Festivos'))}</strong><span>${esc(a.consultService.holiday)}</span></div></div>
+              <div class="stc-item">${icon('message')}<div><strong>${esc(L('回复时效', 'Response time', 'Tiempo de respuesta'))}</strong><span>${esc(a.consultService.response)}</span></div></div>
+              <div class="stc-item">${icon('mail')}<div><strong>${esc(L('联系渠道', 'Contact channels', 'Canales de contacto'))}</strong><span>${esc(a.consultService.channels)}</span></div></div>
+            </div>
+            <p class="stc-urgent">${esc(a.consultService.urgent)}</p>
+            <p class="stc-note">${esc(a.consultService.note)}</p>
+          </div>
+          <div class="stc-actions">
+            <a href="https://wa.me/15550000000" target="_blank" rel="noopener" class="btn btn-primary">${icon('whatsapp', 'ico-sm')} ${esc(L('WhatsApp 联系顾问', 'Chat on WhatsApp', 'Escribir por WhatsApp'))}</a>
+            <button type="button" class="btn btn-outline" data-copy="ivfnav_official">${icon('message', 'ico-sm')} ${esc(L('复制微信号', 'Copy WeChat ID', 'Copiar ID de WeChat'))}</button>
+            <a href="/contact" data-link class="btn btn-outline">${esc(L('填写咨询表单', 'Fill in the form', 'Rellenar el formulario'))}</a>
+          </div>
+        </div>
       </div></section>`;
   }
 
@@ -568,10 +597,10 @@
       </div></section>`;
   }
 
-  function bindContact() {
-    const form = document.getElementById('consult-form');
-    if (!form) return;
+  function bindCopyButtons() {
     document.querySelectorAll('[data-copy]').forEach(el => {
+      if (el.dataset.copyBound) return;
+      el.dataset.copyBound = '1';
       el.addEventListener('click', e => {
         const val = el.getAttribute('data-copy');
         if (!val) return;
@@ -580,6 +609,39 @@
         toast(CONTENT[state.lang].formExtra.copied + ': ' + val);
       });
     });
+  }
+
+  function stories() {
+    const s = t().stories;
+    return `
+      ${pageHero(s.eyebrow, s.title, s.subtitle)}
+      <section class="section-sm section-cream"><div class="container"><p class="story-note">${esc(s.note)}</p></div></section>
+      <section class="section"><div class="container story-intro">
+        <h2>${esc(s.introTitle)}</h2>
+        <div class="story-intro-text">${s.intro.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      </div></section>
+      <section class="section section-white"><div class="container">
+        <div class="story-list">${s.items.map((it, i) => `
+          <article class="story-item">
+            <div class="story-side">
+              <span class="story-tag">${esc(it.tag)}</span>
+              <div class="story-avatar">${esc(it.name.slice(0, 1))}</div>
+              <strong>${esc(it.name)}</strong>
+              <span>${esc(it.detail)}</span>
+            </div>
+            <div class="story-body">
+              <h3>${esc(it.title)}</h3>
+              <blockquote>“${esc(it.quote)}”</blockquote>
+              <p>${esc(it.body)}</p>
+            </div>
+          </article>`).join('')}</div>
+      </div></section>
+      <section class="section-sm"><div class="container">
+        <div class="cta-banner">
+          <div><h2>${esc(s.ctaTitle)}</h2><p>${esc(s.ctaText)}</p></div>
+          <div class="buttons"><a href="/contact" data-link class="btn btn-primary">${esc(s.ctaPrimary)} ${icon('arrow')}</a></div>
+        </div>
+      </div></section>`;
   }
 
   function faq() {
@@ -610,7 +672,7 @@
 
   const ROUTES = {
     '/': home, '/clinics': clinics, '/services': servicesPage, '/about': about,
-    '/contact': contact, '/faq': faq, '/privacy': privacy
+    '/stories': stories, '/contact': contact, '/faq': faq, '/privacy': privacy
   };
 
   /* ---------------- Routing ---------------- */
@@ -626,8 +688,8 @@
     localizeLinks(document);
     syncSeo();
     bindAccordions();
+    bindCopyButtons();
     if (state.path === '/clinics') bindClinicFilters();
-    if (state.path === '/contact') bindContact();
     if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   }
 
