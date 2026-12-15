@@ -29,17 +29,18 @@
 
   const icon = (name, cls) => `<span class="ico ${cls || ''}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[name] || ''}</svg></span>`;
 
-  /* ---- GEO: language is encoded in the URL path (/en/ = English) ---- */
+  /* ---- GEO: language is encoded in the URL path (/en/, /es/) ---- */
+  const LANGS = ['zh', 'en', 'es'];
   function parseUrl(url) {
     const u = new URL(url, window.location.origin);
     let p = u.pathname.replace(/\/+$/, '') || '/';
     let lang;
-    const m = p.match(/^\/en(\/.*)?$/);
-    if (m) { lang = 'en'; p = (m[1] || '/').replace(/\/+$/, '') || '/'; }
+    const m = p.match(/^\/(en|es)(\/.*)?$/);
+    if (m && LANGS.includes(m[1])) { lang = m[1]; p = (m[2] || '/').replace(/\/+$/, '') || '/'; }
     else {
       lang = 'zh';
       const ql = u.searchParams.get('lang');
-      if (ql === 'en' || ql === 'zh') lang = ql;
+      if (LANGS.includes(ql)) lang = ql;
     }
     return { lang, path: p };
   }
@@ -50,24 +51,28 @@
     path: init.path,
     clinicFilter: { q: '', country: '', service: '' }
   };
-  // On the Chinese root path, honour a remembered English preference by switching to /en/.
+  // On the Chinese root path, honour a remembered non-Chinese preference by switching to its prefix.
   // Crawlers have no localStorage, so they always receive the Chinese snapshot at '/'.
-  if (window.location.pathname === '/' && !(urlLang === 'zh' || urlLang === 'en') && localStorage.getItem('ivfnav-lang') === 'en') {
-    state.lang = 'en';
-    history.replaceState({}, '', '/en/');
+  const remembered = localStorage.getItem('ivfnav-lang');
+  if (window.location.pathname === '/' && !LANGS.includes(urlLang) && remembered && remembered !== 'zh' && LANGS.includes(remembered)) {
+    state.lang = remembered;
+    history.replaceState({}, '', urlFor(remembered, state.path));
   }
   localStorage.setItem('ivfnav-lang', state.lang);
 
-  const t = () => CONTENT[state.lang];
+  const t = () => CONTENT[state.lang] || CONTENT.zh;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* Trilingual inline label: L(中文, English, Español) */
+  const L = (zh, en, es) => state.lang === 'zh' ? zh : state.lang === 'es' ? es : en;
 
-  /* Rewrite internal links to carry the /en prefix when viewing the English version. */
+  /* Rewrite internal links to carry the language prefix when viewing a translated version. */
   function localizeLinks(root) {
-    if (state.lang !== 'en') return;
+    if (state.lang === 'zh') return;
+    const prefix = '/' + state.lang;
     root.querySelectorAll('a[href^="/"]').forEach(a => {
       const h = a.getAttribute('href');
-      if (h && !h.startsWith('/en') && !h.startsWith('/assets') && !h.startsWith('/favicon')) {
-        a.setAttribute('href', '/en' + (h === '/' ? '/' : h));
+      if (h && !h.startsWith('/en') && !h.startsWith('/es') && !h.startsWith('/assets') && !h.startsWith('/favicon')) {
+        a.setAttribute('href', prefix + (h === '/' ? '/' : h));
       }
     });
   }
@@ -89,15 +94,18 @@
     link.href = s.canonical;
     // hreflang: remove all existing alternates, then write the current set
     document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(n => n.remove());
-    [['zh-CN', state.lang === 'zh' ? s.canonical : window.SEO_ORIGIN + state.path],
-     ['en', state.lang === 'en' ? s.canonical : window.SEO_ORIGIN + '/en' + (state.path === '/' ? '/' : state.path)],
-     ['x-default', window.SEO_ORIGIN + state.path]].forEach(([hl, href]) => {
+    const localeUrl = (l) => window.SEO_ORIGIN + (l === 'zh' ? state.path : '/' + l + (state.path === '/' ? '/' : state.path));
+    [['zh-CN', localeUrl('zh')],
+     ['en', localeUrl('en')],
+     ['es', localeUrl('es')],
+     ['x-default', localeUrl('zh')]].forEach(([hl, href]) => {
       const a = document.createElement('link'); a.rel = 'alternate'; a.hreflang = hl; a.href = href; document.head.appendChild(a);
     });
     // og / twitter
+    const OG_LOCALE = { zh: 'zh_CN', en: 'en_US', es: 'es_ES' };
     const og = {
       'og:type': 'website', 'og:site_name': 'ivfnav',
-      'og:locale': state.lang === 'en' ? 'en_US' : 'zh_CN',
+      'og:locale': OG_LOCALE[state.lang] || 'zh_CN',
       'og:url': s.canonical, 'og:title': s.title, 'og:description': s.description,
       'twitter:card': 'summary_large_image'
     };
@@ -115,7 +123,7 @@
   /* ---------------- Shell ---------------- */
   function renderShell() {
     const c = t();
-    document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+    document.documentElement.lang = ({ zh: 'zh-CN', en: 'en', es: 'es' })[state.lang] || 'zh-CN';
     document.title = c.meta.title;
     document.querySelector('meta[name="description"]').setAttribute('content', c.meta.description);
     document.getElementById('topbar').innerHTML = `
@@ -126,12 +134,13 @@
           <div class="lang-toggle" role="group" aria-label="Language">
             <button type="button" data-lang="zh" class="${state.lang === 'zh' ? 'active' : ''}">中文</button>
             <button type="button" data-lang="en" class="${state.lang === 'en' ? 'active' : ''}">EN</button>
+            <button type="button" data-lang="es" class="${state.lang === 'es' ? 'active' : ''}">ES</button>
           </div>
         </div>
       </div>`;
     document.getElementById('site-header').innerHTML = `
       <div class="container inner">
-        <a class="brand" href="/" data-link>ivf<span class="brand-mark">nav</span><small>fertility navigation</small></a>
+        <a class="brand" href="/" data-link aria-label="ivfnav"><img src="/assets/img/logo.png" alt="ivfnav" width="666" height="203"></a>
         <nav class="nav" id="main-nav">
           ${[['/', c.nav.home], ['/clinics', c.nav.clinics], ['/services', c.nav.services], ['/about', c.nav.about], ['/faq', c.nav.faq], ['/contact', c.nav.contact]]
             .map(([h, label]) => `<a href="${h}" data-link class="${state.path === h ? 'active' : ''}">${esc(label)}</a>`).join('')}
@@ -145,7 +154,7 @@
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a class="brand" href="/" data-link>ivf<span class="brand-mark">nav</span></a>
+            <a class="brand" href="/" data-link aria-label="ivfnav"><img src="/assets/img/logo-white.png" alt="ivfnav" width="666" height="203"></a>
             <p>${esc(c.footer.tagline)}</p>
           </div>
           ${c.footer.columns.map(col => `<div class="footer-col"><h4>${esc(col.title)}</h4><ul>${col.links.map(l => `<li><a href="${l.h}" data-link>${esc(l.t)}</a></li>`).join('')}</ul></div>`).join('')}
@@ -235,7 +244,7 @@
         ${sectionHead(c.destinations.eyebrow, c.destinations.title, c.destinations.subtitle, true)}
         <div class="grid-4">${c.destinations.items.map((d, i) => `
           <a class="dest-card" href="/clinics" data-link>
-            <div class="dest-visual ${['us','th','jp','my'][i]}"><span class="dest-name">${esc(d.country)}</span></div>
+            <div class="dest-visual ${['us','th','jp','my','ru','ge','kg','co','mx','tw'][i] || 'us'}"><span class="dest-name">${esc(d.country)}</span></div>
             <div class="dest-body">
               <p>${esc(d.desc)}</p>
               <div class="dest-tags">${d.tags.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
@@ -317,6 +326,16 @@
       </div></section>`;
   }
 
+  /* Map a directory clinic (by index) to an institute profile id, when available. */
+  function instituteIdForClinic(index) {
+    const ids = ['tokyo-reproductive-center', 'kuala-lumpur-fertility-center'];
+    return ids[index] || null;
+  }
+  function profileFor(id) {
+    if (typeof INSTITUTES === 'undefined') return null;
+    return INSTITUTES.find(x => x.id === id) || null;
+  }
+
   function renderClinicCards() {
     const grid = document.getElementById('clinic-grid');
     if (!grid) return;
@@ -326,15 +345,138 @@
       (!f.country || x.country === f.country) &&
       (!f.service || x.services.includes(f.service))
     );
+    const prof = (typeof INSTITUTE_UI !== 'undefined') ? INSTITUTE_UI[state.lang] : null;
     document.getElementById('result-line').textContent = `${c.clinics.resultPrefix} ${list.length} ${c.clinics.resultSuffix}`;
-    grid.innerHTML = list.length ? list.map(x => `
-      <article class="clinic-card">
-        <div class="clinic-top"><div><h3 class="clinic-name">${esc(x.name)}</h3><div class="clinic-location">${icon('pin', 'ico-sm')}${esc(x.city)} · ${esc(x.country)}</div></div><span class="rating">★ ${esc(x.rating)} <span style="font-weight:400;color:var(--muted)">(${esc(x.reviews)})</span></span></div>
+    grid.innerHTML = list.length ? list.map((x, i) => {
+      const originalIndex = CLINICS[state.lang].indexOf(x);
+      const iid = instituteIdForClinic(originalIndex);
+      const hasProfile = iid && profileFor(iid);
+      const badge = hasProfile
+        ? `<span class="profile-badge">${L('可核验资质档案', 'Verifiable profile', 'Perfil verificable')}</span>`
+        : `<span class="profile-badge profile-badge-muted">${L('档案待补充', 'Profile pending', 'Perfil pendiente')}</span>`;
+      const action = hasProfile
+        ? `<a href="/institutes/${iid}" data-link class="btn btn-primary btn-sm">${L('查看资质档案', 'View credential profile', 'Ver perfil de credenciales')} ${icon('arrow', 'ico-sm')}</a>`
+        : `<span class="profile-noaction">${L('档案整理中，暂未开放', 'Profile in preparation', 'Perfil en preparación')}</span>`;
+      return `
+      <article class="clinic-card clinic-card-profile">
+        <div class="clinic-top"><div><h3 class="clinic-name">${esc(x.name)}</h3><div class="clinic-location">${icon('pin', 'ico-sm')}${esc(x.city)} · ${esc(x.country)}</div></div>${badge}</div>
         <p class="clinic-desc">${esc(x.desc)}</p>
-        <div class="clinic-numbers"><div><strong>${esc(x.success)}</strong><span>${state.lang === 'zh' ? '临床妊娠率（示例）' : 'Clinical pregnancy (sample)'}</span></div><div><strong>${esc(x.services.length)}</strong><span>${state.lang === 'zh' ? '可选方案' : 'Treatment options'}</span></div><div><strong>${esc(x.reviews)}</strong><span>${state.lang === 'zh' ? '患者评价' : 'Patient reviews'}</span></div></div>
-        <div class="clinic-tags">${x.tags.map(tg => `<span class="tag">${esc(tg)}</span>`).join('')}${x.services.map(sv => `<span class="tag" style="border-color:var(--sage);color:var(--green)">${esc(sv)}</span>`).join('')}</div>
-        <div class="clinic-actions"><a href="/contact" data-link class="btn btn-primary btn-sm">${esc(c.clinics.card.contact)}</a><a href="/services" data-link class="btn btn-outline btn-sm">${esc(c.clinics.card.view)}</a></div>
-      </article>`).join('') : `<div class="empty-state" style="grid-column:1/-1">${esc(c.clinics.empty)}</div>`;
+        <div class="clinic-services-min">${x.services.map(sv => `<span class="tag" style="border-color:var(--sage);color:var(--green)">${esc(sv)}</span>`).join('')}</div>
+        <div class="clinic-actions">${action}</div>
+      </article>`;
+    }).join('') : `<div class="empty-state" style="grid-column:1/-1">${esc(c.clinics.empty)}</div>`;
+  }
+
+  /* ---------------- Institution credential profile ---------------- */
+  function table(headers, rows) {
+    return `<div class="profile-table-wrap"><table class="profile-table">
+      <thead><tr>${headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r => `<tr>${r.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>`;
+  }
+  const pill = (text, kind) => {
+    const cls = kind === 'ok' ? 'pill-ok' : kind === 'warn' ? 'pill-warn' : 'pill-neutral';
+    return `<span class="pill ${cls}">${esc(text)}</span>`;
+  };
+  const srcLabel = (s, U) => pill(s === '机构自报' || s === 'Institution-reported' ? U.srcSelf : s === '官方注册' || s === 'Official registry' ? U.srcOfficial : s === '法规 / 学会指南' || s === 'Regulation / guideline' ? U.srcGuide : U.srcThird, 'neutral');
+  const statusPill = (v, U) => pill(v, /未|待|Unconfirmed|Not published|Not stated|To add|待补充/.test(v) ? 'warn' : 'neutral');
+
+  function institutePage(id) {
+    const prof = profileFor(id);
+    const U = (typeof INSTITUTE_UI !== 'undefined') ? INSTITUTE_UI[state.lang] : INSTITUTE_UI.zh;
+    if (!prof) {
+      return `<section class="notfound"><h1>${L('档案不存在或未发布', 'Profile not found', 'Perfil no encontrado')}</h1><p>${esc(U.verifyNote)}</p><a href="/clinics" data-link class="btn btn-primary">${esc(U.backList)}</a></section>`;
+    }
+    const d = prof[state.lang] || prof.zh;
+    const cp = (typeof COUNTRY_PROFILES !== 'undefined') ? COUNTRY_PROFILES[prof.countryKey][state.lang] : null;
+    const e = (s) => esc(s);
+    return `
+    <article class="profile-page">
+      <div class="profile-disclosure"><div class="container">${e(U.disclosure)}</div></div>
+      <section class="profile-hero"><div class="container">
+        <a href="/clinics" data-link class="profile-back">← ${e(U.backList)}</a>
+        <div class="profile-badge-row"><span class="profile-badge">${L('机构资质档案', 'Credential profile', 'Perfil de credenciales')}</span><span class="sample-flag">${e(U.sampleBadge)}</span></div>
+        <h1>${e(d.nameZh)}</h1>
+        <p class="profile-original">${L('原文名：', 'Original: ', 'Original: ')}${e(d.nameOriginal)}</p>
+        <div class="profile-idgrid">
+          <div><span>${L('国家 / 城市', 'Country / city', 'País / ciudad')}</span><strong>${e(d.country)} · ${e(d.city)}</strong></div>
+          <div><span>${L('机构类型', 'Institution type', 'Tipo de institución')}</span><strong>${e(d.type)}</strong></div>
+          <div><span>${e(U.verifiedLabel)}</span><strong>${e(d.verifiedDate)}</strong></div>
+          <div><span>${e(U.natureLabel)}</span><strong>${e(U.natureValue)}</strong></div>
+          <div><span>${e(U.reviewerLabel)}</span><strong>${e(d.reviewer)}</strong></div>
+          <div><span>${e(U.reviewerLabel)} · ${L('资质', 'Credentials', 'Credenciales')}</span><strong>${e(d.reviewerCredential)}</strong></div>
+        </div>
+        ${cp ? `<div class="profile-countryreq"><strong>${L('该国必填项（国家差异开关）', 'Country-specific required fields', 'Campos obligatorios por país')}：</strong>${cp.required.map(x => `<span class="tag">${e(x)}</span>`).join(' ')}<div class="country-guideline">${L('主要依据', 'Main basis', 'Base principal')}：${e(cp.guideline)}</div></div>` : ''}
+      </div></section>
+
+      <section class="section-sm section-white"><div class="container-narrow">
+        <div class="tldr"><span class="tldr-label">${e(U.tldrLabel)}</span><p>${e(d.tldr)}</p></div>
+        <p class="profile-verify-note">${e(U.verifyNote)}</p>
+      </div></section>
+
+      <section class="section-sm"><div class="container">
+        <h2 class="profile-h2">${e(U.s2)}</h2>
+        ${table([U.field, U.content, U.basis], d.eligibility.map(r => [e(r.field), statusPill(r.value, U), e(r.basis)]))}
+      </div></section>
+
+      <section class="section-sm section-white"><div class="container">
+        <h2 class="profile-h2">${e(U.s3)}</h2>
+        ${table([U.field, U.content, U.basis], d.facts.map(r => [e(r.label), statusPill(r.value, U), e(r.source)]))}
+      </div></section>
+
+      <section class="section-sm"><div class="container">
+        <h2 class="profile-h2">${e(U.s4)}</h2>
+        ${table([U.item, U.status], d.technologies.map(r => [e(r.name), statusPill(r.status, U)]))}
+      </div></section>
+
+      <section class="section-sm section-white"><div class="container">
+        <h2 class="profile-h2">${e(U.s5)}</h2>
+        ${table([U.field, U.content, U.basis], d.lab.map(r => [e(r.label), statusPill(r.value, U), e(r.source)]))}
+      </div></section>
+
+      <section class="section-sm"><div class="container">
+        <h2 class="profile-h2">${e(U.s6)}</h2>
+        ${table([U.name, U.reg, U.regLink, U.langs, U.academic, U.srcType, U.lastChecked],
+          d.physicians.map(p => [e(p.name), e(p.reg), e(p.regLink), e(p.langs), e(p.academic), e(p.sourceType), e(p.lastChecked)]))}
+      </div></section>
+
+      <section class="section-sm section-white"><div class="container">
+        <h2 class="profile-h2">${e(U.s7)}</h2>
+        <p class="profile-note">${L('禁止跨机构排名；不同口径数字不可并列比较。', 'Cross-institution ranking is prohibited; figures of different definitions must not be compared side by side.', 'Se prohíbe la clasificación entre instituciones; las cifras con definiciones distintas no deben compararse.')}</p>
+        ${table([U.metric, U.value, U.definition, U.population, U.year, U.srcType, U.basis, U.note],
+          d.success.map(s => [e(s.metric), `<strong>${e(s.value)}</strong>`, e(s.definition), e(s.population), e(s.year), srcLabel(s.sourceType, U), e(s.sourceLink), e(s.note)]))}
+      </div></section>
+
+      <section class="section-sm"><div class="container">
+        <h2 class="profile-h2">${e(U.s8)}</h2>
+        ${table([U.field, U.content, U.basis], d.international.map(r => [e(r.label), statusPill(r.value, U), e(r.source)]))}
+      </div></section>
+
+      <section class="section-sm section-white"><div class="container">
+        <h2 class="profile-h2">${e(U.s9)}</h2>
+        ${table([U.field, U.content, U.basis], d.costs.map(r => [e(r.label), statusPill(r.value, U), e(r.source)]))}
+      </div></section>
+
+      <section class="section-sm"><div class="container">
+        <h2 class="profile-h2">${e(U.s10)}</h2>
+        <ul class="profile-legal">${d.legal.map(x => `<li>${e(x)}</li>`).join('')}</ul>
+        <p class="profile-disclaimer"><strong>${L('声明', 'Disclaimer', 'Aviso')}：</strong>${e(U.legalDisclaimer)}</p>
+      </div></section>
+
+      <section class="section-sm section-white"><div class="container">
+        <h2 class="profile-h2">${e(U.s11)}</h2>
+        ${table([U.field, U.srcType, U.srcLink], d.sources.map(r => [e(r.label), e(r.type), e(r.url)]))}
+        <h3 class="profile-subh">${L('修订记录', 'Revision log', 'Registro de revisiones')}</h3>
+        ${table([U.revisedDate, U.revisedChange, U.revisedBy], d.revisions.map(r => [e(r.date), e(r.change), e(r.by)]))}
+      </div></section>
+
+      <section class="section-sm"><div class="container-narrow">
+        <h2 class="profile-h2">${e(U.s12)}</h2>
+        <p class="profile-note">${e(U.faqIntro)}</p>
+        <div class="profile-faq">${d.faq.map(it => `
+          <div class="profile-faq-item"><h3>${e(it.q)}</h3><p>${e(it.a)}</p></div>`).join('')}</div>
+      </div></section>
+    </article>`;
   }
 
   function bindClinicFilters() {
@@ -417,7 +559,7 @@
                 <div class="field full"><label>${esc(f.interest)}</label><div class="check-group">${f.interests.map((o, i) => `<div class="check-chip"><input type="checkbox" id="int-${i}" name="interest" value="${esc(o)}"><label for="int-${i}">${esc(o)}</label></div>`).join('')}</div></div>
                 <div class="field full"><label>${esc(f.message)}</label><textarea name="message" placeholder="${esc(f.messagePh)}"></textarea></div>
               </div>
-              <label class="agree-row"><input type="checkbox" name="agree"><span>${esc(f.agree)} <a href="/privacy" data-link style="color:var(--green);text-decoration:underline">${esc(state.lang === 'zh' ? '隐私政策' : 'Privacy Policy')}</a></span></label>
+              <label class="agree-row"><input type="checkbox" name="agree"><span>${esc(f.agree)} <a href="/privacy" data-link style="color:var(--green);text-decoration:underline">${esc(L('隐私政策', 'Privacy Policy', 'Política de privacidad'))}</a></span></label>
               <button type="submit" class="btn btn-primary btn-block" id="submit-btn">${esc(f.submit)}</button>
               <p class="form-note">${esc(c.formExtra.demoNote)}</p>
             </form>
@@ -472,8 +614,13 @@
   };
 
   /* ---------------- Routing ---------------- */
+  const instituteRoute = (p) => {
+    const m = p.match(/^\/institutes\/([a-z0-9-]+)$/);
+    return m ? m[1] : null;
+  };
   function renderRoute(keepScroll) {
-    const render = ROUTES[state.path] || notFound;
+    const iid = instituteRoute(state.path);
+    const render = iid ? (() => institutePage(iid)) : (ROUTES[state.path] || notFound);
     document.getElementById('app').innerHTML = render();
     renderShell();
     localizeLinks(document);
@@ -484,7 +631,7 @@
     if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   }
 
-  const urlFor = (lang, path) => lang === 'en' ? '/en' + (path === '/' ? '/' : path) : path;
+  const urlFor = (lang, path) => LANGS.includes(lang) && lang !== 'zh' ? '/' + lang + (path === '/' ? '/' : path) : path;
 
   function navigate(path) {
     const loc = parseUrl(path);

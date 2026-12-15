@@ -122,7 +122,8 @@ p { color: var(--muted); }
 /* ---------- Header ---------- */
 .site-header { position: sticky; top: 0; z-index: 100; background: rgba(251,249,245,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .site-header .inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: inline-flex; align-items: baseline; gap: 2px; font-family: var(--serif); font-size: 1.75rem; color: var(--ink); letter-spacing: -.03em; }
+.brand { display: inline-flex; align-items: center; color: var(--ink); }
+.brand img { height: 34px; width: auto; display: block; }
 .brand .brand-mark { color: var(--green-2); }
 .brand small { font-family: var(--sans); font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-left: 8px; font-weight: 700; }
 .nav { display: flex; align-items: center; gap: 30px; }
@@ -368,7 +369,8 @@ p { color: var(--muted); }
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink-2); color: rgba(255,255,255,.7); padding: 76px 0 30px; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 50px; padding-bottom: 50px; border-bottom: 1px solid rgba(255,255,255,.1); }
-.footer-brand .brand { color: #fff; font-size: 2rem; }
+.footer-brand .brand { color: #fff; }
+.footer-brand .brand img { height: 40px; }
 .footer-brand p { font-size: .86rem; margin-top: 16px; max-width: 260px; color: rgba(255,255,255,.6); }
 .footer-col h4 { font-family: var(--sans); color: #fff; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 18px; }
 .footer-col ul { list-style: none; display: grid; gap: 10px; }
@@ -430,4 +432,68 @@ p { color: var(--muted); }
   .process-grid, .numbers-grid { grid-template-columns: 1fr; }
   .float-card { display: none; }
   .brand small { display: none; }
+  .brand img { height: 28px; }
 }
+
+/* ============================================================
+   Institution credential profile（可核验机构资质档案）
+   中性、克制、来源优先；禁止营销化视觉。
+   ============================================================ */
+.profile-badge { display:inline-flex; align-items:center; gap:6px; font-size:.7rem; font-weight:600; letter-spacing:.04em; padding:5px 12px; border-radius:999px; background:var(--sage-light); color:var(--ink); border:1px solid var(--sage); }
+.profile-badge-muted { background:var(--cream); color:var(--muted); border-color:var(--line); }
+.clinic-card-profile { min-height:auto; }
+.profile-noaction { font-size:.8rem; color:var(--muted); align-self:flex-end; }
+.clinic-services-min { display:flex; gap:6px; flex-wrap:wrap; margin-top:16px; }
+.profile-disclosure { background:var(--ink-2); color:#dfe9e5; padding:14px 0; font-size:.82rem; line-height:1.7; }
+.profile-hero { padding:52px 0 44px; background:var(--cream-2); border-bottom:1px solid var(--line); }
+.profile-back { display:inline-block; font-size:.82rem; color:var(--green); margin-bottom:22px; }
+.profile-badge-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+.sample-flag { font-size:.74rem; color:#9a6b1f; background:var(--gold-light); border:1px solid #e6d3ad; padding:5px 12px; border-radius:8px; }
+.profile-hero h1 { font-size:clamp(1.9rem,3.4vw,3rem); margin-bottom:6px; }
+.profile-original { font-size:.9rem; color:var(--muted); margin-bottom:28px; }
+.profile-idgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius-sm); overflow:hidden; }
+.profile-idgrid > div { background:var(--white); padding:16px 18px; display:flex; flex-direction:column; gap:5px; }
+.profile-idgrid span { font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+.profile-idgrid strong { font-size:.92rem; color:var(--text); font-weight:600; line-height:1.5; }
+.profile-countryreq { margin-top:22px; padding:16px 18px; background:var(--sage-light); border-radius:var(--radius-sm); font-size:.85rem; color:var(--text); }
+.profile-countryreq .tag { background:var(--white); margin-left:4px; }
+.country-guideline { margin-top:8px; font-size:.8rem; color:var(--muted); }
+.tldr { background:var(--white); border-left:4px solid var(--green); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:22px 26px; box-shadow:var(--shadow-sm); }
+.tldr-label { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.08em; color:var(--green); text-transform:uppercase; margin-bottom:8px; }
+.tldr p { color:var(--text); font-size:1rem; line-height:1.75; }
+.profile-verify-note { margin-top:16px; font-size:.78rem; color:var(--muted); font-style:italic; }
+.profile-h2 { font-size:1.5rem; margin-bottom:18px; padding-bottom:10px; border-bottom:2px solid var(--sage-light); }
+.profile-subh { font-size:1.1rem; margin:26px 0 12px; }
+.profile-note { font-size:.82rem; color:var(--muted); margin-bottom:14px; }
+.profile-table-wrap { width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--white); }
+.profile-table { width:100%; border-collapse:collapse; font-size:.84rem; min-width:560px; }
+.profile-table th { background:var(--cream); color:var(--ink); font-weight:600; text-align:left; padding:12px 14px; white-space:nowrap; border-bottom:2px solid var(--line); }
+.profile-table td { padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--text); line-height:1.6; }
+.profile-table tr:last-child td { border-bottom:0; }
+.profile-table tbody tr:hover { background:var(--cream-2); }
+.pill { display:inline-block; font-size:.75rem; padding:3px 10px; border-radius:999px; line-height:1.5; }
+.pill-ok { background:var(--sage-light); color:var(--ink); }
+.pill-warn { background:#f6efe1; color:#8a6520; }
+.pill-neutral { background:var(--cream); color:var(--muted); }
+.profile-legal { list-style:none; padding:0; display:grid; gap:10px; }
+.profile-legal li { position:relative; padding-left:22px; color:var(--text); font-size:.9rem; }
+.profile-legal li::before { content:''; position:absolute; left:0; top:10px; width:8px; height:8px; border-radius:2px; background:var(--gold); }
+.profile-disclaimer { margin-top:18px; padding:14px 18px; background:var(--gold-light); border-radius:var(--radius-sm); font-size:.85rem; color:#6b4f1c; }
+.profile-faq { display:grid; gap:14px; }
+.profile-faq-item { background:var(--white); border:1px solid var(--line); border-radius:var(--radius-sm); padding:20px 22px; }
+.profile-faq-item h3 { font-family:var(--serif); font-size:1.1rem; color:var(--ink); margin-bottom:8px; }
+.profile-faq-item p { font-size:.9rem; line-height:1.8; color:var(--text); }
+@media (max-width: 900px) {
+  .profile-idgrid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .profile-idgrid { grid-template-columns:1fr; }
+}
+
+/* Additional destination palettes (10 destinations) */
+.dest-visual.ru::before { background: linear-gradient(135deg, #e6e2ec, #c6bcd8); }
+.dest-visual.ge::before { background: linear-gradient(135deg, #eae4dc, #d2c1b0); }
+.dest-visual.kg::before { background: linear-gradient(135deg, #dfe9e4, #b7d0c2); }
+.dest-visual.co::before { background: linear-gradient(135deg, #f0e6d8, #dfc39c); }
+.dest-visual.mx::before { background: linear-gradient(135deg, #e7ebdd, #c8d6b2); }
+.dest-visual.tw::before { background: linear-gradient(135deg, #dfe7ec, #b9cbd9); }

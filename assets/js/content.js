@@ -61,7 +61,13 @@ const CONTENT = {
         { country: '美国', en: 'United States', desc: '技术领先，实验室与基因筛查体系成熟。', count: '42 家合作诊所', tags: ['技术领先', 'PGT 筛查'] },
         { country: '泰国', en: 'Thailand', desc: '性价比较高，中文服务完善，流程成熟。', count: '28 家合作诊所', tags: ['高性价比', '中文服务'] },
         { country: '日本', en: 'Japan', desc: '精细医疗与严谨流程，适合重视体验的家庭。', count: '19 家合作诊所', tags: ['精细医疗', '近距离'] },
-        { country: '马来西亚', en: 'Malaysia', desc: '合规框架清晰，费用相对友好。', count: '15 家合作诊所', tags: ['合规清晰', '预算友好'] }
+        { country: '马来西亚', en: 'Malaysia', desc: '合规框架清晰，费用相对友好。', count: '15 家合作诊所', tags: ['合规清晰', '预算友好'] },
+        { country: '俄罗斯', en: 'Russia', desc: '实验室体系成熟，可提供遗传学检测等服务。', count: '示例数据', tags: ['机构信息', '资质核验'] },
+        { country: '格鲁吉亚', en: 'Georgia', desc: '近年国际患者服务发展较快，注意核验法律框架。', count: '示例数据', tags: ['国际患者', '资质核验'] },
+        { country: '吉尔吉斯斯坦', en: 'Kyrgyzstan', desc: '需重点核验卫生部牌照与第三方辅助生殖法律状态。', count: '示例数据', tags: ['牌照核验', '法规提示'] },
+        { country: '哥伦比亚', en: 'Colombia', desc: '拉美地区重要目的地，注意核验机构注册与法规。', count: '示例数据', tags: ['资质核验', '法规提示'] },
+        { country: '墨西哥', en: 'Mexico', desc: '距离北美较近，注意核验机构资质与适用法律。', count: '示例数据', tags: ['资质核验', '就近便利'] },
+        { country: '中国台湾地区', en: 'Taiwan region of China', desc: '医疗资源丰富，注意核验当地法规与机构资质。', count: '示例数据', tags: ['资质核验', '法规提示'] }
       ]
     },
     services: {
@@ -69,7 +75,7 @@ const CONTENT = {
       title: '从评估到迎来宝宝，全程陪伴',
       subtitle: '我们不做单一方案的推销，而是根据您的检查结果、预算与时间安排，整理出可比较的选项。',
       items: [
-        { icon: 'sparkles', title: '试管婴儿 IVF', desc: '从促排、取卵到胚胎移植，梳理每一步流程与注意事项。', points: ['方案对比', '流程说明', '费用预估'] },
+        { icon: 'sparkles', title: '试管婴儿IVF', desc: '从促排、取卵到胚胎移植，梳理每一步流程与注意事项，并可帮您预约医生远程沟通。', points: ['方案对比', '流程说明', '费用预估'] },
         { icon: 'snow', title: '冻卵与冻胚', desc: '为生育力保存提供时间与地点选择，解读适用的法律与流程。', points: ['生育力评估', '机构对比', '保存方案'] },
         { icon: 'dna', title: '基因筛查 PGT', desc: '了解胚胎植入前遗传学检测的适用范围、流程与报告解读。', points: ['适用人群', '检测流程', '报告解读'] },
         { icon: 'heart', title: '第三方辅助生殖', desc: '在合规框架下提供信息导航与流程说明，尊重不同家庭的构建方式。', points: ['法规说明', '机构信息', '流程陪伴'] }
@@ -136,19 +142,19 @@ const CONTENT = {
       disclaimer: '本站内容仅供参考，不构成医疗建议。具体诊疗方案请咨询专业医生。'
     },
     clinics: {
-      eyebrow: '诊所导航',
-      title: '按目的地与需求，找到合适的诊所',
-      subtitle: '以下为展示用的示例数据。正式上线后可替换为真实合作机构信息。',
-      searchPlaceholder: '搜索诊所名称或城市',
+      eyebrow: '机构资质档案',
+      title: '可核验的辅助生殖机构信息档案',
+      subtitle: '本页为信息汇编，不排序、不评分、不推荐机构。可按国家与治疗项目检索，查看机构的资质、准入规则与数据口径。',
+      searchPlaceholder: '搜索机构名称或城市',
       filterCountry: '国家 / 地区',
       filterService: '治疗项目',
       allCountries: '全部国家',
       allServices: '全部项目',
       resultPrefix: '共找到',
-      resultSuffix: '家诊所',
-      empty: '没有符合条件的诊所，试试放宽筛选条件。',
-      card: { view: '查看诊所', compare: '加入对比', contact: '咨询该诊所' },
-      note: '示例数据仅用于展示页面样式，不代表真实机构。'
+      resultSuffix: '家机构',
+      empty: '没有符合条件的机构，试试放宽筛选条件。',
+      card: { view: '查看资质档案', compare: '加入对比', contact: '咨询该机构' },
+      note: '示例档案仅用于展示字段结构，不代表真实机构；所有事实性字段均标注来源与核验日期。'
     },
     servicesPage: {
       eyebrow: '治疗方案',
@@ -158,7 +164,7 @@ const CONTENT = {
       includes: '您可以获得',
       faqTitle: '关于治疗方案的常见疑问',
       items: [
-        { icon: 'sparkles', title: '试管婴儿 IVF', desc: '梳理从检查、促排卵、取卵、受精到胚胎移植的完整路径，并解释不同方案的取舍。', points: ['个体化方案对比', '时间线与用药说明', '费用区间与影响因素', '风险与成功率说明'] },
+        { icon: 'sparkles', title: '试管婴儿IVF', desc: '梳理从检查、促排卵、取卵、受精到胚胎移植的完整路径，并解释不同方案的取舍，可帮您预约医生远程沟通。', points: ['个体化方案对比', '时间线与用药说明', '费用区间与影响因素', '风险与成功率说明'] },
         { icon: 'snow', title: '冻卵与冻胚', desc: '帮助评估生育力保存的时机与适用地区，理解保存期限、法律限制与后续使用流程。', points: ['生育力评估要点', '不同地区法规对比', '保存流程与费用', '未来使用说明'] },
         { icon: 'dna', title: '基因筛查 PGT', desc: '解释胚胎植入前遗传学检测的适应证、取样流程与报告含义，辅助您与遗传顾问沟通。', points: ['适用情况说明', 'PGT-A / PGT-M 区别', '检测流程与周期', '报告解读要点'] },
         { icon: 'heart', title: '第三方辅助生殖', desc: '在合法合规的前提下，提供地区法规概览与流程信息，尊重不同家庭的构建路径。', points: ['地区法规概览', '合规机构信息', '流程与时间预期', '心理与法律支持'] }
@@ -227,7 +233,7 @@ const CONTENT = {
         channel: '希望的联系渠道',
         channelOptions: ['WhatsApp', '微信', 'LINE', 'Telegram', '邮箱', '电话'],
         interest: '咨询内容（可多选）',
-        interests: ['试管婴儿 IVF', '冻卵 / 冻胚', '基因筛查', '第三方辅助生殖', '其他'],
+        interests: ['试管婴儿IVF', '冻卵 / 冻胚', '基因筛查', '第三方辅助生殖', '预约医生远程沟通', '其他'],
         message: '补充说明（选填）', messagePh: '简单描述您的情况或想了解的问题…',
         agree: '我同意隐私政策，并授权顾问通过上述方式与我联系。',
         submit: '立即获取免费咨询',
@@ -345,7 +351,13 @@ const CONTENT = {
         { country: 'United States', en: '美国', desc: 'Leading technology with mature lab and genetic screening systems.', count: '42 partner clinics', tags: ['Advanced tech', 'PGT screening'] },
         { country: 'Thailand', en: '泰国', desc: 'Strong value, established processes and Chinese-speaking support.', count: '28 partner clinics', tags: ['Great value', 'Chinese support'] },
         { country: 'Japan', en: '日本', desc: 'Precision care and rigorous processes for a comfortable experience.', count: '19 partner clinics', tags: ['Precision care', 'Close to home'] },
-        { country: 'Malaysia', en: '马来西亚', desc: 'Clear regulatory framework and more accessible costs.', count: '15 partner clinics', tags: ['Clear rules', 'Budget friendly'] }
+        { country: 'Malaysia', en: '马来西亚', desc: 'Clear regulatory framework and more accessible costs.', count: '15 partner clinics', tags: ['Clear rules', 'Budget friendly'] },
+        { country: 'Russia', en: '俄罗斯', desc: 'Mature laboratory systems with genetic testing services available.', count: 'Sample data', tags: ['Clinic info', 'Credentials check'] },
+        { country: 'Georgia', en: '格鲁吉亚', desc: 'Growing international patient services; verify the legal framework.', count: 'Sample data', tags: ['International patients', 'Credentials check'] },
+        { country: 'Kyrgyzstan', en: '吉尔吉斯斯坦', desc: 'Verify MoH licence and third-party reproduction legal status.', count: 'Sample data', tags: ['Licence check', 'Legal notes'] },
+        { country: 'Colombia', en: '哥伦比亚', desc: 'A key Latin American destination; verify registration and rules.', count: 'Sample data', tags: ['Credentials check', 'Legal notes'] },
+        { country: 'Mexico', en: '墨西哥', desc: 'Close to North America; verify clinic credentials and applicable law.', count: 'Sample data', tags: ['Credentials check', 'Convenient'] },
+        { country: 'Taiwan region of China', en: '中国台湾地区', desc: 'Strong healthcare resources; verify local regulations and clinic credentials.', count: 'Sample data', tags: ['Credentials check', 'Legal notes'] }
       ]
     },
     services: {
@@ -420,19 +432,19 @@ const CONTENT = {
       disclaimer: 'Content on this site is for information only and is not medical advice. Please consult a qualified physician.'
     },
     clinics: {
-      eyebrow: 'Clinic Directory',
-      title: 'Find the right clinic by destination and need',
-      subtitle: 'The listings below are sample data for demonstration. Replace them with real partner clinics before launch.',
-      searchPlaceholder: 'Search clinic or city',
+      eyebrow: 'Institution Credential Profiles',
+      title: 'Verifiable profiles of assisted-reproduction institutions',
+      subtitle: 'An information compilation — not ranked, scored, or recommended. Search by country and treatment to review credentials, eligibility rules and data definitions.',
+      searchPlaceholder: 'Search institution or city',
       filterCountry: 'Country / region',
       filterService: 'Treatment',
       allCountries: 'All countries',
       allServices: 'All treatments',
       resultPrefix: 'Found',
-      resultSuffix: 'clinics',
-      empty: 'No clinics match your filters. Try broadening your search.',
-      card: { view: 'View clinic', compare: 'Save to compare', contact: 'Ask about this clinic' },
-      note: 'Sample listings are for layout demonstration only and do not represent real clinics.'
+      resultSuffix: 'institutions',
+      empty: 'No institutions match your filters. Try broadening your search.',
+      card: { view: 'View credential profile', compare: 'Save to compare', contact: 'Ask about this institution' },
+      note: 'Sample profiles illustrate the field structure only and do not represent real institutions; every factual field carries a source and verification date.'
     },
     servicesPage: {
       eyebrow: 'Treatments',
@@ -511,7 +523,7 @@ const CONTENT = {
         channel: 'Preferred contact channel',
         channelOptions: ['WhatsApp', 'WeChat', 'LINE', 'Telegram', 'Email', 'Phone call'],
         interest: 'What are you interested in? (multiple)',
-        interests: ['IVF', 'Egg / embryo freezing', 'Genetic testing', 'Third-party reproduction', 'Other'],
+        interests: ['IVF', 'Egg / embryo freezing', 'Genetic testing', 'Third-party reproduction', 'Book a remote doctor consultation', 'Other'],
         message: 'Anything else? (optional)', messagePh: 'Briefly describe your situation or questions…',
         agree: 'I agree to the privacy policy and authorize a consultant to contact me via the channel above.',
         submit: 'Get my free consultation',
@@ -570,20 +582,310 @@ const CONTENT = {
       demoNote: 'Demo form: submission shows a success message but does not send data. Connect an email service or form provider to go live.'
     },
     notFound: { title: 'Page not found', text: 'The page you were looking for doesn’t exist or has moved.', button: 'Back to home' }
+  },
+
+  es: {
+    meta: {
+      title: 'ivfnav | Directorio de clínicas de FIV y consulta gratuita',
+      description: 'ivfnav te conecta con clínicas de fertilidad verificadas en todo el mundo, comparaciones claras de tratamientos y consultas gratuitas uno a uno en español.'
+    },
+    topbar: {
+      note: 'Primera consulta gratuita · Un asesor responde en 24 horas',
+      cta: 'Empezar'
+    },
+    nav: {
+      home: 'Inicio',
+      clinics: 'Directorio de clínicas',
+      services: 'Tratamientos',
+      about: 'Sobre nosotros',
+      faq: 'Preguntas frecuentes',
+      contact: 'Contacto',
+      cta: 'Obtén un plan gratis',
+      menu: 'Abrir menú'
+    },
+    common: {
+      learnMore: 'Saber más',
+      viewClinics: 'Ver clínicas',
+      book: 'Reservar una consulta',
+      allServices: 'Todos los tratamientos',
+      readMore: 'Leer más',
+      backHome: 'Volver al inicio',
+      from: 'desde',
+      verified: 'Verificado',
+      popular: 'Popular'
+    },
+    hero: {
+      eyebrow: 'FIV en el extranjero · Todo en un solo lugar',
+      titleTop: 'Tu camino hacia la maternidad,',
+      titleBottom: 'empieza por elegir la clínica adecuada',
+      subtitle: 'Te ponemos en contacto con centros de fertilidad cuidadosamente seleccionados, comparaciones claras de tratamientos y asesoramiento dedicado en español en cada paso.',
+      primary: 'Recibe tu plan gratis',
+      secondary: 'Explorar clínicas',
+      trust: ['Atención en español', 'Privacidad estricta', 'Respuesta en 24 horas'],
+      cardTop: 'Un equipo en el que puedes confiar',
+      cardTitle: 'Cada historia feliz comienza\ncon una conversación sincera',
+      cardText: 'Desde tu primera evaluación hasta tu llegada al extranjero, caminamos contigo.',
+      cardBadge: 'Asesor dedicado 1 a 1'
+    },
+    stats: [
+      { value: '120+', label: 'Clínicas asociadas' },
+      { value: '10', label: 'Países y regiones' },
+      { value: '24h', label: 'Respuesta del asesor' },
+      { value: '4.9', label: 'Valoración / 5' }
+    ],
+    destinations: {
+      eyebrow: 'Destinos populares',
+      title: 'Conectado con la mejor atención reproductiva del mundo',
+      subtitle: 'Cada país difiere en normativa, experiencia y coste. Te ayudamos a encontrar el mejor lugar para empezar.',
+      items: [
+        { country: 'Estados Unidos', en: '美国', desc: 'Tecnología líder con laboratorios y cribado genético consolidados.', count: '42 clínicas asociadas', tags: ['Tecnología avanzada', 'Cribado PGT'] },
+        { country: 'Tailandia', en: '泰国', desc: 'Buena relación calidad-precio, procesos consolidados y atención en español.', count: '28 clínicas asociadas', tags: ['Buena relación', 'Atención en español'] },
+        { country: 'Japón', en: '日本', desc: 'Atención precisa y procesos rigurosos para una experiencia cómoda.', count: '19 clínicas asociadas', tags: ['Atención precisa', 'Cercanía'] },
+        { country: 'Malasia', en: '马来西亚', desc: 'Marco normativo claro y costes más accesibles.', count: '15 clínicas asociadas', tags: ['Normas claras', 'Presupuesto'] },
+        { country: 'Rusia', en: '俄罗斯', desc: 'Sistemas de laboratorio consolidados con servicios de pruebas genéticas.', count: 'Datos de ejemplo', tags: ['Info. de clínicas', 'Verificación'] },
+        { country: 'Georgia', en: '格鲁吉亚', desc: 'Servicios para pacientes internacionales en crecimiento; verifica el marco legal.', count: 'Datos de ejemplo', tags: ['Pacientes internacionales', 'Verificación'] },
+        { country: 'Kirguistán', en: '吉尔吉斯斯坦', desc: 'Verifica la licencia del Ministerio de Salud y el estatus legal de la reproducción de terceros.', count: 'Datos de ejemplo', tags: ['Verificación de licencia', 'Notas legales'] },
+        { country: 'Colombia', en: '哥伦比亚', desc: 'Destino clave en Latinoamérica; verifica el registro de la clínica y la normativa.', count: 'Datos de ejemplo', tags: ['Verificación', 'Notas legales'] },
+        { country: 'México', en: '墨西哥', desc: 'Cerca de Norteamérica; verifica las credenciales y la legislación aplicable.', count: 'Datos de ejemplo', tags: ['Verificación', 'Practicidad'] },
+        { country: 'Región de Taiwán de China', en: '中国台湾地区', desc: 'Recursos sanitarios sólidos; verifica la normativa local y las credenciales de la clínica.', count: 'Datos de ejemplo', tags: ['Verificación', 'Notas legales'] }
+      ]
+    },
+    services: {
+      eyebrow: 'Qué hacemos',
+      title: 'Contigo desde la evaluación hasta la llegada',
+      subtitle: 'No impulsamos un solo tratamiento. Organizamos opciones comparables según tus resultados, presupuesto y timing.',
+      items: [
+        { icon: 'sparkles', title: 'FIV (fertilización in vitro)', desc: 'Desde la estimulación hasta la transferencia, detallamos cada paso y qué esperar.', points: ['Comparación de planes', 'Guía del proceso', 'Estimación de costes'] },
+        { icon: 'snow', title: 'Crioconservación de óvulos y embriones', desc: 'Opciones para preservar la fertilidad, con contexto legal y de procedimiento claro.', points: ['Evaluación de fertilidad', 'Comparación de clínicas', 'Plan de conservación'] },
+        { icon: 'dna', title: 'Pruebas genéticas (PGT)', desc: 'Entiende para quién es el PGT, cómo funciona y cómo interpretar los resultados.', points: ['Elegibilidad', 'Proceso de prueba', 'Interpretación del informe'] },
+        { icon: 'heart', title: 'Reproducción de terceros', desc: 'Información y orientación dentro de marcos legales cumplidos.', points: ['Resumen legal', 'Info. de clínicas', 'Apoyo en el proceso'] }
+      ]
+    },
+    why: {
+      eyebrow: 'Por qué ivfnav',
+      title: 'Más que un directorio: caminamos contigo',
+      items: [
+        { icon: 'shield', title: 'Selección rigurosa', desc: 'Cada clínica asociada se verifica por credenciales, estándares de laboratorio y opiniones de pacientes.' },
+        { icon: 'message', title: 'Atención en español', desc: 'Un asesor dedicado te ayuda con la comunicación desde la consulta hasta la cita.' },
+        { icon: 'clock', title: 'Respuesta rápida', desc: 'Normalmente 2–4 h en días laborables; mensajería instantánea para urgencias.' },
+        { icon: 'lock', title: 'Privacidad primero', desc: 'Tu información solo se usa para la consulta y nunca se vende ni se comparte.' }
+      ],
+      visualTop: 'Nuestra promesa',
+      visualTitle: 'Déjanos lo complicado.\nDéjate la tranquilidad a ti.',
+      visualText: 'Respuestas claras. Orientación cercana.'
+    },
+    process: {
+      eyebrow: 'Cómo funciona',
+      title: 'Cuatro pasos para iniciar tu plan',
+      steps: [
+        { n: '01', title: 'Cuéntanos qué necesitas', desc: 'Deja tus datos y un breve resumen: solo toma unos minutos.' },
+        { n: '02', title: 'Habla con un asesor', desc: 'Revisamos tu historia, presupuesto y timing, y aclaramos las preguntas clave.' },
+        { n: '03', title: 'Compara tus opciones', desc: 'Organizamos clínicas y planes con diferencias, costes y riesgos claros.' },
+        { n: '04', title: 'Sigue acompañado', desc: 'Ayuda con reservas, viaje, tratamiento y seguimiento durante todo el proceso.' }
+      ]
+    },
+    testimonials: {
+      eyebrow: 'Voces reales',
+      title: 'Sus historias nos impulsan',
+      items: [
+        { quote: 'El asesor presentó las opciones de varios países con mucha claridad. Por fin supimos por dónde empezar.', name: 'Sra. L', detail: 'Consulta de FIV en EE. UU. · 2025' },
+        { quote: 'Alguien hizo seguimiento de cada paso. El idioma nunca fue un problema y nos sentimos mucho más tranquilos.', name: 'Sr. W', detail: 'Acompañamiento en Tailandia · 2025' },
+        { quote: 'Respetaron nuestra privacidad y respondieron cada pregunta con paciencia. Lo recomendamos a amigos.', name: 'Sra. Z', detail: 'Consulta de crioconservación · 2026' }
+      ]
+    },
+    faqPreview: {
+      eyebrow: 'Preguntas frecuentes',
+      title: 'Preguntas que quizá te hagas',
+      more: 'Ver todas las preguntas',
+      items: [
+        { q: '¿La primera consulta es gratuita?', a: 'Sí, completamente gratuita. Tu asesor ofrece orientación general según tu situación. Solo hay costes si decides continuar con un servicio.' },
+        { q: '¿Cuánto tardaré en recibir respuesta?', a: 'Normalmente entre 2 y 4 h en días laborables, o la mañana del siguiente día hábil si escribes el fin de semana. Para urgencias, usa la mensajería instantánea.' },
+        { q: '¿Qué países cubrís?', a: 'Estados Unidos, Tailandia, Japón, Malasia y más. Seguimos añadiendo clínicas verificadas en otras regiones.' },
+        { q: '¿Están seguros mis datos personales?', a: 'Sí. Seguimos una política de privacidad estricta y nunca vendemos ni divulgamos tu información a terceros.' }
+      ]
+    },
+    cta: {
+      title: '¿Listo para empezar?',
+      subtitle: 'Comparte tus necesidades y deja que un asesor aclare tu siguiente paso. La primera conversación es gratuita.',
+      primary: 'Reservar una consulta gratis',
+      secondary: 'Escríbenos por WhatsApp'
+    },
+    footer: {
+      tagline: 'Orientación clara, fiable y humana para la fertilidad en el extranjero.',
+      columns: [
+        { title: 'Explorar', links: [{ t: 'Directorio de clínicas', h: '/clinics' }, { t: 'Tratamientos', h: '/services' }, { t: 'Sobre nosotros', h: '/about' }] },
+        { title: 'Ayuda', links: [{ t: 'Preguntas frecuentes', h: '/faq' }, { t: 'Contacto', h: '/contact' }, { t: 'Política de privacidad', h: '/privacy' }] }
+      ],
+      contactTitle: 'Habla con un asesor',
+      contactLines: ['Correo: hello@ivfnav.com', 'WhatsApp / WeChat / LINE / Telegram', 'Lun–Vie 9:00–20:00 (GMT+8)'],
+      copyright: '© 2026 ivfnav. Todos los derechos reservados.',
+      disclaimer: 'El contenido de este sitio es informativo y no constituye asesoramiento médico. Consulta a un médico cualificado.'
+    },
+    clinics: {
+      eyebrow: 'Perfiles de credenciales',
+      title: 'Perfiles verificables de instituciones de reproducción asistida',
+      subtitle: 'Una recopilación de información: sin clasificación, puntuación ni recomendación. Busca por país y tratamiento para revisar credenciales, normas de acceso y definiciones de datos.',
+      searchPlaceholder: 'Buscar institución o ciudad',
+      filterCountry: 'País / región',
+      filterService: 'Tratamiento',
+      allCountries: 'Todos los países',
+      allServices: 'Todos los tratamientos',
+      resultPrefix: 'Se encontraron',
+      resultSuffix: 'instituciones',
+      empty: 'Ninguna institución coincide con los filtros. Prueba a ampliar la búsqueda.',
+      card: { view: 'Ver perfil de credenciales', compare: 'Guardar para comparar', contact: 'Consultar sobre esta institución' },
+      note: 'Los perfiles de ejemplo solo ilustran la estructura de campos y no representan instituciones reales; cada dato factual lleva una fuente y una fecha de verificación.'
+    },
+    servicesPage: {
+      eyebrow: 'Tratamientos',
+      title: 'Opciones complejas, explicadas con claridad',
+      subtitle: 'Cada tratamiento se explica según elegibilidad, proceso, duración y coste, para que hables con tu médico con confianza.',
+      detailButton: 'Consultar sobre este tratamiento',
+      includes: 'Qué obtienes',
+      faqTitle: 'Dudas frecuentes sobre los tratamientos',
+      items: [
+        { icon: 'sparkles', title: 'FIV (fertilización in vitro)', desc: 'Una visión completa de pruebas, estimulación, extracción, fecundación y transferencia, con sus ventajas y desventajas.', points: ['Comparación de planes personalizados', 'Calendario y medicación', 'Rangos de coste y factores', 'Riesgos y tasas de éxito'] },
+        { icon: 'snow', title: 'Crioconservación de óvulos y embriones', desc: 'Cuándo preservar la fertilidad, dónde está permitido y cómo funcionan la conservación y el uso posterior.', points: ['Conceptos de evaluación', 'Normativa por destino', 'Proceso y costes', 'Uso futuro'] },
+        { icon: 'dna', title: 'Pruebas genéticas (PGT)', desc: 'Para quién es el PGT, cómo se toman las muestras y qué significa el informe para tus decisiones.', points: ['Elegibilidad', 'PGT-A frente a PGT-M', 'Proceso de prueba', 'Interpretación del informe'] },
+        { icon: 'heart', title: 'Reproducción de terceros', desc: 'Resumen legal e información del proceso dentro de marcos cumplidos, respetando cada camino hacia la maternidad.', points: ['Resumen legal por región', 'Información de clínicas cumplidoras', 'Plazos previstos', 'Apoyo emocional y legal'] }
+      ],
+      faq: [
+        { q: '¿Cómo sé qué tratamiento me conviene?', a: 'Depende de la edad, los resultados, los antecedentes y tus objetivos. Un asesor revisa tu situación y organiza opciones comparables; la decisión final debe seguir el consejo clínico de tu médico.' },
+        { q: '¿Cuánto suele costar el tratamiento?', a: 'Los costes varían mucho según país, clínica y plan. Ofrecemos un rango orientativo y los factores que lo afectan; el presupuesto final lo da la clínica.' },
+        { q: '¿Cuánto dura el proceso?', a: 'Desde la primera consulta hasta completar un ciclo suelen pasar semanas o meses, según las pruebas, el tipo de tratamiento y tu respuesta. Tu asesor te dará un calendario aproximado.' }
+      ]
+    },
+    about: {
+      eyebrow: 'Sobre nosotros',
+      title: 'Que cada decisión esté bien informada',
+      storyTitle: 'Por qué creamos ivfnav',
+      story: [
+        'La información sobre fertilidad está dispersa, es muy técnica y a menudo se mezcla con afirmaciones difíciles de verificar. Las familias suelen tener más dificultades para encontrar respuestas claras justo cuando más las necesitan.',
+        'ivfnav nació para cerrar esa brecha: información verificada de clínicas, explicaciones comparables de tratamientos y experiencias reales de servicio en un mismo lugar, con asesores en español a tu lado durante todo el proceso.',
+        'No hacemos promesas exageradas ni tomamos decisiones médicas por ti. Hacemos que la información sea clara y las preguntas precisas, para que tú y tu médico decidáis juntos.'
+      ],
+      missionTitle: 'Nuestros principios',
+      values: [
+        { icon: 'check', title: 'Información verificable', desc: 'Credenciales, estándares de laboratorio y opiniones se comprueban desde varios ángulos.' },
+        { icon: 'scale', title: 'Elección imparcial', desc: 'Mostramos diferencias entre países y planes en lugar de impulsar una sola opción.' },
+        { icon: 'heart', title: 'Comunicación cercana', desc: 'Respetamos tu ritmo y tu privacidad, y respondemos cada pregunta con paciencia.' }
+      ],
+      teamTitle: 'Nuestros asesores (ejemplo)',
+      teamSubtitle: 'Perfiles de ejemplo para demostración. Sustitúyelos por miembros reales más adelante.',
+      team: [
+        { name: 'Sra. Chen', role: 'Asesora senior de fertilidad', desc: '8 años de experiencia en planificación de tratamientos en EE. UU. y Tailandia.' },
+        { name: 'Sra. Lin', role: 'Coordinadora de atención en español', desc: 'Apoya la comunicación y las reservas; conoce los procesos en Japón y Malasia.' },
+        { name: 'Sr. Li', role: 'Asesor de evaluación de tratamientos', desc: 'Se centra en interpretar resultados y comparar vías de tratamiento.' }
+      ],
+      numberTitle: 'En cifras',
+      numbers: [
+        { value: '120+', label: 'Clínicas asociadas' },
+        { value: '10', label: 'Países' },
+        { value: '3.000+', label: 'Familias atendidas' },
+        { value: '4.9', label: 'Valoración media' }
+      ]
+    },
+    contact: {
+      eyebrow: 'Contacto',
+      title: 'Comienza tu camino hacia la maternidad',
+      subtitle: 'Comparte algunos datos y un asesor senior te contactará en 24 horas por el canal que prefieras con una primera evaluación gratuita.',
+      benefits: [
+        { icon: 'gift', title: 'Consulta gratuita 1 a 1', desc: 'La primera conversación es gratuita, sin costes ocultos.' },
+        { icon: 'clock', title: 'Respuesta en 24 horas', desc: 'Un asesor te contacta de forma proactiva: sin esperas largas.' },
+        { icon: 'globe', title: 'Red global', desc: 'Centros de fertilidad de calidad en EE. UU., Tailandia, Japón, Malasia y más.' },
+        { icon: 'message', title: 'Atención en español', desc: 'Un asesor dedicado te acompaña desde la consulta hasta el tratamiento.' }
+      ],
+      directTitle: 'Contáctanos directamente',
+      directSubtitle: 'Elige lo que te resulte más cómodo: te responderemos lo antes posible.',
+      channels: [
+        { icon: 'mail', name: 'Correo', value: 'hello@ivfnav.com', href: 'mailto:hello@ivfnav.com', action: 'Enviar correo' },
+        { icon: 'whatsapp', name: 'WhatsApp', value: '+1 (555) 000-0000', href: 'https://wa.me/15550000000', action: 'Iniciar chat' },
+        { icon: 'message', name: 'WeChat', value: 'ivfnav_official', href: '#', action: 'Copiar ID', copy: 'ivfnav_official' },
+        { icon: 'send', name: 'Telegram', value: '@ivfnav', href: 'https://t.me/ivfnav', action: 'Abrir chat' },
+        { icon: 'message', name: 'LINE', value: '@ivfnav', href: 'https://line.me/ti/p/~ivfnav', action: 'Añadir amigo' }
+      ],
+      formTitle: 'Reservar una consulta gratuita',
+      formSubtitle: 'Los campos con * son obligatorios. Tus datos solo los ve tu asesor.',
+      form: {
+        name: 'Nombre *', namePh: '¿Cómo te llamamos?',
+        email: 'Correo', emailPh: 'nombre@ejemplo.com',
+        phone: 'Teléfono / cuenta de mensajería *', phonePh: 'Número o ID de WeChat / WhatsApp',
+        channel: 'Canal de contacto preferido',
+        channelOptions: ['WhatsApp', 'WeChat', 'LINE', 'Telegram', 'Correo', 'Llamada'],
+        interest: '¿Qué te interesa? (varios)',
+        interests: ['FIV', 'Crioconservación de óvulos / embriones', 'Pruebas genéticas', 'Reproducción de terceros', 'Reservar consulta remota con un médico', 'Otro'],
+        message: '¿Algo más? (opcional)', messagePh: 'Describe brevemente tu situación o tus preguntas…',
+        agree: 'Acepto la política de privacidad y autorizo a un asesor a contactarme por el canal indicado.',
+        submit: 'Obtener mi consulta gratuita',
+        submitting: 'Enviando…'
+      },
+      successTitle: 'Solicitud recibida',
+      successText: 'Un asesor te contactará por tu canal preferido en un plazo de 24 horas.',
+      successAgain: 'Enviar otra solicitud',
+      errorText: 'Introduce tu nombre y al menos un método de contacto.'
+    },
+    faqPage: {
+      eyebrow: 'Preguntas frecuentes',
+      title: 'Preguntas respondidas',
+      subtitle: '¿No encuentras lo que buscas? Nuestros asesores estarán encantados de ayudarte.',
+      cta: 'Preguntar a un asesor',
+      groups: [
+        { title: 'Consulta y proceso', items: [
+          { q: '¿La primera consulta es gratuita?', a: 'Sí, completamente gratuita. Tu asesor ofrece orientación general según tu situación y te ayuda a entender los planes y países adecuados. Solo hay costes si decides continuar.' },
+          { q: '¿Cuánto tarda en responder alguien?', a: 'Normalmente entre 2 y 4 h en días laborables; la mañana del siguiente día hábil si es fin de semana. Para urgencias, contáctanos directamente por WhatsApp.' },
+          { q: '¿Qué debo preparar para la primera llamada?', a: 'Ayuda tener informes anteriores, antecedentes de tratamiento y tus preguntas principales. Si aún no tienes documentos, no pasa nada: tu asesor te dirá qué reunir.' },
+          { q: '¿Me recomendarán una clínica de inmediato?', a: 'No. Primero conocemos tu situación y luego preparamos opciones comparables con diferencias, costes y plazos claros. La decisión final sigue el consejo de tu médico.' }
+        ]},
+        { title: 'Tratamientos y costes', items: [
+          { q: '¿Qué países cubrís?', a: 'Estados Unidos, Tailandia, Japón, Malasia y más. Consulta el directorio de clínicas para ver los listados actuales.' },
+          { q: '¿Cuánto cuesta el tratamiento?', a: 'Varía mucho según país, clínica y plan. Los asesores dan rangos orientativos y factores; el presupuesto final lo confirma la clínica.' },
+          { q: '¿Cómo interpretar las tasas de éxito?', a: 'Los resultados dependen de la edad, el diagnóstico y el protocolo, y las clínicas pueden contarlos de forma distinta. Te ayudamos a entender qué significan las cifras más allá del titular.' },
+          { q: '¿Hay planes de pago?', a: 'Algunas regiones y clínicas ofrecen cuotas o financiación de terceros. Tu asesor puede explicarte las opciones y los requisitos.' }
+        ]},
+        { title: 'Privacidad y seguridad', items: [
+          { q: '¿Están seguros mis datos personales?', a: 'Sí. Seguimos una política de privacidad estricta y usamos tus datos solo para la consulta. Nunca los vendemos ni los divulgamos a terceros.' },
+          { q: '¿Puedo consultar de forma anónima?', a: 'Puedes empezar con una conversación general por mensajería. Una devolución de llamada o una evaluación formal requieren datos de contacto básicos.' }
+        ]}
+      ]
+    },
+    privacy: {
+      eyebrow: 'Legal',
+      title: 'Política de privacidad',
+      updated: 'Última actualización: 11 de diciembre de 2026',
+      intro: 'Esta política explica cómo ivfnav («nosotros») recopila, usa y protege tu información personal. Al usar este sitio entiendes y aceptas esta política.',
+      sections: [
+        { title: '1. Información que recopilamos', body: 'Cuando envías un formulario de consulta o nos contactas por mensajería, podemos recopilar tu nombre, correo, teléfono, cuenta de mensajería, temas elegidos y cualquier detalle que decidas compartir. También podemos recopilar estadísticas básicas de uso para mejorar el sitio.' },
+        { title: '2. Cómo la usamos', body: 'Tu información se usa solo para responder consultas, ofrecer información de clínicas y tratamientos, organizar llamadas con asesores y mejorar nuestros servicios. No la usamos para fines ajenos a la consulta.' },
+        { title: '3. Compartir información', body: 'No vendemos, alquilamos ni divulgamos tu información. Para prestar el servicio que solicitas, podemos compartir los datos necesarios con la clínica o el asesor correspondiente con tu autorización, bajo obligaciones de confidencialidad equivalentes.' },
+        { title: '4. Protección de datos', body: 'Aplicamos medidas técnicas y organizativas razonables para proteger tu información frente a accesos, divulgaciones o pérdidas no autorizados. Sin embargo, ningún entorno online puede garantizar seguridad absoluta.' },
+        { title: '5. Tus derechos', body: 'Puedes solicitar el acceso, la corrección o la eliminación de tu información personal, o retirar tu consentimiento en cualquier momento. Escribe a hello@ivfnav.com y responderemos en un plazo razonable.' },
+        { title: '6. Enlaces de terceros', body: 'Este sitio puede enlazar a sitios o servicios de terceros. No nos hacemos responsables de sus prácticas de privacidad y te recomendamos revisar sus políticas.' },
+        { title: '7. Aviso legal', body: 'El contenido de este sitio es solo informativo y no constituye diagnóstico ni consejo médico. Consulta siempre a un médico cualificado.' },
+        { title: '8. Actualizaciones', body: 'Podemos actualizar esta política de vez en cuando. La versión revisada se publicará aquí con una fecha actualizada.' }
+      ],
+      contactTitle: 'Contáctanos',
+      contactText: '¿Dudas sobre esta política? Escribe a hello@ivfnav.com.'
+    },
+    formExtra: {
+      copied: 'Copiado al portapapeles',
+      selectAtLeastOne: 'Selecciona al menos un tema.',
+      demoNote: 'Formulario de demostración: al enviar se muestra un mensaje de éxito pero no se envían datos. Conecta un servicio de correo o formularios para activarlo.'
+    },
+    notFound: { title: 'Página no encontrada', text: 'La página que buscabas no existe o se ha movido.', button: 'Volver al inicio' }
   }
 };
 
 /* 诊所示例数据（中英文各一份） */
 const CLINICS = {
   zh: [
-    { name: '加州生育医学中心（示例）', city: '洛杉矶', country: '美国', flag: 'us', rating: '4.9', reviews: '128', success: '62%', services: ['IVF', 'PGT', '冻胚'], tags: ['技术领先', '中文服务'], desc: '拥有独立胚胎实验室，提供从检查到移植的一站式服务。' },
-    { name: '曼谷生殖研究所（示例）', city: '曼谷', country: '泰国', flag: 'th', rating: '4.8', reviews: '204', success: '58%', services: ['IVF', '冻卵', 'IUI'], tags: ['高性价比', '中文服务'], desc: '成熟的中英文双语流程，顾问可全程陪同就诊。' },
-    { name: '东京生殖医疗中心（示例）', city: '东京', country: '日本', flag: 'jp', rating: '4.9', reviews: '96', success: '60%', services: ['IVF', 'PGT'], tags: ['精细医疗', '隐私保护'], desc: '重视细节与隐私，适合希望获得细致照护的家庭。' },
-    { name: '吉隆坡生育中心（示例）', city: '吉隆坡', country: '马来西亚', flag: 'my', rating: '4.7', reviews: '152', success: '55%', services: ['IVF', 'IUI', '冻胚'], tags: ['预算友好', '合规清晰'], desc: '流程透明，费用友好，适合预算规划明确的家庭。' },
-    { name: '纽约生殖健康中心（示例）', city: '纽约', country: '美国', flag: 'us', rating: '4.8', reviews: '175', success: '61%', services: ['IVF', '冻卵', 'PGT'], tags: ['基因筛查', '经验丰富'], desc: '提供全面的生育力评估与个体化促排方案。' },
-    { name: '清迈国际生殖中心（示例）', city: '清迈', country: '泰国', flag: 'th', rating: '4.7', reviews: '88', success: '56%', services: ['IVF', '冻胚'], tags: ['环境舒适', '中文服务'], desc: '环境安静舒适，适合希望放松心情的来访者。' },
-    { name: '大阪生育诊疗机构（示例）', city: '大阪', country: '日本', flag: 'jp', rating: '4.8', reviews: '73', success: '59%', services: ['IVF', 'IUI'], tags: ['近距离', '流程严谨'], desc: '流程严谨透明，提供清晰的治疗时间线说明。' },
-    { name: '槟城生殖医学中心（示例）', city: '槟城', country: '马来西亚', flag: 'my', rating: '4.6', reviews: '64', success: '54%', services: ['IVF', '冻卵'], tags: ['费用透明', '合规清晰'], desc: '费用结构清晰，顾问协助理解各项流程与文件。' }
+    { name: '加州生育医学中心（示例）', city: '洛杉矶', country: '美国', flag: 'us', rating: '4.9', reviews: '128', success: '62%', services: ['试管婴儿IVF', '基因筛查PGT', '冻胚移植'], tags: ['技术领先', '中文服务'], desc: '拥有独立胚胎实验室，提供从检查到移植的一站式服务。' },
+    { name: '曼谷生殖研究所（示例）', city: '曼谷', country: '泰国', flag: 'th', rating: '4.8', reviews: '204', success: '58%', services: ['试管婴儿IVF', '冻卵', '人工授精IUI'], tags: ['高性价比', '中文服务'], desc: '成熟的中英文双语流程，顾问可全程陪同就诊。' },
+    { name: '东京生殖医疗中心（示例）', city: '东京', country: '日本', flag: 'jp', rating: '4.9', reviews: '96', success: '60%', services: ['试管婴儿IVF', '基因筛查PGT'], tags: ['精细医疗', '隐私保护'], desc: '重视细节与隐私，适合希望获得细致照护的家庭。' },
+    { name: '吉隆坡生育中心（示例）', city: '吉隆坡', country: '马来西亚', flag: 'my', rating: '4.7', reviews: '152', success: '55%', services: ['试管婴儿IVF', '人工授精IUI', '冻胚移植'], tags: ['预算友好', '合规清晰'], desc: '流程透明，费用友好，适合预算规划明确的家庭。' },
+    { name: '纽约生殖健康中心（示例）', city: '纽约', country: '美国', flag: 'us', rating: '4.8', reviews: '175', success: '61%', services: ['试管婴儿IVF', '冻卵', '基因筛查PGT'], tags: ['基因筛查', '经验丰富'], desc: '提供全面的生育力评估与个体化促排方案。' },
+    { name: '清迈国际生殖中心（示例）', city: '清迈', country: '泰国', flag: 'th', rating: '4.7', reviews: '88', success: '56%', services: ['试管婴儿IVF', '冻胚移植'], tags: ['环境舒适', '中文服务'], desc: '环境安静舒适，适合希望放松心情的来访者。' },
+    { name: '大阪生育诊疗机构（示例）', city: '大阪', country: '日本', flag: 'jp', rating: '4.8', reviews: '73', success: '59%', services: ['试管婴儿IVF', '人工授精IUI'], tags: ['近距离', '流程严谨'], desc: '流程严谨透明，提供清晰的治疗时间线说明。' },
+    { name: '槟城生殖医学中心（示例）', city: '槟城', country: '马来西亚', flag: 'my', rating: '4.6', reviews: '64', success: '54%', services: ['试管婴儿IVF', '冻卵'], tags: ['费用透明', '合规清晰'], desc: '费用结构清晰，顾问协助理解各项流程与文件。' }
   ],
   en: [
     { name: 'California Fertility Medical Center (Sample)', city: 'Los Angeles', country: 'United States', flag: 'us', rating: '4.9', reviews: '128', success: '62%', services: ['IVF', 'PGT', 'FET'], tags: ['Advanced tech', 'Chinese support'], desc: 'An independent embryology lab with full service from testing to transfer.' },
@@ -594,5 +896,15 @@ const CLINICS = {
     { name: 'Chiang Mai International Fertility (Sample)', city: 'Chiang Mai', country: 'Thailand', flag: 'th', rating: '4.7', reviews: '88', success: '56%', services: ['IVF', 'FET'], tags: ['Calm setting', 'Chinese support'], desc: 'A quiet, comfortable environment for a more relaxed experience.' },
     { name: 'Osaka Fertility Clinic (Sample)', city: 'Osaka', country: 'Japan', flag: 'jp', rating: '4.8', reviews: '73', success: '59%', services: ['IVF', 'IUI'], tags: ['Close to home', 'Rigorous'], desc: 'Rigorous, transparent processes with a clear treatment timeline.' },
     { name: 'Penang Reproductive Medicine (Sample)', city: 'Penang', country: 'Malaysia', flag: 'my', rating: '4.6', reviews: '64', success: '54%', services: ['IVF', 'Egg freezing'], tags: ['Transparent cost', 'Clear rules'], desc: 'Clear cost structures, with consultants explaining each step and document.' }
+  ],
+  es: [
+    { name: 'Centro Médico de Fertilidad de California (Ejemplo)', city: 'Los Ángeles', country: 'Estados Unidos', flag: 'us', rating: '4.9', reviews: '128', success: '62%', services: ['FIV', 'PGT', 'Transferencia'], tags: ['Tecnología avanzada', 'Atención en español'], desc: 'Laboratorio de embriología independiente con servicio completo desde pruebas hasta transferencia.' },
+    { name: 'Instituto de Fertilidad de Bangkok (Ejemplo)', city: 'Bangkok', country: 'Tailandia', flag: 'th', rating: '4.8', reviews: '204', success: '58%', services: ['FIV', 'Crioconservación', 'IUI'], tags: ['Buena relación', 'Atención en español'], desc: 'Flujos bilingües consolidados con asesores que acompañan las citas.' },
+    { name: 'Centro Reproductivo de Tokio (Ejemplo)', city: 'Tokio', country: 'Japón', flag: 'jp', rating: '4.9', reviews: '96', success: '60%', services: ['FIV', 'PGT'], tags: ['Atención precisa', 'Privacidad'], desc: 'Atención detallista y privada para familias que valoran la atención cercana.' },
+    { name: 'Centro de Fertilidad de Kuala Lumpur (Ejemplo)', city: 'Kuala Lumpur', country: 'Malasia', flag: 'my', rating: '4.7', reviews: '152', success: '55%', services: ['FIV', 'IUI', 'Transferencia'], tags: ['Presupuesto', 'Normas claras'], desc: 'Procesos transparentes y costes accesibles para una planificación cuidadosa.' },
+    { name: 'Salud Reproductiva de Nueva York (Ejemplo)', city: 'Nueva York', country: 'Estados Unidos', flag: 'us', rating: '4.8', reviews: '175', success: '61%', services: ['FIV', 'Crioconservación', 'PGT'], tags: ['Cribado genético', 'Experiencia'], desc: 'Evaluaciones reproductivas completas y protocolos de estimulación personalizados.' },
+    { name: 'Fertilidad Internacional de Chiang Mai (Ejemplo)', city: 'Chiang Mai', country: 'Tailandia', flag: 'th', rating: '4.7', reviews: '88', success: '56%', services: ['FIV', 'Transferencia'], tags: ['Entorno tranquilo', 'Atención en español'], desc: 'Un entorno tranquilo y cómodo para una experiencia más relajada.' },
+    { name: 'Clínica de Fertilidad de Osaka (Ejemplo)', city: 'Osaka', country: 'Japón', flag: 'jp', rating: '4.8', reviews: '73', success: '59%', services: ['FIV', 'IUI'], tags: ['Cercanía', 'Rigor'], desc: 'Procesos rigurosos y transparentes con un calendario de tratamiento claro.' },
+    { name: 'Medicina Reproductiva de Penang (Ejemplo)', city: 'Penang', country: 'Malasia', flag: 'my', rating: '4.6', reviews: '64', success: '54%', services: ['FIV', 'Crioconservación'], tags: ['Coste transparente', 'Normas claras'], desc: 'Estructuras de coste claras, con asesores que explican cada paso y documento.' }
   ]
 };
