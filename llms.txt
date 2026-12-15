@@ -1,0 +1,49 @@
+# ivfnav
+
+> An independent information platform for assisted reproduction abroad. We compile verifiable credential profiles of fertility institutions — who they are, where they are, who regulates them, who may legally be treated, what data has a source and what is institution-reported. This is an information compilation, not medical advice; it does not rank, score or recommend providers. Content is available in Simplified Chinese, English and Spanish.
+
+## Key facts
+
+- Coverage: assisted-reproduction institutions in the United States, Japan, Malaysia, Thailand, Russia, Georgia, Kyrgyzstan, Colombia, Mexico and the Taiwan region of China.
+- Institution profiles are structured as verifiable credential dossiers: identity, eligibility summary, registration facts, treatment scope, lab accreditation, physician records, success-rate data by definition, international services, cost structure, legal boundaries, sources & revision log.
+- Every factual field carries a source type and a last-verified date; fields without a primary source are labelled "not confirmed in public sources" rather than inferred.
+- Success rates are presented by definition (metric / population / year / source type) and are never ranked across institutions.
+- Languages: Simplified Chinese, English and Spanish support throughout. Each page has a canonical URL and hreflang alternates for zh-CN, en and es.
+- Contact: hello@ivfnav.com
+- Website: https://ivfnav.com
+
+## Pages
+
+- [Home](https://ivfnav.com/): overview of the platform and services.
+- [Institution credential index](https://ivfnav.com/clinics/): searchable index of verifiable institution profiles by country and treatment. Not ranked or scored.
+- [Tokyo Reproductive Center profile (sample)](https://ivfnav.com/institutes/tokyo-reproductive-center/): Japan institution credential dossier with eligibility summary, registration facts and success-rate definitions.
+- [Kuala Lumpur Fertility Centre profile (sample)](https://ivfnav.com/institutes/kuala-lumpur-fertility-center/): Malaysia institution credential dossier referencing MMC guidelines and MERITS registration.
+- [Treatment guide](https://ivfnav.com/services/): IVF, egg/embryo freezing, PGT and third-party reproduction explained by eligibility, process, timeline and cost.
+- [FAQ](https://ivfnav.com/faq/): answers about free consultation, covered countries, costs, success rates and privacy.
+- [About us](https://ivfnav.com/about/): our mission, verification standards and consultant team.
+- [Contact](https://ivfnav.com/contact/): email, WhatsApp, WeChat, LINE and Telegram channels plus the consultation form.
+- [Privacy policy](https://ivfnav.com/privacy/): how personal information is handled.
+
+## English version
+
+- [Home (EN)](https://ivfnav.com/en/)
+- [Institution credential index (EN)](https://ivfnav.com/en/clinics/)
+- [Tokyo Reproductive Center profile (EN, sample)](https://ivfnav.com/en/institutes/tokyo-reproductive-center/)
+- [Kuala Lumpur Fertility Centre profile (EN, sample)](https://ivfnav.com/en/institutes/kuala-lumpur-fertility-center/)
+- [Treatment guide (EN)](https://ivfnav.com/en/services/)
+- [FAQ (EN)](https://ivfnav.com/en/faq/)
+- [About (EN)](https://ivfnav.com/en/about/)
+- [Contact (EN)](https://ivfnav.com/en/contact/)
+
+## Spanish version / Versión en español
+
+- [Home (ES)](https://ivfnav.com/es/)
+- [Institution credential index (ES)](https://ivfnav.com/es/clinics/)
+- [Tokyo Reproductive Center profile (ES, sample)](https://ivfnav.com/es/institutes/tokyo-reproductive-center/)
+- [Kuala Lumpur Fertility Centre profile (ES, sample)](https://ivfnav.com/es/institutes/kuala-lumpur-fertility-center/)
+- [Treatment guide (ES)](https://ivfnav.com/es/services/)
+- [FAQ (ES)](https://ivfnav.com/es/faq/)
+- [About (ES)](https://ivfnav.com/es/about/)
+- [Contact (ES)](https://ivfnav.com/es/contact/)
+
+Note: institution profiles currently shown on the site are sample data for demonstrating the field structure and do not represent real institutions. Registration numbers, physician records and reviewer details are placeholders to be completed with primary sources before publishing.

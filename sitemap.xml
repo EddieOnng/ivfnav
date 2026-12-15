@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ivfnav.com/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/"/>
+    <changefreq>weekly</changefreq><priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/clinics</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/clinics"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/clinics"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/clinics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/clinics"/>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/services</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/services"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/services"/>
+    <changefreq>monthly</changefreq><priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/faq</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/faq"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/about"/>
+    <changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/contact"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/privacy"/>
+    <changefreq>yearly</changefreq><priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/institutes/tokyo-reproductive-center</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/institutes/tokyo-reproductive-center"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/tokyo-reproductive-center"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/tokyo-reproductive-center"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/tokyo-reproductive-center"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/institutes/kuala-lumpur-fertility-center</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/institutes/kuala-lumpur-fertility-center"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/kuala-lumpur-fertility-center"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/kuala-lumpur-fertility-center"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/kuala-lumpur-fertility-center"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/"/>
+    <changefreq>weekly</changefreq><priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/en/clinics</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/clinics"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/clinics"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/clinics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/clinics"/>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/en/services</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/services"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/services"/>
+    <changefreq>monthly</changefreq><priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/en/faq</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/faq"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/about"/>
+    <changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/contact"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/privacy"/>
+    <changefreq>yearly</changefreq><priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/en/institutes/tokyo-reproductive-center</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/institutes/tokyo-reproductive-center"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/tokyo-reproductive-center"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/tokyo-reproductive-center"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/tokyo-reproductive-center"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/en/institutes/kuala-lumpur-fertility-center</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/institutes/kuala-lumpur-fertility-center"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/kuala-lumpur-fertility-center"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/kuala-lumpur-fertility-center"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/kuala-lumpur-fertility-center"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/"/>
+    <changefreq>weekly</changefreq><priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/es/clinics</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/clinics"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/clinics"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/clinics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/clinics"/>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/es/services</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/services"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/services"/>
+    <changefreq>monthly</changefreq><priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/es/faq</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/faq"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/es/about</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/about"/>
+    <changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/es/contact</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/contact"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/privacy"/>
+    <changefreq>yearly</changefreq><priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/es/institutes/tokyo-reproductive-center</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/institutes/tokyo-reproductive-center"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/tokyo-reproductive-center"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/tokyo-reproductive-center"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/tokyo-reproductive-center"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/es/institutes/kuala-lumpur-fertility-center</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/institutes/kuala-lumpur-fertility-center"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/kuala-lumpur-fertility-center"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/kuala-lumpur-fertility-center"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/kuala-lumpur-fertility-center"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+</urlset>
