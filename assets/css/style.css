@@ -321,7 +321,7 @@ p { color: var(--muted); }
 .number-item .label { font-size: .84rem; color: rgba(255,255,255,.72); margin-top: 10px; }
 
 /* ---------- Contact ---------- */
-.contact-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 60px; align-items: start; }
+.contact-grid { display: grid; grid-template-columns: 1.06fr .94fr; gap: 60px; align-items: start; }
 .benefit-list { display: grid; gap: 18px; margin: 30px 0 44px; }
 .benefit { display: flex; gap: 14px; align-items: flex-start; }
 .benefit .ico { width: 24px; height: 24px; margin-top: 4px; }
@@ -743,3 +743,41 @@ p { color: var(--muted); }
 .side-more .ico { width: 13px; height: 13px; }
 .side-card-cta { background: var(--cream); }
 @media (max-width: 900px) { .clinic-detail { grid-template-columns: 1fr; } .clinic-detail-side { position: static; } }
+
+
+/* ---- Knowledge: cards are links to article pages ---- */
+.kb-card { padding: 0; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.kb-card-link { display: flex; flex-direction: column; height: 100%; padding: 26px 28px; color: inherit; text-decoration: none; }
+.kb-card:hover { border-color: var(--sage); box-shadow: 0 14px 30px rgba(31,107,92,.10); transform: translateY(-2px); }
+.kb-card:hover h3 { color: var(--green); }
+.kb-card-link h3 { transition: color .18s ease; }
+.kb-more { display: inline-flex; align-items: center; gap: 5px; margin-top: 2px; font-size: .8rem; font-weight: 600; color: var(--green); }
+.kb-more .ico { width: 13px; height: 13px; transition: transform .18s ease; }
+.kb-card:hover .kb-more .ico { transform: translateX(2px); }
+@media (max-width: 720px) { .kb-card-link { padding: 22px 20px; } }
+
+/* ---- Knowledge article page (/knowledge/:id) ---- */
+.kb-article-head { max-width: 780px; }
+.kb-article-head h1 { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.15rem); line-height: 1.32; color: var(--ink); }
+.kb-article-summary { margin-top: 14px; font-size: .95rem; line-height: 1.8; color: var(--muted); }
+.kb-article h2 { font-family: var(--serif); font-size: 1.24rem; line-height: 1.45; color: var(--ink); margin: 34px 0 10px; }
+.kb-article h2:first-child { margin-top: 0; }
+.kb-article p { font-size: .93rem; line-height: 1.95; color: var(--text); margin: 0 0 12px; }
+.kb-article ul { margin: 0 0 14px; padding-left: 20px; }
+.kb-article li { font-size: .93rem; line-height: 1.9; color: var(--text); margin-bottom: 6px; }
+.kb-article .kb-tip { margin-top: 28px; padding: 16px 18px; font-size: .88rem; }
+.article-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 40px 0 0; }
+.article-nav-item { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; text-decoration: none; color: var(--ink); transition: border-color .18s ease, box-shadow .18s ease; }
+.article-nav-item:hover { border-color: var(--green); box-shadow: 0 10px 24px rgba(31,107,92,.08); }
+.article-nav-item span { font-size: .72rem; color: var(--muted); letter-spacing: .05em; }
+.article-nav-item strong { font-size: .9rem; line-height: 1.55; font-weight: 600; }
+.article-nav-next { text-align: right; align-items: flex-end; }
+.article-back { margin-top: 20px; }
+.article-back .side-more .ico { transform: rotate(180deg); }
+@media (max-width: 640px) { .article-nav { grid-template-columns: 1fr; } .article-nav-next { text-align: left; align-items: flex-start; } }
+
+/* Knowledge list: row-wise grid (columns:2 flowed top-to-bottom and broke reading order) */
+.kb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; columns: auto; }
+.kb-card { display: flex; margin: 0; }
+.kb-card-link { flex: 1; }
+@media (max-width: 860px) { .kb-grid { grid-template-columns: 1fr; } }

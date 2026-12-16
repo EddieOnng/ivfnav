@@ -1,13 +1,13 @@
 /* ============================================================
-   ivfnav — 全站文案（中文 / English）
+   IVFNAV — 全站文案（中文 / English）
    后续修改页面文字，只需要改这个文件里对应的字段。
    ============================================================ */
 
 const CONTENT = {
   zh: {
     meta: {
-      title: 'ivfnav | 海外辅助生殖诊所导航与免费咨询',
-      description: 'ivfnav 为您提供海外辅助生殖诊所导航、治疗方案对比与免费一对一顾问咨询，覆盖美国、泰国、日本、马来西亚等热门目的地。'
+      title: 'IVFNAV | 海外辅助生殖诊所导航与免费咨询',
+      description: 'IVFNAV 为您提供海外辅助生殖诊所导航、治疗方案对比与免费一对一顾问咨询，覆盖美国、泰国、日本、马来西亚等热门目的地。'
     },
     topbar: {
       note: '免费初步咨询 · 专业顾问 24 小时内回复',
@@ -86,7 +86,7 @@ const CONTENT = {
       ]
     },
     why: {
-      eyebrow: '为什么选择 ivfnav',
+      eyebrow: '为什么选择 IVFNAV',
       title: '不只是导航，更是您的同行者',
       items: [
         { icon: 'shield', title: '严格筛选', desc: '合作机构均经过资质、实验室与患者反馈多维度核验。' },
@@ -139,7 +139,7 @@ const CONTENT = {
       ],
       items: [
         {
-          cat: 'basics', read: '约 3 分钟',
+          id: 'what-is-infertility', cat: 'basics',
           title: '什么是不孕症？什么时候该寻求专业帮助',
           summary: '备孕多久没怀上需要检查？年龄和既往病史如何影响就医时机。',
           sections: [
@@ -150,7 +150,7 @@ const CONTENT = {
           tip: '不孕原因需要夫妻双方共同评估，只查一方容易漏掉关键信息。'
         },
         {
-          cat: 'basics', read: '约 4 分钟',
+          id: 'what-is-ivf', cat: 'basics',
           title: '试管婴儿（IVF）是什么？一代、二代、三代有什么区别',
           summary: '体外受精的基本原理，以及 IVF、ICSI、PGT 各自解决什么问题。',
           sections: [
@@ -161,7 +161,7 @@ const CONTENT = {
           tip: '把“几代”理解为针对不同问题的不同工具，而不是手机型号式的代际升级。'
         },
         {
-          cat: 'basics', read: '约 3 分钟',
+          id: 'iui-vs-ivf', cat: 'basics',
           title: '人工授精（IUI）与试管婴儿怎么选',
           summary: '两种常见助孕方式的区别、适用场景与流程差异。',
           sections: [
@@ -172,7 +172,7 @@ const CONTENT = {
           tip: '先看输卵管、精液和卵巢功能三项评估结果，再和医生讨论选择哪种方式。'
         },
         {
-          cat: 'process', read: '约 4 分钟',
+          id: 'ivf-cycle-steps', cat: 'process',
           title: '一个试管婴儿周期要经历哪些步骤',
           summary: '从术前评估到验孕，按时间顺序拆解完整流程与大致周期长度。',
           sections: [
@@ -182,7 +182,7 @@ const CONTENT = {
           tip: '各中心方案差异较大，以上为一般时间线，具体以主治医生的安排为准。'
         },
         {
-          cat: 'process', read: '约 4 分钟',
+          id: 'stimulation-and-egg-retrieval', cat: 'process',
           title: '促排卵与取卵：过程、感受与注意事项',
           summary: '促排用药、卵泡监测、触发针与取卵手术到底会经历什么。',
           sections: [
@@ -193,7 +193,7 @@ const CONTENT = {
           tip: '促排期间保持正常饮水与饮食，避免剧烈运动和同房，按医嘱准时用药、按时复诊。'
         },
         {
-          cat: 'process', read: '约 4 分钟',
+          id: 'embryo-culture-and-transfer', cat: 'process',
           title: '胚胎培养、分级与囊胚移植',
           summary: '第 3 天胚胎与囊胚的区别，胚胎等级怎么看，移植一个还是两个。',
           sections: [
@@ -204,7 +204,7 @@ const CONTENT = {
           tip: '等级只是评估维度之一，不必因为一个字母或数字过度焦虑，可以请医生整体解释你的胚胎情况。'
         },
         {
-          cat: 'genetics', read: '约 4 分钟',
+          id: 'pgt-a-pgt-m-pgt-sr', cat: 'genetics',
           title: 'PGT-A、PGT-M、PGT-SR 有什么区别',
           summary: '三种胚胎植入前遗传学检测各自查什么、适合谁、能说明什么。',
           sections: [
@@ -215,7 +215,7 @@ const CONTENT = {
           tip: '若家族中有明确的遗传病史，建议在备孕或进入周期前先咨询遗传专科。'
         },
         {
-          cat: 'preserve', read: '约 3 分钟',
+          id: 'egg-freezing', cat: 'preserve',
           title: '冻卵：适合谁、流程与保存要点',
           summary: '卵子冷冻的适用人群、大致流程、解冻与后续使用要点。',
           sections: [
@@ -226,7 +226,7 @@ const CONTENT = {
           tip: '冻卵保存的是机会，不是锁定结果；建议先做 AMH 与卵泡评估，再决定是否值得尝试。'
         },
         {
-          cat: 'decision', read: '约 4 分钟',
+          id: 'reading-success-rates', cat: 'decision',
           title: '成功率数据怎么读：活产率、年龄分层与周期口径',
           summary: '为什么同一个“成功率”差距那么大？看懂数据必须问清的几件事。',
           sections: [
@@ -237,7 +237,7 @@ const CONTENT = {
           tip: '我们的机构档案页会按来源标注每个成功率数字的口径与统计人群，方便您逐条核对。'
         },
         {
-          cat: 'decision', read: '约 4 分钟',
+          id: 'preparing-care-abroad', cat: 'decision',
           title: '海外就医前要准备什么：检查、行程与费用',
           summary: '赴海外做试管前的资料、时间、费用与合规准备清单。',
           sections: [
@@ -366,7 +366,7 @@ const CONTENT = {
       ],
       contactTitle: '联系顾问',
       contactLines: ['邮箱：hello@ivfnav.com', 'WhatsApp / 微信 / LINE / Telegram', '工作日 9:00–20:00（GMT+8）'],
-      copyright: '© 2026 ivfnav. 保留所有权利。',
+      copyright: '© 2026 IVFNAV. 保留所有权利。',
       disclaimer: '本站内容仅供参考，不构成医疗建议。具体诊疗方案请咨询专业医生。'
     },
     clinics: {
@@ -411,11 +411,11 @@ const CONTENT = {
     about: {
       eyebrow: '关于我们',
       title: '让每一个选择，都有据可依',
-      storyTitle: '我们为什么做 ivfnav',
+      storyTitle: '我们为什么做 IVFNAV',
       story: [
-        '辅助生殖的信息往往分散、专业门槛高，且夹杂着大量难以核实的宣传。很多家庭在最需要清晰答案的时候，反而更难判断该相信谁。',
-        'ivfnav 希望成为一座桥梁：把经过核验的机构信息、可比较的方案说明和真实的服务体验整理在一起，再用中文顾问服务陪伴您走完整个过程。',
-        '我们不做夸大承诺，也不替您做医疗决定。我们做的，是把信息讲清楚，把问题问明白，让您和医生一起做出更合适的选择。'
+        '很多人是在一次次验孕失败后，才第一次听到“试管婴儿”。久备不孕、检查异常、年龄不等人，或医生一句“可以考虑辅助生殖”……那一刻的茫然、自责与不甘，我们感同身受。',
+        '随之而来的是不知所措：促排、取卵、囊胚、PGT 术语难懂，网上说法互相矛盾，费用从几万到几十万各说各话，越查越焦虑，更不知该相信谁。',
+        'IVFNAV 由同样走过这条路的人发起。踩过的坑、查过的资料，我们整理成可核验的信息与听得懂的解释；费用和流程讲在前面，不夸大、不回避，陪你走稳这段路。'
       ],
       missionTitle: '我们的原则',
       values: [
@@ -514,7 +514,7 @@ const CONTENT = {
       eyebrow: '法律信息',
       title: '隐私政策',
       updated: '更新日期：2026 年 12 月 11 日',
-      intro: '本隐私政策说明 ivfnav（以下简称“我们”）如何收集、使用和保护您的个人信息。使用本站即表示您理解并同意本政策。',
+      intro: '本隐私政策说明 IVFNAV（以下简称“我们”）如何收集、使用和保护您的个人信息。使用本站即表示您理解并同意本政策。',
       sections: [
         { title: '1. 我们收集的信息', body: '当您提交咨询表单或通过即时通讯联系我们时，我们可能收集您的姓名、邮箱、电话、即时通讯账号、您选择的咨询内容以及您主动提供的补充说明。我们也可能收集基本的访问统计信息，用于了解网站使用情况。' },
         { title: '2. 信息的使用目的', body: '您的信息仅用于：回复您的咨询、提供方案与诊所信息、安排顾问沟通，以及改进我们的服务。我们不会将您的个人信息用于与咨询无关的目的。' },
@@ -538,8 +538,8 @@ const CONTENT = {
 
   en: {
     meta: {
-      title: 'ivfnav | IVF Clinic Directory & Free Consultation',
-      description: 'ivfnav connects you with verified fertility clinics worldwide, clear treatment comparisons, and free one-on-one Chinese-language consultations.'
+      title: 'IVFNAV | IVF Clinic Directory & Free Consultation',
+      description: 'IVFNAV connects you with verified fertility clinics worldwide, clear treatment comparisons, and free one-on-one Chinese-language consultations.'
     },
     topbar: {
       note: 'Free initial consultation · Consultant replies within 24 hours',
@@ -618,7 +618,7 @@ const CONTENT = {
       ]
     },
     why: {
-      eyebrow: 'Why ivfnav',
+      eyebrow: 'Why IVFNAV',
       title: 'More than a directory — we walk with you',
       items: [
         { icon: 'shield', title: 'Carefully vetted', desc: 'Every partner clinic is checked on credentials, lab standards and patient feedback.' },
@@ -671,7 +671,7 @@ const CONTENT = {
       ],
       items: [
         {
-          cat: 'basics', read: '3 min read',
+          id: 'what-is-infertility', cat: 'basics',
           title: 'What is infertility, and when should you seek specialist help?',
           summary: 'How long should you try before testing, and how age and medical history affect timing.',
           sections: [
@@ -682,7 +682,7 @@ const CONTENT = {
           tip: 'Infertility should be assessed in both partners; testing only one side often misses key information.'
         },
         {
-          cat: 'basics', read: '4 min read',
+          id: 'what-is-ivf', cat: 'basics',
           title: 'What is IVF? How do first-, second- and third-generation IVF differ?',
           summary: 'How in-vitro fertilisation works, and what IVF, ICSI and PGT each solve.',
           sections: [
@@ -693,7 +693,7 @@ const CONTENT = {
           tip: 'Think of the “generations” as different tools for different problems, not phone-model upgrades.'
         },
         {
-          cat: 'basics', read: '3 min read',
+          id: 'iui-vs-ivf', cat: 'basics',
           title: 'IUI or IVF: how to choose',
           summary: 'The differences between two common fertility treatments, who they suit and how the process differs.',
           sections: [
@@ -704,7 +704,7 @@ const CONTENT = {
           tip: 'Start from three assessments — tubes, semen and ovarian function — then discuss the option with your doctor.'
         },
         {
-          cat: 'process', read: '4 min read',
+          id: 'ivf-cycle-steps', cat: 'process',
           title: 'What happens in an IVF cycle, step by step',
           summary: 'The full timeline from pre-treatment assessment to the pregnancy test, and how long it takes.',
           sections: [
@@ -714,7 +714,7 @@ const CONTENT = {
           tip: 'Protocols vary between clinics; the above is a general timeline — your doctor’s plan takes precedence.'
         },
         {
-          cat: 'process', read: '4 min read',
+          id: 'stimulation-and-egg-retrieval', cat: 'process',
           title: 'Ovarian stimulation and egg retrieval: what to expect',
           summary: 'Stimulation medication, follicle monitoring, the trigger shot and the retrieval procedure.',
           sections: [
@@ -725,7 +725,7 @@ const CONTENT = {
           tip: 'Keep normal hydration and diet during stimulation, avoid strenuous exercise and intercourse, and take medication and attend visits on time.'
         },
         {
-          cat: 'process', read: '4 min read',
+          id: 'embryo-culture-and-transfer', cat: 'process',
           title: 'Embryo culture, grading and blastocyst transfer',
           summary: 'Day-3 embryos versus blastocysts, how grades are read, and one embryo or two.',
           sections: [
@@ -736,7 +736,7 @@ const CONTENT = {
           tip: 'Grade is only one dimension — don’t over-worry about a single letter or number; ask your doctor to explain your embryos as a whole.'
         },
         {
-          cat: 'genetics', read: '4 min read',
+          id: 'pgt-a-pgt-m-pgt-sr', cat: 'genetics',
           title: 'PGT-A, PGT-M and PGT-SR: what is the difference?',
           summary: 'What each preimplantation genetic test checks, who it suits, and what it can and cannot tell you.',
           sections: [
@@ -747,7 +747,7 @@ const CONTENT = {
           tip: 'If a clear hereditary condition runs in the family, consult a genetics specialist before trying to conceive or starting a cycle.'
         },
         {
-          cat: 'preserve', read: '3 min read',
+          id: 'egg-freezing', cat: 'preserve',
           title: 'Egg freezing: who it suits, the process and key points',
           summary: 'Who may consider egg freezing, how it works, and what to know about thawing and later use.',
           sections: [
@@ -758,7 +758,7 @@ const CONTENT = {
           tip: 'Egg freezing preserves the chance, not the outcome; do AMH and follicle testing first, then decide whether it is worth it.'
         },
         {
-          cat: 'decision', read: '4 min read',
+          id: 'reading-success-rates', cat: 'decision',
           title: 'How to read success-rate data: live birth, age bands and denominators',
           summary: 'Why the same “success rate” can vary so widely — and what to ask before trusting a number.',
           sections: [
@@ -769,7 +769,7 @@ const CONTENT = {
           tip: 'Our institution profiles label the definition and population behind each success-rate figure by source, so you can check them one by one.'
         },
         {
-          cat: 'decision', read: '4 min read',
+          id: 'preparing-care-abroad', cat: 'decision',
           title: 'Preparing for care abroad: tests, travel and costs',
           summary: 'A practical checklist for records, timing, costs and compliance before travelling for IVF.',
           sections: [
@@ -898,7 +898,7 @@ const CONTENT = {
       ],
       contactTitle: 'Talk to a consultant',
       contactLines: ['Email: hello@ivfnav.com', 'WhatsApp / WeChat / LINE / Telegram', 'Mon–Fri 9:00–20:00 (GMT+8)'],
-      copyright: '© 2026 ivfnav. All rights reserved.',
+      copyright: '© 2026 IVFNAV. All rights reserved.',
       disclaimer: 'Content on this site is for information only and is not medical advice. Please consult a qualified physician.'
     },
     clinics: {
@@ -943,11 +943,11 @@ const CONTENT = {
     about: {
       eyebrow: 'About Us',
       title: 'Making every choice an informed one',
-      storyTitle: 'Why we built ivfnav',
+      storyTitle: 'Why we built IVFNAV',
       story: [
-        'Fertility information is scattered, highly technical and often mixed with claims that are hard to verify. Families frequently struggle to find clear answers exactly when they need them most.',
-        'ivfnav was built to bridge that gap: verified clinic information, comparable treatment explanations and real service experience in one place — with Chinese-speaking consultants by your side throughout.',
-        'We don’t make exaggerated promises or make medical decisions for you. We make information clear and questions sharp, so you and your doctor can decide together.'
+        'Many people first hear the word “IVF” after months or years of failed pregnancy tests. Long-term infertility, abnormal results, age pressure, or a doctor saying “you might consider assisted reproduction” — the confusion, self-blame and exhaustion of that moment is one we know first-hand.',
+        'Then comes the overwhelm: stimulation, retrieval, blastocysts, PGT — a language of its own, contradictory advice online, and costs quoted anywhere from thousands to tens of thousands, with no clear idea of whom to trust.',
+        'IVFNAV was started by people who have walked this road. The mistakes we made and the facts we checked became verifiable information and plain explanations, with costs and steps stated up front — no exaggeration, no avoidance, and company along the way.'
       ],
       missionTitle: 'What we stand for',
       values: [
@@ -1046,7 +1046,7 @@ const CONTENT = {
       eyebrow: 'Legal',
       title: 'Privacy Policy',
       updated: 'Last updated: December 11, 2026',
-      intro: 'This policy explains how ivfnav (“we”) collect, use and protect your personal information. By using this site you understand and agree to this policy.',
+      intro: 'This policy explains how IVFNAV (“we”) collect, use and protect your personal information. By using this site you understand and agree to this policy.',
       sections: [
         { title: '1. Information we collect', body: 'When you submit a consultation form or contact us via messaging, we may collect your name, email, phone number, messaging account, selected topics and any details you choose to share. We may also collect basic usage statistics to improve the site.' },
         { title: '2. How we use it', body: 'Your information is used only to respond to inquiries, provide clinic and treatment information, arrange consultant calls and improve our services. We do not use it for unrelated purposes.' },
@@ -1070,8 +1070,8 @@ const CONTENT = {
 
   es: {
     meta: {
-      title: 'ivfnav | Directorio de clínicas de FIV y consulta gratuita',
-      description: 'ivfnav te conecta con clínicas de fertilidad verificadas en todo el mundo, comparaciones claras de tratamientos y consultas gratuitas uno a uno en español.'
+      title: 'IVFNAV | Directorio de clínicas de FIV y consulta gratuita',
+      description: 'IVFNAV te conecta con clínicas de fertilidad verificadas en todo el mundo, comparaciones claras de tratamientos y consultas gratuitas uno a uno en español.'
     },
     topbar: {
       note: 'Primera consulta gratuita · Un asesor responde en 24 horas',
@@ -1150,7 +1150,7 @@ const CONTENT = {
       ]
     },
     why: {
-      eyebrow: 'Por qué ivfnav',
+      eyebrow: 'Por qué IVFNAV',
       title: 'Más que un directorio: caminamos contigo',
       items: [
         { icon: 'shield', title: 'Selección rigurosa', desc: 'Cada clínica asociada se verifica por credenciales, estándares de laboratorio y opiniones de pacientes.' },
@@ -1203,7 +1203,7 @@ const CONTENT = {
       ],
       items: [
         {
-          cat: 'basics', read: '3 min de lectura',
+          id: 'what-is-infertility', cat: 'basics',
           title: '¿Qué es la infertilidad y cuándo conviene consultar al especialista?',
           summary: 'Cuánto tiempo intentarlo antes de hacerse pruebas y cómo influyen la edad y los antecedentes.',
           sections: [
@@ -1214,7 +1214,7 @@ const CONTENT = {
           tip: 'La infertilidad debe valorarse en los dos miembros de la pareja; estudiar solo a uno suele dejar fuera información clave.'
         },
         {
-          cat: 'basics', read: '4 min de lectura',
+          id: 'what-is-ivf', cat: 'basics',
           title: '¿Qué es la FIV? Diferencias entre primera, segunda y tercera generación',
           summary: 'Cómo funciona la fecundación in vitro y qué resuelven la FIV, la ICSI y el PGT.',
           sections: [
@@ -1225,7 +1225,7 @@ const CONTENT = {
           tip: 'Entiende las “generaciones” como herramientas distintas para problemas distintos, no como el modelo más nuevo de un teléfono.'
         },
         {
-          cat: 'basics', read: '3 min de lectura',
+          id: 'iui-vs-ivf', cat: 'basics',
           title: 'IAU o FIV: cómo elegir',
           summary: 'Diferencias entre dos tratamientos habituales de fertilidad, a quién convienen y cómo cambia el proceso.',
           sections: [
@@ -1236,7 +1236,7 @@ const CONTENT = {
           tip: 'Empieza por tres valoraciones — trompas, semen y función ovárica — y después comenta la opción con tu médico.'
         },
         {
-          cat: 'process', read: '4 min de lectura',
+          id: 'ivf-cycle-steps', cat: 'process',
           title: '¿Qué etapas tiene un ciclo de FIV?',
           summary: 'Del estudio previo a la prueba de embarazo: el proceso completo y cuánto dura.',
           sections: [
@@ -1246,7 +1246,7 @@ const CONTENT = {
           tip: 'Los protocolos varían entre centros; lo anterior es una línea temporal general y prevalece el plan de tu médico.'
         },
         {
-          cat: 'process', read: '4 min de lectura',
+          id: 'stimulation-and-egg-retrieval', cat: 'process',
           title: 'Estimulación ovárica y punción: proceso, sensaciones y cuidados',
           summary: 'Medicación, control de folículos, disparo y qué implica la punción.',
           sections: [
@@ -1257,7 +1257,7 @@ const CONTENT = {
           tip: 'Mantén hidratación y dieta normales, evita ejercicio intenso y relaciones sexuales, y cumple horarios de medicación y visitas.'
         },
         {
-          cat: 'process', read: '4 min de lectura',
+          id: 'embryo-culture-and-transfer', cat: 'process',
           title: 'Cultivo embrionario, graduación y transferencia de blastocistos',
           summary: 'Embrión de día 3 frente a blastocisto, cómo leer la graduación y uno o dos embriones.',
           sections: [
@@ -1268,7 +1268,7 @@ const CONTENT = {
           tip: 'La graduación es solo una dimensión: no te angusties por una letra o un número; pide a tu médico que explique tus embriones en conjunto.'
         },
         {
-          cat: 'genetics', read: '4 min de lectura',
+          id: 'pgt-a-pgt-m-pgt-sr', cat: 'genetics',
           title: 'PGT-A, PGT-M y PGT-SR: ¿en qué se diferencian?',
           summary: 'Qué analiza cada prueba genética preimplantacional, a quién conviene y qué puede y no puede decirte.',
           sections: [
@@ -1279,7 +1279,7 @@ const CONTENT = {
           tip: 'Si en la familia hay una enfermedad hereditaria clara, consulta a genética antes de buscar embarazo o iniciar un ciclo.'
         },
         {
-          cat: 'preserve', read: '3 min de lectura',
+          id: 'egg-freezing', cat: 'preserve',
           title: 'Congelación de óvulos: para quién, proceso y puntos clave',
           summary: 'Quién puede planteárselo, cómo funciona y qué saber sobre la desvitrificación y el uso posterior.',
           sections: [
@@ -1290,7 +1290,7 @@ const CONTENT = {
           tip: 'Congelar óvulos guarda una oportunidad, no asegura un resultado; hazte antes AMH y recuento de folículos y decide si merece la pena.'
         },
         {
-          cat: 'decision', read: '4 min de lectura',
+          id: 'reading-success-rates', cat: 'decision',
           title: 'Cómo leer las tasas de éxito: nacido vivo, edad y denominadores',
           summary: 'Por qué la misma “tasa de éxito” varía tanto y qué preguntar antes de fiarse de un número.',
           sections: [
@@ -1301,7 +1301,7 @@ const CONTENT = {
           tip: 'Las fichas de instituciones de nuestro sitio etiquetan por fuente la definición y la población de cada cifra de éxito, para que puedas comprobarla una a una.'
         },
         {
-          cat: 'decision', read: '4 min de lectura',
+          id: 'preparing-care-abroad', cat: 'decision',
           title: 'Preparar un tratamiento en el extranjero: pruebas, viaje y costes',
           summary: 'Lista práctica de informes, tiempos, costes y cumplimiento antes de viajar para FIV.',
           sections: [
@@ -1430,7 +1430,7 @@ const CONTENT = {
       ],
       contactTitle: 'Habla con un asesor',
       contactLines: ['Correo: hello@ivfnav.com', 'WhatsApp / WeChat / LINE / Telegram', 'Lun–Vie 9:00–20:00 (GMT+8)'],
-      copyright: '© 2026 ivfnav. Todos los derechos reservados.',
+      copyright: '© 2026 IVFNAV. Todos los derechos reservados.',
       disclaimer: 'El contenido de este sitio es informativo y no constituye asesoramiento médico. Consulta a un médico cualificado.'
     },
     clinics: {
@@ -1475,11 +1475,11 @@ const CONTENT = {
     about: {
       eyebrow: 'Sobre nosotros',
       title: 'Que cada decisión esté bien informada',
-      storyTitle: 'Por qué creamos ivfnav',
+      storyTitle: 'Por qué creamos IVFNAV',
       story: [
-        'La información sobre fertilidad está dispersa, es muy técnica y a menudo se mezcla con afirmaciones difíciles de verificar. Las familias suelen tener más dificultades para encontrar respuestas claras justo cuando más las necesitan.',
-        'ivfnav nació para cerrar esa brecha: información verificada de clínicas, explicaciones comparables de tratamientos y experiencias reales de servicio en un mismo lugar, con asesores en español a tu lado durante todo el proceso.',
-        'No hacemos promesas exageradas ni tomamos decisiones médicas por ti. Hacemos que la información sea clara y las preguntas precisas, para que tú y tu médico decidáis juntos.'
+        'Muchas personas oyen la palabra «FIV» por primera vez tras meses o años de tests de embarazo fallidos. Infertilidad prolongada, resultados alterados, la presión de la edad o un médico que dice «podría plantearse recurrir a la reproducción asistida»: esa mezcla de desconcierto, culpabilidad y cansancio la conocemos de primera mano.',
+        'Después llega el mareo: estimulación, punción, blastocistos, PGT; consejos contradictorios en internet; y costes que van de miles a decenas de miles, sin saber muy bien en quién confiar.',
+        'IVFNAV nació de personas que hemos recorrido este camino. Lo que aprendimos de nuestros errores y lo que verificamos se convirtió en información comprobable y explicaciones sencillas, con costes y pasos por delante: sin exagerar, sin esquivar, y acompañando.'
       ],
       missionTitle: 'Nuestros principios',
       values: [
@@ -1578,7 +1578,7 @@ const CONTENT = {
       eyebrow: 'Legal',
       title: 'Política de privacidad',
       updated: 'Última actualización: 11 de diciembre de 2026',
-      intro: 'Esta política explica cómo ivfnav («nosotros») recopila, usa y protege tu información personal. Al usar este sitio entiendes y aceptas esta política.',
+      intro: 'Esta política explica cómo IVFNAV («nosotros») recopila, usa y protege tu información personal. Al usar este sitio entiendes y aceptas esta política.',
       sections: [
         { title: '1. Información que recopilamos', body: 'Cuando envías un formulario de consulta o nos contactas por mensajería, podemos recopilar tu nombre, correo, teléfono, cuenta de mensajería, temas elegidos y cualquier detalle que decidas compartir. También podemos recopilar estadísticas básicas de uso para mejorar el sitio.' },
         { title: '2. Cómo la usamos', body: 'Tu información se usa solo para responder consultas, ofrecer información de clínicas y tratamientos, organizar llamadas con asesores y mejorar nuestros servicios. No la usamos para fines ajenos a la consulta.' },

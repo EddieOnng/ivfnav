@@ -1,5 +1,5 @@
 /* ============================================================
-   ivfnav — 前端路由 / 语言切换 / 交互
+   IVFNAV — 前端路由 / 语言切换 / 交互
    无构建步骤，纯静态，可直接部署 Cloudflare Pages。
    ============================================================ */
 
@@ -105,7 +105,7 @@
     // og / twitter
     const OG_LOCALE = { zh: 'zh_CN', en: 'en_US', es: 'es_ES' };
     const og = {
-      'og:type': 'website', 'og:site_name': 'ivfnav',
+      'og:type': 'website', 'og:site_name': 'IVFNAV',
       'og:locale': OG_LOCALE[state.lang] || 'zh_CN',
       'og:url': s.canonical, 'og:title': s.title, 'og:description': s.description,
       'twitter:card': 'summary_large_image'
@@ -141,7 +141,7 @@
       </div>`;
     document.getElementById('site-header').innerHTML = `
       <div class="container inner">
-        <a class="brand" href="/" data-link aria-label="ivfnav"><img src="/assets/img/logo.png" alt="ivfnav" width="666" height="203"></a>
+        <a class="brand" href="/" data-link aria-label="IVFNAV"><img src="/assets/img/logo.png" alt="IVFNAV" width="666" height="203"></a>
         <nav class="nav" id="main-nav">
           ${[['/clinics', c.nav.clinics], ['/services', c.nav.services], ['/knowledge', c.nav.knowledge], ['/policy', c.nav.policy], ['/faq', c.nav.faq], ['/about', c.nav.about], ['/contact', c.nav.contact]]
             .map(([h, label]) => `<a href="${h}" data-link class="${state.path === h ? 'active' : ''}">${esc(label)}</a>`).join('')}
@@ -155,7 +155,7 @@
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a class="brand" href="/" data-link aria-label="ivfnav"><img src="/assets/img/logo-white.png" alt="ivfnav" width="666" height="203"></a>
+            <a class="brand" href="/" data-link aria-label="IVFNAV"><img src="/assets/img/logo-white.png" alt="IVFNAV" width="666" height="203"></a>
             <p>${esc(c.footer.tagline)}</p>
           </div>
           ${c.footer.columns.map(col => `<div class="footer-col"><h4>${esc(col.title)}</h4><ul>${col.links.map(l => `<li><a href="${l.h}" data-link>${esc(l.t)}</a></li>`).join('')}</ul></div>`).join('')}
@@ -719,15 +719,6 @@
     return `
       ${pageHero(d.eyebrow, d.title, d.subtitle)}
       <section class="section"><div class="container contact-grid">
-        <div>
-          <div class="benefit-list">${d.benefits.map(b => `<div class="benefit">${icon(b.icon)}<div><strong>${esc(b.title)}</strong><p>${esc(b.desc)}</p></div></div>`).join('')}</div>
-          <h2 style="font-size:1.6rem;margin-bottom:8px">${esc(d.directTitle)}</h2>
-          <p style="font-size:.88rem;margin-bottom:18px">${esc(d.directSubtitle)}</p>
-          <div class="channel-list">${d.channels.map(ch => `
-            <a class="channel" href="${esc(ch.href)}" ${ch.href.startsWith('http') || ch.href.startsWith('mailto') ? 'target="_blank" rel="noopener"' : ''} data-copy="${ch.copy ? esc(ch.copy) : ''}">
-              ${icon(ch.icon)}<div class="channel-info"><strong>${esc(ch.name)}</strong><span>${esc(ch.value)}</span></div><span class="channel-action">${esc(ch.action)} →</span>
-            </a>`).join('')}</div>
-        </div>
         <div class="form-card" id="form-card">
           <h2>${esc(d.formTitle)}</h2><p style="font-size:.86rem">${esc(d.formSubtitle)}</p>
           <div id="form-body">
@@ -746,6 +737,15 @@
               <p class="form-note">${esc(c.formExtra.demoNote)}</p>
             </form>
           </div>
+        </div>
+        <div>
+          <div class="benefit-list">${d.benefits.map(b => `<div class="benefit">${icon(b.icon)}<div><strong>${esc(b.title)}</strong><p>${esc(b.desc)}</p></div></div>`).join('')}</div>
+          <h2 style="font-size:1.6rem;margin-bottom:8px">${esc(d.directTitle)}</h2>
+          <p style="font-size:.88rem;margin-bottom:18px">${esc(d.directSubtitle)}</p>
+          <div class="channel-list">${d.channels.map(ch => `
+            <a class="channel" href="${esc(ch.href)}" ${ch.href.startsWith('http') || ch.href.startsWith('mailto') ? 'target="_blank" rel="noopener"' : ''} data-copy="${ch.copy ? esc(ch.copy) : ''}">
+              ${icon(ch.icon)}<div class="channel-info"><strong>${esc(ch.name)}</strong><span>${esc(ch.value)}</span></div><span class="channel-action">${esc(ch.action)} →</span>
+            </a>`).join('')}</div>
         </div>
       </div></section>`;
   }
@@ -821,18 +821,12 @@
             const cat = k.categories.find(c => c.key === it.cat);
             return `
             <article class="kb-card" data-kb-cat="${esc(it.cat)}">
-              <div class="kb-meta"><span class="kb-cat">${esc(cat ? cat.name : '')}</span><span class="kb-read">${esc(it.read)}</span></div>
-              <h3>${esc(it.title)}</h3>
-              <p class="kb-summary">${esc(it.summary)}</p>
-              <details class="kb-details">
-                <summary><span class="kb-open">${esc(k.expandLabel)}</span><span class="kb-close">${esc(k.collapseLabel)}</span> ${icon('arrow', 'ico-sm')}</summary>
-                <div class="kb-body">${it.sections.map(s => `
-                  <h4>${esc(s.h)}</h4>
-                  ${s.p ? `<p>${esc(s.p)}</p>` : ''}
-                  ${s.list ? `<ul>${s.list.map(li => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}`).join('')}
-                  ${it.tip ? `<div class="kb-tip"><strong>${esc(k.tipLabel)}</strong>${esc(it.tip)}</div>` : ''}
-                </div>
-              </details>
+              <a class="kb-card-link" href="/knowledge/${esc(it.id)}" data-link>
+                <div class="kb-meta"><span class="kb-cat">${esc(cat ? cat.name : '')}</span></div>
+                <h3>${esc(it.title)}</h3>
+                <p class="kb-summary">${esc(it.summary)}</p>
+                <span class="kb-more">${L('阅读全文', 'Read article', 'Leer artículo')} ${icon('arrow', 'ico-sm')}</span>
+              </a>
             </article>`;
           }).join('')}
         </div>
@@ -843,6 +837,47 @@
           <div class="buttons"><a href="/contact" data-link class="btn btn-primary">${esc(k.ctaPrimary)} ${icon('arrow')}</a><a href="/services" data-link class="btn btn-white-outline">${esc(k.ctaSecondary)}</a></div>
         </div>
       </div></section>`;
+  }
+
+  /* ---------------- Knowledge article page (/knowledge/:id) ---------------- */
+  function articlePage(id) {
+    const k = t().knowledge;
+    const idx = k.items.findIndex(x => x.id === id);
+    const x = idx >= 0 ? k.items[idx] : null;
+    if (!x) return notFound();
+    const cat = k.categories.find(c => c.key === x.cat);
+    const prev = k.items[idx - 1], next = k.items[idx + 1];
+    return `
+    <section class="clinic-hero"><div class="container">
+      <nav class="crumb">
+        <a href="/knowledge" data-link>${esc(k.eyebrow)}</a><span>/</span>
+        <span>${esc(cat ? cat.name : '')}</span>
+      </nav>
+      <div class="kb-article-head">
+        <h1>${esc(x.title)}</h1>
+        <p class="kb-article-summary">${esc(x.summary)}</p>
+      </div>
+    </div></section>
+    <section class="section"><div class="container-narrow">
+      <article class="kb-article">
+        ${x.sections.map(sec => `
+          <h2>${esc(sec.h)}</h2>
+          ${sec.p ? `<p>${esc(sec.p)}</p>` : ''}
+          ${sec.list ? `<ul>${sec.list.map(li => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}`).join('')}
+        ${x.tip ? `<div class="kb-tip"><strong>${esc(k.tipLabel)}</strong>${esc(x.tip)}</div>` : ''}
+      </article>
+      <nav class="article-nav">
+        ${prev ? `<a href="/knowledge/${esc(prev.id)}" data-link class="article-nav-item"><span>${esc(L('上一篇', 'Previous', 'Anterior'))}</span><strong>${esc(prev.title)}</strong></a>` : '<span></span>'}
+        ${next ? `<a href="/knowledge/${esc(next.id)}" data-link class="article-nav-item article-nav-next"><span>${esc(L('下一篇', 'Next', 'Siguiente'))}</span><strong>${esc(next.title)}</strong></a>` : '<span></span>'}
+      </nav>
+      <div class="article-back"><a href="/knowledge" data-link class="side-more">${icon('arrow', 'ico-sm')} ${esc(L('返回科普知识列表', 'Back to all articles', 'Volver a todos los artículos'))}</a></div>
+    </div></section>
+    <section class="section-sm"><div class="container">
+      <div class="cta-banner">
+        <div><h2>${esc(k.ctaTitle)}</h2><p>${esc(k.ctaText)}</p></div>
+        <div class="buttons"><a href="/contact" data-link class="btn btn-primary">${esc(k.ctaPrimary)} ${icon('arrow')}</a><a href="/services" data-link class="btn btn-white-outline">${esc(k.ctaSecondary)}</a></div>
+      </div>
+    </div></section>`;
   }
 
   function bindKnowledgeFilters() {
@@ -896,10 +931,15 @@
     const m = p.match(/^\/clinics\/([a-z0-9-]+)$/);
     return m ? m[1] : null;
   };
+  const knowledgeRoute = (p) => {
+    const m = p.match(/^\/knowledge\/([a-z0-9-]+)$/);
+    return m ? m[1] : null;
+  };
   function renderRoute(keepScroll) {
     const cid = clinicRoute(state.path);
     const iid = cid ? null : instituteRoute(state.path);
-    const render = cid ? (() => clinicPage(cid)) : iid ? (() => institutePage(iid)) : (ROUTES[state.path] || notFound);
+    const kid = (cid || iid) ? null : knowledgeRoute(state.path);
+    const render = cid ? (() => clinicPage(cid)) : iid ? (() => institutePage(iid)) : kid ? (() => articlePage(kid)) : (ROUTES[state.path] || notFound);
     document.getElementById('app').innerHTML = render();
     renderShell();
     localizeLinks(document);
