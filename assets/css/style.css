@@ -687,3 +687,59 @@ p { color: var(--muted); }
 .clinic-local { margin: 2px 0 4px; font-size: .8rem; line-height: 1.5; color: var(--muted); }
 .clinic-addr-local { display: block; margin-top: 5px; font-size: .74rem; line-height: 1.55; color: var(--muted); }
 .clinic-addr-local em { font-style: normal; display: inline-block; white-space: nowrap; margin-right: 6px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; font-size: .68rem; line-height: 1.5; vertical-align: 1px; }
+
+/* ---- Directory: compact cards (list) ---- */
+#clinic-grid { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+.clinic-card-compact { position: relative; padding: 18px 20px 16px; }
+.clinic-card-compact:hover { transform: translateY(-2px); }
+.clinic-card-compact .clinic-name { font-size: 1.06rem; }
+.clinic-card-compact .clinic-name a { color: inherit; text-decoration: none; }
+/* The whole card is clickable through the stretched title link. */
+.clinic-card-compact .clinic-name a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.clinic-card-compact:hover .clinic-name a { color: var(--green); }
+.clinic-card-compact .clinic-local { margin: 3px 0 0; font-size: .76rem; }
+.clinic-card-compact .clinic-location { margin-top: 8px; flex-wrap: wrap; }
+.clinic-card-compact .clinic-desc { margin: 10px 0 0; font-size: .84rem; line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.clinic-card-foot { margin-top: auto; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.clinic-card-compact .clinic-services-min { margin-top: 0; flex-wrap: nowrap; overflow: hidden; }
+.clinic-card-compact .clinic-services-min .tag { white-space: nowrap; font-size: .72rem; padding: 2px 9px; }
+.tag-more { border-style: dashed; border-color: var(--line) !important; color: var(--muted) !important; }
+/* The only affordance on a list card: a small pill that makes it obvious the card opens a detail page. */
+.clinic-more { font-size: .76rem; font-weight: 600; color: var(--green); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 4px 9px 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; transition: border-color .18s ease, background-color .18s ease, color .18s ease; }
+.clinic-more .ico { width: 13px; height: 13px; transition: transform .18s ease; }
+.clinic-card-compact:hover .clinic-more { border-color: var(--green); background: var(--sage-light); color: var(--ink); }
+.clinic-card-compact:hover .clinic-more .ico { transform: translateX(2px); }
+.clinic-chip { margin-left: 4px; font-size: .68rem; line-height: 1.6; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--gold); background: var(--gold-light); color: var(--ink); white-space: nowrap; }
+.clinic-chip-risk { border-color: #b4453d; background: #f9ecea; color: #8c2f28; }
+@media (max-width: 720px) { #clinic-grid { grid-template-columns: 1fr; } }
+
+/* ---- Clinic detail page (/clinics/:id) ---- */
+.clinic-hero { background: var(--cream); border-bottom: 1px solid var(--line); padding: 34px 0 30px; }
+.crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .78rem; color: var(--muted); margin-bottom: 18px; }
+.crumb a { color: var(--muted); text-decoration: none; }
+.crumb a:hover { color: var(--green); text-decoration: underline; }
+.clinic-hero-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+.clinic-hero h1 { font-family: var(--serif); font-size: 1.9rem; line-height: 1.3; color: var(--ink); }
+.clinic-local-lg { font-size: .92rem; margin: 6px 0 0; }
+.clinic-hero .clinic-location { margin-top: 10px; font-size: .84rem; }
+.clinic-hero-actions { margin-top: 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.clinic-detail { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+.detail-block { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 20px; }
+.detail-block h2 { font-family: var(--serif); font-size: 1.12rem; color: var(--ink); margin-bottom: 12px; }
+.detail-block p { font-size: .9rem; line-height: 1.8; }
+.detail-block .clinic-services-min { margin-top: 0; }
+.detail-note { font-size: .82rem !important; color: var(--muted); line-height: 1.75; }
+.clinic-meta-lg > div { grid-template-columns: 96px 1fr; font-size: .86rem; }
+.clinic-detail-side { position: sticky; top: 92px; }
+.side-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 18px; }
+.side-card h3 { font-size: .95rem; color: var(--ink); margin-bottom: 10px; }
+.side-card p { font-size: .82rem; color: var(--muted); line-height: 1.7; margin: 0 0 12px; }
+.side-links { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 9px; }
+.side-links li { display: flex; justify-content: space-between; gap: 12px; font-size: .82rem; line-height: 1.5; }
+.side-links a { color: var(--ink); text-decoration: none; }
+.side-links a:hover { color: var(--green); text-decoration: underline; }
+.side-links span { color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.side-more { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; color: var(--green); text-decoration: none; }
+.side-more .ico { width: 13px; height: 13px; }
+.side-card-cta { background: var(--cream); }
+@media (max-width: 900px) { .clinic-detail { grid-template-columns: 1fr; } .clinic-detail-side { position: static; } }

@@ -362,6 +362,23 @@
   /* Compare two addresses ignoring spacing and case, so the original-script line is only shown when it differs. */
   function normAddr(v) { return String(v || '').toLowerCase().replace(/\s+/g, ''); }
 
+  /* Badge shown on both the directory card and the clinic detail page. */
+  /* Small policy chip: only countries in groups flagged with clinicHint get one. */
+  function policyChip(tone) {
+    if (!tone) return '';
+    return tone === 'risk'
+      ? `<span class="clinic-chip clinic-chip-risk">${L('代孕法律风险', 'Surrogacy risk', 'Riesgo legal')}</span>`
+      : `<span class="clinic-chip">${L('政策收紧', 'Rules tightening', 'Normas más estrictas')}</span>`;
+  }
+
+  function policyHintText(tone) {
+    return tone === 'risk'
+      ? L('政策提示：该国家 / 地区的代孕被禁止或缺乏明确法律保护，详见', 'Policy note: surrogacy is prohibited or lacks clear legal protection in this country / region — see the ', 'Aviso: la gestación subrogada está prohibida o carece de protección legal clara en este país / región; consulta la ')
+      : L('政策提示：该国家 / 地区的代孕政策正在收紧或关停，详见', 'Policy note: surrogacy rules in this country / region are tightening or winding down — see the ', 'Aviso: las normas de gestación subrogada en este país / región se están endureciendo o cerrando; consulta la ');
+  }
+
+  const serviceTag = (sv) => `<span class="tag" style="border-color:var(--sage);color:var(--green)">${esc(sv)}</span>`;
+
   function renderClinicCards() {
     const grid = document.getElementById('clinic-grid');
     if (!grid) return;
@@ -371,42 +388,124 @@
       (!f.country || x.country === f.country) &&
       (!f.service || x.services.includes(f.service))
     );
-    const prof = (typeof INSTITUTE_UI !== 'undefined') ? INSTITUTE_UI[state.lang] : null;
     const pendingCountry = !!f.country && !CLINICS[state.lang].some(x => x.country === f.country);
     document.getElementById('result-line').textContent = `${c.clinics.resultPrefix} ${list.length} ${c.clinics.resultSuffix}`;
     grid.innerHTML = list.length ? list.map(x => {
-      const iid = instituteIdForClinic(x);
-      const hasProfile = iid && profileFor(iid);
-      const badge = hasProfile
-        ? `<span class="profile-badge">${L('可核验资质档案', 'Verifiable profile', 'Perfil verificable')}</span>`
-        : `<span class="profile-badge profile-badge-muted">${L('档案待补充', 'Profile pending', 'Perfil pendiente')}</span>`;
-      const action = hasProfile
-        ? `<a href="/institutes/${iid}" data-link class="btn btn-primary btn-sm">${L('诊所详情', 'Clinic details', 'Detalles de la clínica')} ${icon('arrow', 'ico-sm')}</a>`
-        : `<span class="profile-noaction">${L('档案整理中，暂未开放', 'Profile in preparation', 'Perfil en preparación')}</span>`;
+      const shown = x.services.slice(0, 2);
+      const rest = x.services.length - shown.length;
+      const href = '/clinics/' + x.id;
       return `
-      <article class="clinic-card clinic-card-profile">
-        <div class="clinic-top"><div><h3 class="clinic-name">${esc(x.name)}</h3>${x.nameLocal ? `<p class="clinic-local">${esc(x.nameLocal)}</p>` : ''}<div class="clinic-location">${icon('pin', 'ico-sm')}${esc(x.city)} · ${esc(x.country)}</div></div>${badge}</div>
+      <article class="clinic-card clinic-card-compact">
+        <div class="clinic-top">
+          <div>
+            <h3 class="clinic-name"><a href="${href}" data-link>${esc(x.name)}</a></h3>
+            ${x.nameLocal ? `<p class="clinic-local">${esc(x.nameLocal)}</p>` : ''}
+          </div>
+        </div>
+        <div class="clinic-location">${icon('pin', 'ico-sm')}${esc(x.city)} · ${esc(x.country)}${policyChip(policyHintFor(x.country))}</div>
         <p class="clinic-desc">${esc(x.desc)}</p>
-        ${(x.address || x.phone || x.hours || x.website) ? `<dl class="clinic-meta">
-          ${x.address ? `<div><dt>${L('地址', 'Address', 'Dirección')}</dt><dd>${esc(x.address)}${x.addressLocal && normAddr(x.addressLocal) !== normAddr(x.address) ? `<span class="clinic-addr-local"><em>${L('原文', 'Original', 'Original')}</em>${esc(x.addressLocal)}</span>` : ''}</dd></div>` : ''}
-          ${x.phone ? `<div><dt>${L('电话', 'Phone', 'Teléfono')}</dt><dd><a href="tel:${esc(String(x.phone).replace(/[^\d+]/g, ''))}">${esc(x.phone)}</a></dd></div>` : ''}
-          ${x.hours ? `<div><dt>${L('营业时间', 'Hours', 'Horario')}</dt><dd>${esc(x.hours)}</dd></div>` : ''}
-          ${x.website ? `<div><dt>${L('官网', 'Website', 'Web')}</dt><dd><a href="${esc(x.website)}" target="_blank" rel="noopener">${esc(String(x.website).replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></dd></div>` : ''}
-        </dl>` : ''}
-        ${(() => {
-          const tone = policyHintFor(x.country);
-          if (!tone) return '';
-          const text = tone === 'risk'
-            ? L('政策提示：该国家 / 地区的代孕被禁止或缺乏明确法律保护，详见', 'Policy note: surrogacy is prohibited or lacks clear legal protection in this country / region — see the ', 'Aviso: la gestación subrogada está prohibida o carece de protección legal clara en este país / región — ver la ')
-            : L('政策提示：该国家 / 地区的代孕政策正在收紧或关停，详见', 'Policy note: surrogacy rules in this country / region are tightening or winding down — see the ', 'Aviso: las normas de gestación subrogada en este país / región se están endureciendo o cerrando — ver la ');
-          return `<p class="clinic-policy-hint clinic-policy-${tone}">${text}<a href="/policy" data-link>${L('政策速览', 'policy guide', 'guía legal')}</a></p>`;
-        })()}
-        <div class="clinic-services-min">${x.services.map(sv => `<span class="tag" style="border-color:var(--sage);color:var(--green)">${esc(sv)}</span>`).join('')}</div>
-        <div class="clinic-actions">${action}</div>
+        <div class="clinic-card-foot">
+          <div class="clinic-services-min">${shown.map(serviceTag).join('')}${rest > 0 ? `<span class="tag tag-more">+${rest}</span>` : ''}</div>
+          <span class="clinic-more">${L('查看详情', 'View details', 'Ver detalles')} ${icon('arrow', 'ico-sm')}</span>
+        </div>
       </article>`;
     }).join('') : `<div class="empty-state" style="grid-column:1/-1">${pendingCountry
       ? `<p>${esc(c.clinics.pendingEmpty)}</p><div class="empty-actions"><a href="/policy" data-link class="btn btn-outline btn-sm">${esc(c.clinics.pendingPolicy)}</a><a href="/contact" data-link class="btn btn-primary btn-sm">${esc(c.clinics.pendingContact)}</a></div>`
       : esc(c.clinics.empty)}</div>`;
+  }
+
+  /* ---------------- Clinic detail page (/clinics/:id) ---------------- */
+  function clinicById(id) {
+    if (typeof CLINICS === 'undefined' || !id) return null;
+    return (CLINICS[state.lang] || []).find(x => x.id === id) || (CLINICS.zh || []).find(x => x.id === id) || null;
+  }
+
+  function clinicPage(id) {
+    const x = clinicById(id);
+    if (!x) return notFound();
+    const c = t();
+    const iid = instituteIdForClinic(x);
+    const prof = iid ? profileFor(iid) : null;
+    const tone = policyHintFor(x.country);
+    const peers = CLINICS[state.lang].filter(y => y.country === x.country && y.id !== x.id).slice(0, 6);
+    const hasContact = !!(x.address || x.phone || x.hours || x.website);
+    const siteLabel = x.website ? String(x.website).replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+    return `
+    <section class="clinic-hero"><div class="container">
+      <nav class="crumb">
+        <a href="/clinics" data-link>${L('诊所导航', 'Clinic directory', 'Directorio de clínicas')}</a><span>/</span>
+        <a href="/clinics?country=${encodeURIComponent(x.country)}" data-link>${esc(x.country)}</a><span>/</span>
+        <span aria-current="page">${esc(x.name)}</span>
+      </nav>
+      <div class="clinic-hero-head">
+        <div>
+          <h1>${esc(x.name)}</h1>
+          ${x.nameLocal ? `<p class="clinic-local clinic-local-lg">${esc(x.nameLocal)}</p>` : ''}
+          <div class="clinic-location">${icon('pin', 'ico-sm')}${esc(x.city)} · ${esc(x.country)}${policyChip(tone)}</div>
+        </div>
+      </div>
+      <div class="clinic-hero-actions">
+        ${prof ? `<a href="/institutes/${iid}" data-link class="btn btn-primary">${L('查看完整资质档案', 'View full credential profile', 'Ver perfil de credenciales completo')} ${icon('arrow', 'ico-sm')}</a>` : ''}
+        ${x.website ? `<a href="${esc(x.website)}" target="_blank" rel="noopener" class="btn btn-outline">${L('访问官网', 'Official website', 'Sitio web oficial')}</a>` : ''}
+        <a href="/contact" data-link class="btn btn-outline">${L('免费咨询', 'Free consultation', 'Consulta gratuita')}</a>
+      </div>
+    </div></section>
+
+    <section class="section"><div class="container clinic-detail">
+      <div class="clinic-detail-main">
+        <section class="detail-block">
+          <h2>${L('机构简介', 'About the institution', 'Sobre la institución')}</h2>
+          <p>${esc(x.desc)}</p>
+        </section>
+
+        <section class="detail-block">
+          <h2>${L('服务项目', 'Treatments and services', 'Tratamientos y servicios')}</h2>
+          <div class="clinic-services-min">${x.services.map(serviceTag).join('')}</div>
+        </section>
+
+        <section class="detail-block">
+          <h2>${L('联系与就诊信息', 'Contact and visiting information', 'Contacto y visita')}</h2>
+          ${hasContact ? `<dl class="clinic-meta clinic-meta-lg">
+            ${x.address ? `<div><dt>${L('地址', 'Address', 'Dirección')}</dt><dd>${esc(x.address)}${x.addressLocal && normAddr(x.addressLocal) !== normAddr(x.address) ? `<span class="clinic-addr-local"><em>${L('原文', 'Original', 'Original')}</em>${esc(x.addressLocal)}</span>` : ''}</dd></div>` : ''}
+            ${x.phone ? `<div><dt>${L('电话', 'Phone', 'Teléfono')}</dt><dd><a href="tel:${esc(String(x.phone).replace(/[^\d+]/g, ''))}">${esc(x.phone)}</a></dd></div>` : ''}
+            ${x.hours ? `<div><dt>${L('营业时间', 'Hours', 'Horario')}</dt><dd>${esc(x.hours)}</dd></div>` : ''}
+            ${x.website ? `<div><dt>${L('官网', 'Website', 'Web')}</dt><dd><a href="${esc(x.website)}" target="_blank" rel="noopener">${esc(siteLabel)}</a></dd></div>` : ''}
+          </dl>` : `<p class="detail-note">${L('地址、电话与营业时间未在公开来源中确认，请以机构官网为准。', 'Address, phone and hours were not confirmed in public sources — please check the institution website.', 'La dirección, el teléfono y el horario no se pudieron confirmar en fuentes públicas; consulta el sitio web de la institución.')}</p>`}
+        </section>
+
+        ${tone ? `<section class="detail-block">
+          <h2>${L('政策提示', 'Policy note', 'Aviso legal')}</h2>
+          <p class="clinic-policy-hint clinic-policy-${tone}">${policyHintText(tone)}<a href="/policy" data-link>${L('政策速览', 'policy guide', 'guía legal')}</a></p>
+        </section>` : ''}
+
+        <section class="detail-block">
+          <h2>${L('信息来源与核验状态', 'Sources and verification status', 'Fuentes y estado de verificación')}</h2>
+          <p class="detail-note">${esc(c.clinics.note)}</p>
+        </section>
+      </div>
+
+      <aside class="clinic-detail-side">
+        <div class="side-card">
+          <h3>${L('资质档案', 'Credential profile', 'Perfil de credenciales')}</h3>
+          <p>${prof
+            ? L('该机构已有逐项核验的资质档案，包含登记状态、准入规则、医生与实验室、成功率的统计口径与来源。', 'A field-by-field credential profile is available: registration status, eligibility rules, physicians and lab, and success-rate definitions with sources.', 'Hay un perfil de credenciales verificado campo por campo: registro, normas de acceso, médicos y laboratorio, y definiciones de tasas de éxito con fuentes.')
+            : L('该机构的资质档案尚未整理完成。当前页面仅展示公开资料中的基础信息。', 'The credential profile for this institution is not ready yet. This page only shows basic information from public sources.', 'El perfil de credenciales de esta institución aún no está listo. Esta página solo muestra información básica de fuentes públicas.')}</p>
+          ${prof ? `<a href="/institutes/${iid}" data-link class="btn btn-outline btn-sm">${L('打开资质档案', 'Open credential profile', 'Abrir perfil')} ${icon('arrow', 'ico-sm')}</a>` : ''}
+        </div>
+
+        ${peers.length ? `<div class="side-card">
+          <h3>${L('同国家 / 地区其他机构', 'Other institutions in the same country / region', 'Otras instituciones del mismo país / región')}</h3>
+          <ul class="side-links">${peers.map(y => `<li><a href="/clinics/${y.id}" data-link>${esc(y.name)}</a><span>${esc(y.city)}</span></li>`).join('')}</ul>
+          <a href="/clinics?country=${encodeURIComponent(x.country)}" data-link class="side-more">${L('查看全部', 'View all', 'Ver todas')} ${icon('arrow', 'ico-sm')}</a>
+        </div>` : ''}
+
+        <div class="side-card side-card-cta">
+          <h3>${L('需要协助核实？', 'Need help verifying?', '¿Necesitas ayuda para verificar?')}</h3>
+          <p>${L('提交需求后，顾问会协助核对机构资质、预约方式与就诊准备事项。', 'Submit your needs and an advisor will help verify credentials, booking steps and preparation for your visit.', 'Envía tu consulta y un asesor te ayudará a verificar credenciales, reservas y preparación.')}</p>
+          <a href="/contact" data-link class="btn btn-primary btn-sm">${L('免费咨询', 'Free consultation', 'Consulta gratuita')}</a>
+        </div>
+      </aside>
+    </div></section>`;
   }
 
   /* ---------------- Institution credential profile ---------------- */
@@ -793,9 +892,14 @@
     const m = p.match(/^\/institutes\/([a-z0-9-]+)$/);
     return m ? m[1] : null;
   };
+  const clinicRoute = (p) => {
+    const m = p.match(/^\/clinics\/([a-z0-9-]+)$/);
+    return m ? m[1] : null;
+  };
   function renderRoute(keepScroll) {
-    const iid = instituteRoute(state.path);
-    const render = iid ? (() => institutePage(iid)) : (ROUTES[state.path] || notFound);
+    const cid = clinicRoute(state.path);
+    const iid = cid ? null : instituteRoute(state.path);
+    const render = cid ? (() => clinicPage(cid)) : iid ? (() => institutePage(iid)) : (ROUTES[state.path] || notFound);
     document.getElementById('app').innerHTML = render();
     renderShell();
     localizeLinks(document);
@@ -815,11 +919,12 @@
 
   function navigate(path) {
     const loc = parseUrl(path);
-    if (loc.path === state.path && loc.lang === state.lang) { renderShell(); localizeLinks(document); syncSeo(); return; }
+    const search = (String(path).split('?')[1] || '');
+    if (loc.path === state.path && loc.lang === state.lang && !search) { renderShell(); localizeLinks(document); syncSeo(); return; }
     state.lang = loc.lang;
     state.path = loc.path;
     localStorage.setItem('ivfnav-lang', state.lang);
-    history.pushState({}, '', urlFor(state.lang, state.path));
+    history.pushState({}, '', urlFor(state.lang, state.path) + (search ? '?' + search : ''));
     state.clinicFilter = { q: '', country: '', service: '' };
     document.getElementById('main-nav')?.classList.remove('open');
     renderRoute();

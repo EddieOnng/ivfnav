@@ -94,17 +94,29 @@
     return p ? { profile: p, data: p[lang] || p.zh } : null;
   }
 
+  /* Directory entries carry dynamic titles/descriptions from their data. */
+  function findClinic(lang, path) {
+    const m = String(path).match(/^\/clinics\/([a-z0-9-]+)$/);
+    if (!m || typeof CLINICS === 'undefined') return null;
+    const list = CLINICS[lang] || CLINICS.zh || [];
+    return list.find(x => x.id === m[1]) || null;
+  }
+
   const PROFILE_LABEL = { zh: '机构资质档案', en: 'Credential profile', es: 'Perfil de credenciales' };
   const LANG_TAG = { zh: 'zh-CN', en: 'en', es: 'es' };
   const OG_LOCALE = { zh: 'zh_CN', en: 'en_US', es: 'es_ES' };
   const title = (lang, path) => {
     const inst = findInstitute(lang, path);
     if (inst) return inst.data.nameZh + ' — ' + (PROFILE_LABEL[lang] || PROFILE_LABEL.en) + ' | ivfnav';
+    const cl = findClinic(lang, path);
+    if (cl) return cl.name + ' — ' + cl.city + ' · ' + cl.country + ' | ivfnav';
     return (TITLES[lang] || TITLES.zh)[path] || (TITLES[lang] || TITLES.zh)['/'];
   };
   const description = (lang, path) => {
     const inst = findInstitute(lang, path);
     if (inst) return (inst.data.tldr || '').slice(0, 160);
+    const cl = findClinic(lang, path);
+    if (cl) return (cl.desc || '').slice(0, 160);
     return (DESCRIPTIONS[lang] || DESCRIPTIONS.zh)[path] || (DESCRIPTIONS[lang] || DESCRIPTIONS.zh)['/'];
   };
 
@@ -190,9 +202,33 @@
           '@type': 'ListItem', 'position': i + 1,
           'item': {
             '@type': 'MedicalOrganization', 'name': x.name,
+            'url': x.id ? abs(lang, '/clinics/' + x.id) : undefined,
             'address': { '@type': 'PostalAddress', 'addressLocality': x.city, 'addressCountry': x.country }
           }
         }))
+      });
+    }
+
+    /* ---- Directory entry detail pages ---- */
+    const cl = findClinic(lang, path);
+    if (cl) {
+      page.additionalType = 'MedicalWebPage';
+      page.about = { '@id': cUrl + '#clinic' };
+      graph.push({
+        '@type': 'MedicalClinic', '@id': cUrl + '#clinic',
+        'name': cl.name,
+        'alternateName': cl.nameLocal || undefined,
+        'description': cl.desc || undefined,
+        'url': cl.website || cUrl,
+        'telephone': cl.phone || undefined,
+        'address': {
+          '@type': 'PostalAddress',
+          'streetAddress': cl.address || undefined,
+          'addressLocality': cl.city,
+          'addressCountry': cl.country
+        },
+        'medicalSpecialty': 'Reproductive Medicine',
+        'availableService': (cl.services || []).map(sv => ({ '@type': 'MedicalProcedure', 'name': sv }))
       });
     }
 
