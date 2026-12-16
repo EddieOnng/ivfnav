@@ -359,12 +359,15 @@
     return null;
   }
 
+  /* Compare two addresses ignoring spacing and case, so the original-script line is only shown when it differs. */
+  function normAddr(v) { return String(v || '').toLowerCase().replace(/\s+/g, ''); }
+
   function renderClinicCards() {
     const grid = document.getElementById('clinic-grid');
     if (!grid) return;
     const c = t(), f = state.clinicFilter, q = f.q.toLowerCase();
     const list = CLINICS[state.lang].filter(x =>
-      (!q || (x.name + x.city + x.country + x.desc + (x.address || '')).toLowerCase().includes(q)) &&
+      (!q || (x.name + (x.nameLocal || '') + x.city + x.country + x.desc + (x.address || '') + (x.addressLocal || '')).toLowerCase().includes(q)) &&
       (!f.country || x.country === f.country) &&
       (!f.service || x.services.includes(f.service))
     );
@@ -382,10 +385,10 @@
         : `<span class="profile-noaction">${L('档案整理中，暂未开放', 'Profile in preparation', 'Perfil en preparación')}</span>`;
       return `
       <article class="clinic-card clinic-card-profile">
-        <div class="clinic-top"><div><h3 class="clinic-name">${esc(x.name)}</h3><div class="clinic-location">${icon('pin', 'ico-sm')}${esc(x.city)} · ${esc(x.country)}</div></div>${badge}</div>
+        <div class="clinic-top"><div><h3 class="clinic-name">${esc(x.name)}</h3>${x.nameLocal ? `<p class="clinic-local">${esc(x.nameLocal)}</p>` : ''}<div class="clinic-location">${icon('pin', 'ico-sm')}${esc(x.city)} · ${esc(x.country)}</div></div>${badge}</div>
         <p class="clinic-desc">${esc(x.desc)}</p>
         ${(x.address || x.phone || x.hours || x.website) ? `<dl class="clinic-meta">
-          ${x.address ? `<div><dt>${L('地址', 'Address', 'Dirección')}</dt><dd>${esc(x.address)}</dd></div>` : ''}
+          ${x.address ? `<div><dt>${L('地址', 'Address', 'Dirección')}</dt><dd>${esc(x.address)}${x.addressLocal && normAddr(x.addressLocal) !== normAddr(x.address) ? `<span class="clinic-addr-local"><em>${L('原文', 'Original', 'Original')}</em>${esc(x.addressLocal)}</span>` : ''}</dd></div>` : ''}
           ${x.phone ? `<div><dt>${L('电话', 'Phone', 'Teléfono')}</dt><dd><a href="tel:${esc(String(x.phone).replace(/[^\d+]/g, ''))}">${esc(x.phone)}</a></dd></div>` : ''}
           ${x.hours ? `<div><dt>${L('营业时间', 'Hours', 'Horario')}</dt><dd>${esc(x.hours)}</dd></div>` : ''}
           ${x.website ? `<div><dt>${L('官网', 'Website', 'Web')}</dt><dd><a href="${esc(x.website)}" target="_blank" rel="noopener">${esc(String(x.website).replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></dd></div>` : ''}

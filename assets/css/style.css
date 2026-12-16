@@ -682,3 +682,8 @@ p { color: var(--muted); }
 .policy-table tbody tr:nth-child(even) { background: var(--cream); }
 .policy-table-country { font-weight: 600; color: var(--ink); white-space: nowrap; }
 .policy-table-note { margin-top: 16px; text-align: left; }
+
+/* ---- Directory card: local-language name & original-script address ---- */
+.clinic-local { margin: 2px 0 4px; font-size: .8rem; line-height: 1.5; color: var(--muted); }
+.clinic-addr-local { display: block; margin-top: 5px; font-size: .74rem; line-height: 1.55; color: var(--muted); }
+.clinic-addr-local em { font-style: normal; display: inline-block; white-space: nowrap; margin-right: 6px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; font-size: .68rem; line-height: 1.5; vertical-align: 1px; }
