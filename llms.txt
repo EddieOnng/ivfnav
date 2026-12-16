@@ -4,7 +4,7 @@
 
 ## Key facts
 
-- Coverage: the clinic directory lists institutions in 21 countries and regions — Japan, the United States, Thailand, Canada, Mainland China, Hong Kong, China; Taiwan, China; Georgia, Kazakhstan, Kyrgyzstan, Ukraine, Greece, Cyprus (South / North), Albania, Mexico, Colombia, Argentina, Ghana and Malaysia. Only a few entries carry a full verifiable credential dossier; the remaining directory entries are compiled from public sources (address, phone, hours, official website) and are marked "profile pending".
+- Coverage: the clinic directory lists 80 institutions in 21 countries and regions — Japan, the United States, Thailand, Canada, Mainland China, Hong Kong, China; Taiwan, China; Georgia, Kazakhstan, Kyrgyzstan, Ukraine, Greece, Cyprus (South / North), Albania, Mexico, Colombia, Argentina, Ghana and Malaysia. Only a few entries carry a full verifiable credential dossier; the remaining directory entries are compiled from public sources (address, phone, hours, official website) and are marked "profile pending".
 - Institution profiles are structured as verifiable credential dossiers: identity, eligibility summary, registration facts, treatment scope, lab accreditation, physician records, success-rate data by definition, international services, cost structure, legal boundaries, sources & revision log.
 - Every factual field carries a source type and a last-verified date; fields without a primary source are labelled "not confirmed in public sources" rather than inferred.
 - Success rates are presented by definition (metric / population / year / source type) and are never ranked across institutions.
@@ -15,7 +15,7 @@
 ## Pages
 
 - [Home](https://ivfnav.com/): overview of the platform and services.
-- [Institution credential index](https://ivfnav.com/clinics/): searchable index of verifiable institution profiles by country and treatment. Not ranked or scored.
+- [Institution credential index](https://ivfnav.com/clinics/): searchable index of institutions by country and treatment. Not ranked or scored. Each entry links to its own detail page at `https://ivfnav.com/clinics/<id>/` (and `/en/clinics/<id>/`, `/es/clinics/<id>/`) with the institution description, treatments, address (plus original-script address), phone, hours, official website, policy note and verification status; entries that also have a full credential dossier link to `/institutes/<id>/`.
 - [Tokyo Reproductive Center profile (sample)](https://ivfnav.com/institutes/tokyo-reproductive-center/): Japan institution credential dossier with eligibility summary, registration facts and success-rate definitions.
 - [Kuala Lumpur Fertility Centre profile (sample)](https://ivfnav.com/institutes/kuala-lumpur-fertility-center/): Malaysia institution credential dossier referencing MMC guidelines and MERITS registration.
 - [Sugiyama Clinic Shinjuku profile](https://ivfnav.com/institutes/sugiyama-clinic-shinjuku/): public-source dossier (verified 2026-12-16) of a Tokyo IVF site — hospital information (address, phone, hours, scale, costs) and Japan accreditations: JSOG ART registered facility and JSOG PGT (PGT-A/PGT-SR) implementing facility.
