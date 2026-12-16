@@ -143,7 +143,7 @@
       <div class="container inner">
         <a class="brand" href="/" data-link aria-label="ivfnav"><img src="/assets/img/logo.png" alt="ivfnav" width="666" height="203"></a>
         <nav class="nav" id="main-nav">
-          ${[['/', c.nav.home], ['/clinics', c.nav.clinics], ['/services', c.nav.services], ['/about', c.nav.about], ['/stories', c.nav.stories], ['/faq', c.nav.faq], ['/contact', c.nav.contact]]
+          ${[['/clinics', c.nav.clinics], ['/services', c.nav.services], ['/knowledge', c.nav.knowledge], ['/policy', c.nav.policy], ['/faq', c.nav.faq], ['/about', c.nav.about], ['/contact', c.nav.contact]]
             .map(([h, label]) => `<a href="${h}" data-link class="${state.path === h ? 'active' : ''}">${esc(label)}</a>`).join('')}
         </nav>
         <div class="header-actions">
@@ -245,7 +245,7 @@
         ${sectionHead(c.destinations.eyebrow, c.destinations.title, c.destinations.subtitle, true)}
         <div class="grid-4">${c.destinations.items.map((d, i) => `
           <a class="dest-card" href="/clinics" data-link>
-            <div class="dest-visual ${['us','th','jp','my','ru','ge','kg','co','mx','tw'][i] || 'us'}"><span class="dest-name">${esc(d.country)}</span></div>
+            <div class="dest-visual ${['us','th','jp','my','ru','ge','kg','co','mx','tw','hk','cn'][i] || 'us'}"><span class="dest-name">${esc(d.country)}</span></div>
             <div class="dest-body">
               <p>${esc(d.desc)}</p>
               <div class="dest-tags">${d.tags.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
@@ -289,7 +289,6 @@
             <blockquote>${esc(q.quote)}</blockquote>
             <div class="quote-by"><div class="quote-avatar">${esc(q.name.slice(0,1))}</div><div><strong>${esc(q.name)}</strong><span>${esc(q.detail)}</span></div></div>
           </div>`).join('')}</div>
-        <div style="text-align:center;margin-top:30px"><a href="/stories" data-link class="btn btn-outline">${esc(c.testimonials.more)} ${icon('arrow', 'ico-sm')}</a></div>
       </div></section>
 
       <section class="section-sm section-white"><div class="container-narrow">
@@ -312,14 +311,17 @@
   function clinics() {
     const c = t();
     const list = CLINICS[state.lang];
-    const countries = [...new Set(list.map(x => x.country))];
+    const listed = [...new Set(list.map(x => x.country))];
+    const allCountries = (typeof CLINIC_COUNTRIES !== 'undefined' && CLINIC_COUNTRIES[state.lang]) || listed;
+    const pending = allCountries.filter(x => !listed.includes(x));
     const services = [...new Set(list.flatMap(x => x.services))];
+    const opt = x => `<option value="${esc(x)}" ${state.clinicFilter.country === x ? 'selected' : ''}>${esc(x)}</option>`;
     return `
       ${pageHero(c.clinics.eyebrow, c.clinics.title, c.clinics.subtitle)}
       <section class="section"><div class="container">
         <div class="filters">
           <div class="field"><label>${esc(c.clinics.searchPlaceholder)}</label><input id="clinic-q" type="search" placeholder="${esc(c.clinics.searchPlaceholder)}" value="${esc(state.clinicFilter.q)}"></div>
-          <div class="field"><label>${esc(c.clinics.filterCountry)}</label><select id="clinic-country"><option value="">${esc(c.clinics.allCountries)}</option>${countries.map(x => `<option value="${esc(x)}" ${state.clinicFilter.country === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+          <div class="field"><label>${esc(c.clinics.filterCountry)}</label><select id="clinic-country"><option value="">${esc(c.clinics.allCountries)}</option><optgroup label="${esc(c.clinics.countryGroupListed)}">${listed.map(opt).join('')}</optgroup>${pending.length ? `<optgroup label="${esc(c.clinics.countryGroupPending)}">${pending.map(opt).join('')}</optgroup>` : ''}</select></div>
           <div class="field"><label>${esc(c.clinics.filterService)}</label><select id="clinic-service"><option value="">${esc(c.clinics.allServices)}</option>${services.map(x => `<option value="${esc(x)}" ${state.clinicFilter.service === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
         </div>
         <p class="result-line" id="result-line"></p>
@@ -328,14 +330,33 @@
       </div></section>`;
   }
 
-  /* Map a directory clinic (by index) to an institute profile id, when available. */
-  function instituteIdForClinic(index) {
-    const ids = ['tokyo-reproductive-center', 'kuala-lumpur-fertility-center'];
-    return ids[index] || null;
+  /* Match a directory clinic to an institution profile. Explicit instituteId wins; the country + city fallback
+     only applies to non-directory entries and only when a single sample profile matches, so that real
+     directory entries are never linked to another institution's profile. */
+  function instituteIdForClinic(clinic) {
+    if (typeof INSTITUTES === 'undefined' || !clinic) return null;
+    if (clinic.instituteId) return profileFor(clinic.instituteId) ? clinic.instituteId : null;
+    if (clinic.directory) return null;
+    const norm = s => String(s || '').toLowerCase().trim();
+    const hits = INSTITUTES.filter(inst => {
+      const d = inst[state.lang] || inst.zh;
+      return d && norm(d.country) === norm(clinic.country) && norm(d.city) === norm(clinic.city);
+    });
+    return hits.length === 1 && hits[0].sample !== false ? hits[0].id : null;
   }
   function profileFor(id) {
     if (typeof INSTITUTES === 'undefined') return null;
     return INSTITUTES.find(x => x.id === id) || null;
+  }
+
+  /* Policy status of a country / region — only groups flagged with clinicHint raise a note on directory cards. */
+  function policyHintFor(country) {
+    const p = t().policy;
+    if (!p || !p.groups) return null;
+    for (const g of p.groups) {
+      if (g.clinicHint && g.countries.some(c => c.name === country)) return g.tone;
+    }
+    return null;
   }
 
   function renderClinicCards() {
@@ -343,30 +364,46 @@
     if (!grid) return;
     const c = t(), f = state.clinicFilter, q = f.q.toLowerCase();
     const list = CLINICS[state.lang].filter(x =>
-      (!q || (x.name + x.city + x.country + x.desc).toLowerCase().includes(q)) &&
+      (!q || (x.name + x.city + x.country + x.desc + (x.address || '')).toLowerCase().includes(q)) &&
       (!f.country || x.country === f.country) &&
       (!f.service || x.services.includes(f.service))
     );
     const prof = (typeof INSTITUTE_UI !== 'undefined') ? INSTITUTE_UI[state.lang] : null;
+    const pendingCountry = !!f.country && !CLINICS[state.lang].some(x => x.country === f.country);
     document.getElementById('result-line').textContent = `${c.clinics.resultPrefix} ${list.length} ${c.clinics.resultSuffix}`;
-    grid.innerHTML = list.length ? list.map((x, i) => {
-      const originalIndex = CLINICS[state.lang].indexOf(x);
-      const iid = instituteIdForClinic(originalIndex);
+    grid.innerHTML = list.length ? list.map(x => {
+      const iid = instituteIdForClinic(x);
       const hasProfile = iid && profileFor(iid);
       const badge = hasProfile
         ? `<span class="profile-badge">${L('可核验资质档案', 'Verifiable profile', 'Perfil verificable')}</span>`
         : `<span class="profile-badge profile-badge-muted">${L('档案待补充', 'Profile pending', 'Perfil pendiente')}</span>`;
       const action = hasProfile
-        ? `<a href="/institutes/${iid}" data-link class="btn btn-primary btn-sm">${L('查看资质档案', 'View credential profile', 'Ver perfil de credenciales')} ${icon('arrow', 'ico-sm')}</a>`
+        ? `<a href="/institutes/${iid}" data-link class="btn btn-primary btn-sm">${L('诊所详情', 'Clinic details', 'Detalles de la clínica')} ${icon('arrow', 'ico-sm')}</a>`
         : `<span class="profile-noaction">${L('档案整理中，暂未开放', 'Profile in preparation', 'Perfil en preparación')}</span>`;
       return `
       <article class="clinic-card clinic-card-profile">
         <div class="clinic-top"><div><h3 class="clinic-name">${esc(x.name)}</h3><div class="clinic-location">${icon('pin', 'ico-sm')}${esc(x.city)} · ${esc(x.country)}</div></div>${badge}</div>
         <p class="clinic-desc">${esc(x.desc)}</p>
+        ${(x.address || x.phone || x.hours || x.website) ? `<dl class="clinic-meta">
+          ${x.address ? `<div><dt>${L('地址', 'Address', 'Dirección')}</dt><dd>${esc(x.address)}</dd></div>` : ''}
+          ${x.phone ? `<div><dt>${L('电话', 'Phone', 'Teléfono')}</dt><dd><a href="tel:${esc(String(x.phone).replace(/[^\d+]/g, ''))}">${esc(x.phone)}</a></dd></div>` : ''}
+          ${x.hours ? `<div><dt>${L('营业时间', 'Hours', 'Horario')}</dt><dd>${esc(x.hours)}</dd></div>` : ''}
+          ${x.website ? `<div><dt>${L('官网', 'Website', 'Web')}</dt><dd><a href="${esc(x.website)}" target="_blank" rel="noopener">${esc(String(x.website).replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></dd></div>` : ''}
+        </dl>` : ''}
+        ${(() => {
+          const tone = policyHintFor(x.country);
+          if (!tone) return '';
+          const text = tone === 'risk'
+            ? L('政策提示：该国家 / 地区的代孕被禁止或缺乏明确法律保护，详见', 'Policy note: surrogacy is prohibited or lacks clear legal protection in this country / region — see the ', 'Aviso: la gestación subrogada está prohibida o carece de protección legal clara en este país / región — ver la ')
+            : L('政策提示：该国家 / 地区的代孕政策正在收紧或关停，详见', 'Policy note: surrogacy rules in this country / region are tightening or winding down — see the ', 'Aviso: las normas de gestación subrogada en este país / región se están endureciendo o cerrando — ver la ');
+          return `<p class="clinic-policy-hint clinic-policy-${tone}">${text}<a href="/policy" data-link>${L('政策速览', 'policy guide', 'guía legal')}</a></p>`;
+        })()}
         <div class="clinic-services-min">${x.services.map(sv => `<span class="tag" style="border-color:var(--sage);color:var(--green)">${esc(sv)}</span>`).join('')}</div>
         <div class="clinic-actions">${action}</div>
       </article>`;
-    }).join('') : `<div class="empty-state" style="grid-column:1/-1">${esc(c.clinics.empty)}</div>`;
+    }).join('') : `<div class="empty-state" style="grid-column:1/-1">${pendingCountry
+      ? `<p>${esc(c.clinics.pendingEmpty)}</p><div class="empty-actions"><a href="/policy" data-link class="btn btn-outline btn-sm">${esc(c.clinics.pendingPolicy)}</a><a href="/contact" data-link class="btn btn-primary btn-sm">${esc(c.clinics.pendingContact)}</a></div>`
+      : esc(c.clinics.empty)}</div>`;
   }
 
   /* ---------------- Institution credential profile ---------------- */
@@ -392,91 +429,95 @@
     const d = prof[state.lang] || prof.zh;
     const cp = (typeof COUNTRY_PROFILES !== 'undefined') ? COUNTRY_PROFILES[prof.countryKey][state.lang] : null;
     const e = (s) => esc(s);
+    const ext = (s) => /^https?:\/\//.test(String(s || '')) ? `<a href="${e(s)}" target="_blank" rel="noopener">${e(s)}</a>` : e(s);
+    const n = (arr) => (arr || []).length;
+    const kv = (label, valueHtml, sub) => `<div class="pf-kv"><span>${e(label)}</span><div>${valueHtml}${sub && sub !== '—' ? `<small>${e(sub)}</small>` : ''}</div></div>`;
+    const fold = (title, hint, body) => `<details class="pf-fold"><summary><span class="pf-fold-title">${e(title)}</span><span class="pf-fold-hint">${e(hint)}</span><span class="pf-fold-plus">+</span></summary><div class="pf-fold-body">${body}</div></details>`;
+    const itemWord = L('项', ' items', ' ítems');
+    const personWord = L('位', '', '');
     return `
     <article class="profile-page">
       <div class="profile-disclosure"><div class="container">${e(U.disclosure)}</div></div>
+
       <section class="profile-hero"><div class="container">
         <a href="/clinics" data-link class="profile-back">← ${e(U.backList)}</a>
-        <div class="profile-badge-row"><span class="profile-badge">${L('机构资质档案', 'Credential profile', 'Perfil de credenciales')}</span><span class="sample-flag">${e(U.sampleBadge)}</span></div>
+        <div class="profile-badge-row"><span class="profile-badge">${L('机构资质档案', 'Credential profile', 'Perfil de credenciales')}</span>${prof.sample === false ? `<span class="sample-flag sample-flag-real">${e(U.realBadge)}</span>` : `<span class="sample-flag">${e(U.sampleBadge)}</span>`}</div>
         <h1>${e(d.nameZh)}</h1>
         <p class="profile-original">${L('原文名：', 'Original: ', 'Original: ')}${e(d.nameOriginal)}</p>
-        <div class="profile-idgrid">
-          <div><span>${L('国家 / 城市', 'Country / city', 'País / ciudad')}</span><strong>${e(d.country)} · ${e(d.city)}</strong></div>
-          <div><span>${L('机构类型', 'Institution type', 'Tipo de institución')}</span><strong>${e(d.type)}</strong></div>
-          <div><span>${e(U.verifiedLabel)}</span><strong>${e(d.verifiedDate)}</strong></div>
-          <div><span>${e(U.natureLabel)}</span><strong>${e(U.natureValue)}</strong></div>
-          <div><span>${e(U.reviewerLabel)}</span><strong>${e(d.reviewer)}</strong></div>
-          <div><span>${e(U.reviewerLabel)} · ${L('资质', 'Credentials', 'Credenciales')}</span><strong>${e(d.reviewerCredential)}</strong></div>
+        <div class="pf-hero-meta">
+          <span><em>${L('国家 / 城市', 'Country / city', 'País / ciudad')}</em>${e(d.country)} · ${e(d.city)}</span>
+          <span><em>${L('机构类型', 'Institution type', 'Tipo de institución')}</em>${e(d.type)}</span>
+          <span><em>${e(U.verifiedLabel)}</em>${e(d.verifiedDate)}</span>
+          <span><em>${e(U.reviewerLabel)}</em>${e(d.reviewer)}</span>
         </div>
-        ${cp ? `<div class="profile-countryreq"><strong>${L('该国必填项（国家差异开关）', 'Country-specific required fields', 'Campos obligatorios por país')}：</strong>${cp.required.map(x => `<span class="tag">${e(x)}</span>`).join(' ')}<div class="country-guideline">${L('主要依据', 'Main basis', 'Base principal')}：${e(cp.guideline)}</div></div>` : ''}
+        <p class="pf-hero-note">${L('页面性质', 'Page type', 'Tipo de página')}：${e(U.natureValue)} · ${e(U.reviewerLabel)}${L('资质', ' credentials', ' credenciales')}：${e(d.reviewerCredential)}</p>
+        ${cp ? `<div class="pf-req"><strong>${L('该国关注项', 'Country-specific requirements', 'Requisitos del país')}</strong>${cp.required.map(x => `<span class="tag">${e(x)}</span>`).join('')}<small>${L('主要依据', 'Main basis', 'Base principal')}：${e(cp.guideline)}</small></div>` : ''}
       </div></section>
 
-      <section class="section-sm section-white"><div class="container-narrow">
+      ${(d.hospitalInfo || d.accreditations) ? `
+      <section class="pf-section"><div class="container">
+        ${d.hospitalInfo ? `<div class="pf-block"><h2 class="profile-h2">${e(U.hospitalInfoLabel)}</h2>
+        <div class="hosp-grid">${d.hospitalInfo.map(r => `<div class="hosp-item"><span>${e(r.label)}</span><strong>${e(r.value)}</strong></div>`).join('')}</div></div>` : ''}
+        ${d.accreditations ? `<div class="pf-block"><h2 class="profile-h2">${e(U.accreditLabel)}</h2>
+        <p class="profile-note">${e(U.accreditNote)}</p>
+        <div class="accred-grid">${d.accreditations.map(a => `<div class="accred-card ${a.kind === 'ok' ? 'accred-ok' : a.kind === 'warn' ? 'accred-warn' : ''}">
+          <div class="accred-head"><span>${e(a.name)}</span><span class="pill ${a.kind === 'ok' ? 'pill-ok' : a.kind === 'warn' ? 'pill-warn' : 'pill-neutral'}">${e(a.status)}</span></div>
+          <p>${e(a.body)}</p><small>${e(a.note)}</small>
+        </div>`).join('')}</div></div>` : ''}
+      </div></section>` : ''}
+
+      <section class="pf-section alt"><div class="container-narrow">
         <div class="tldr"><span class="tldr-label">${e(U.tldrLabel)}</span><p>${e(d.tldr)}</p></div>
+      </div></section>
+
+      <section class="pf-section"><div class="container">
+        <div class="pf-block">
+          <h2 class="profile-h2">${e(U.s7)}</h2>
+          <p class="profile-note">${L('禁止跨机构排名；不同口径数字不可并列比较。', 'Cross-institution ranking is prohibited; figures of different definitions must not be compared side by side.', 'Se prohíbe la clasificación entre instituciones; las cifras con definiciones distintas no deben compararse.')}</p>
+          <div class="sr-grid">${d.success.map(s => `
+            <div class="sr-card">
+              <div class="sr-head"><strong>${e(s.value)}</strong><span>${e(s.metric)}</span></div>
+              <p class="sr-def">${e(s.definition)}</p>
+              <div class="sr-meta"><span>${e(s.population)}</span><span>${e(s.year)}</span>${srcLabel(s.sourceType, U)}</div>
+              ${s.note ? `<small>${e(s.note)}</small>` : ''}
+              ${s.sourceLink && s.sourceLink !== '—' ? `<div class="sr-src">${L('来源：', 'Source: ', 'Fuente: ')}${ext(s.sourceLink)}</div>` : ''}
+            </div>`).join('')}</div>
+        </div>
+
+        <div class="pf-block pf-cols">
+          <div>
+            <h2 class="profile-h2">${e(U.s9)}</h2>
+            <div class="pf-kv-list">${d.costs.map(r => kv(r.label, e(r.value), r.source)).join('')}</div>
+          </div>
+          <div>
+            <h2 class="profile-h2">${e(U.s4)}</h2>
+            <div class="tech-grid">${d.technologies.map(r => `<div class="tech-item"><span>${e(r.name)}</span>${statusPill(r.status, U)}</div>`).join('')}</div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="pf-section pf-folds"><div class="container">
+        ${fold(L('准入与适用人群', 'Eligibility & who can be treated', 'Elegibilidad y quién puede tratarse'), n(d.eligibility) + itemWord,
+          `<div class="pf-kv-list">${d.eligibility.map(r => kv(r.field, statusPill(r.value, U), r.basis)).join('')}</div>`)}
+        ${fold(L('机构登记与公开信息', 'Registration & public facts', 'Registro y datos públicos'), n(d.facts) + itemWord,
+          `<div class="pf-kv-list pf-two-kv">${d.facts.map(r => kv(r.label, statusPill(r.value, U), r.source)).join('')}</div>`)}
+        ${fold(L('医生与实验室', 'Physicians & laboratory', 'Médicos y laboratorio'), n(d.physicians) + personWord + L('医生', ' physicians', ' médicos'),
+          `${table([U.name, U.reg, U.regLink, U.langs, U.academic, U.srcType, U.lastChecked], d.physicians.map(p => [e(p.name), e(p.reg), ext(p.regLink), e(p.langs), e(p.academic), e(p.sourceType), e(p.lastChecked)]))}
+           <h3 class="pf-sub">${e(U.s5)}</h3>
+           <div class="pf-kv-list">${d.lab.map(r => kv(r.label, statusPill(r.value, U), r.source)).join('')}</div>`)}
+        ${fold(L('国际患者服务与法律边界', 'International services & legal boundaries', 'Servicios internacionales y límites legales'), L('含法律声明', 'incl. legal notice', 'incl. aviso legal'),
+          `<div class="pf-kv-list pf-two-kv">${d.international.map(r => kv(r.label, statusPill(r.value, U), r.source)).join('')}</div>
+           <h3 class="pf-sub">${e(U.s10)}</h3>
+           <ul class="profile-legal">${d.legal.map(x => `<li>${e(x)}</li>`).join('')}</ul>
+           <p class="profile-disclaimer"><strong>${L('声明', 'Disclaimer', 'Aviso')}：</strong>${e(U.legalDisclaimer)}</p>`)}
+        ${fold(U.s11, n(d.sources) + itemWord,
+          `${table([U.field, U.srcType, U.srcLink], d.sources.map(r => [e(r.label), e(r.type), ext(r.url)]))}
+           <h3 class="pf-sub">${L('修订记录', 'Revision log', 'Registro de revisiones')}</h3>
+           ${table([U.revisedDate, U.revisedChange, U.revisedBy], d.revisions.map(r => [e(r.date), e(r.change), e(r.by)]))}`)}
+        ${fold(U.s12, n(d.faq) + itemWord,
+          `<p class="profile-note">${e(U.faqIntro)}</p>
+           <div class="profile-faq">${d.faq.map(it => `<div class="profile-faq-item"><h3>${e(it.q)}</h3><p>${e(it.a)}</p></div>`).join('')}</div>`)}
         <p class="profile-verify-note">${e(U.verifyNote)}</p>
-      </div></section>
-
-      <section class="section-sm"><div class="container">
-        <h2 class="profile-h2">${e(U.s2)}</h2>
-        ${table([U.field, U.content, U.basis], d.eligibility.map(r => [e(r.field), statusPill(r.value, U), e(r.basis)]))}
-      </div></section>
-
-      <section class="section-sm section-white"><div class="container">
-        <h2 class="profile-h2">${e(U.s3)}</h2>
-        ${table([U.field, U.content, U.basis], d.facts.map(r => [e(r.label), statusPill(r.value, U), e(r.source)]))}
-      </div></section>
-
-      <section class="section-sm"><div class="container">
-        <h2 class="profile-h2">${e(U.s4)}</h2>
-        ${table([U.item, U.status], d.technologies.map(r => [e(r.name), statusPill(r.status, U)]))}
-      </div></section>
-
-      <section class="section-sm section-white"><div class="container">
-        <h2 class="profile-h2">${e(U.s5)}</h2>
-        ${table([U.field, U.content, U.basis], d.lab.map(r => [e(r.label), statusPill(r.value, U), e(r.source)]))}
-      </div></section>
-
-      <section class="section-sm"><div class="container">
-        <h2 class="profile-h2">${e(U.s6)}</h2>
-        ${table([U.name, U.reg, U.regLink, U.langs, U.academic, U.srcType, U.lastChecked],
-          d.physicians.map(p => [e(p.name), e(p.reg), e(p.regLink), e(p.langs), e(p.academic), e(p.sourceType), e(p.lastChecked)]))}
-      </div></section>
-
-      <section class="section-sm section-white"><div class="container">
-        <h2 class="profile-h2">${e(U.s7)}</h2>
-        <p class="profile-note">${L('禁止跨机构排名；不同口径数字不可并列比较。', 'Cross-institution ranking is prohibited; figures of different definitions must not be compared side by side.', 'Se prohíbe la clasificación entre instituciones; las cifras con definiciones distintas no deben compararse.')}</p>
-        ${table([U.metric, U.value, U.definition, U.population, U.year, U.srcType, U.basis, U.note],
-          d.success.map(s => [e(s.metric), `<strong>${e(s.value)}</strong>`, e(s.definition), e(s.population), e(s.year), srcLabel(s.sourceType, U), e(s.sourceLink), e(s.note)]))}
-      </div></section>
-
-      <section class="section-sm"><div class="container">
-        <h2 class="profile-h2">${e(U.s8)}</h2>
-        ${table([U.field, U.content, U.basis], d.international.map(r => [e(r.label), statusPill(r.value, U), e(r.source)]))}
-      </div></section>
-
-      <section class="section-sm section-white"><div class="container">
-        <h2 class="profile-h2">${e(U.s9)}</h2>
-        ${table([U.field, U.content, U.basis], d.costs.map(r => [e(r.label), statusPill(r.value, U), e(r.source)]))}
-      </div></section>
-
-      <section class="section-sm"><div class="container">
-        <h2 class="profile-h2">${e(U.s10)}</h2>
-        <ul class="profile-legal">${d.legal.map(x => `<li>${e(x)}</li>`).join('')}</ul>
-        <p class="profile-disclaimer"><strong>${L('声明', 'Disclaimer', 'Aviso')}：</strong>${e(U.legalDisclaimer)}</p>
-      </div></section>
-
-      <section class="section-sm section-white"><div class="container">
-        <h2 class="profile-h2">${e(U.s11)}</h2>
-        ${table([U.field, U.srcType, U.srcLink], d.sources.map(r => [e(r.label), e(r.type), e(r.url)]))}
-        <h3 class="profile-subh">${L('修订记录', 'Revision log', 'Registro de revisiones')}</h3>
-        ${table([U.revisedDate, U.revisedChange, U.revisedBy], d.revisions.map(r => [e(r.date), e(r.change), e(r.by)]))}
-      </div></section>
-
-      <section class="section-sm"><div class="container-narrow">
-        <h2 class="profile-h2">${e(U.s12)}</h2>
-        <p class="profile-note">${e(U.faqIntro)}</p>
-        <div class="profile-faq">${d.faq.map(it => `
-          <div class="profile-faq-item"><h3>${e(it.q)}</h3><p>${e(it.a)}</p></div>`).join('')}</div>
       </div></section>
     </article>`;
   }
@@ -486,6 +527,16 @@
     const country = document.getElementById('clinic-country');
     const service = document.getElementById('clinic-service');
     if (!q) return;
+    /* Support deep links such as /clinics?country=俄罗斯 — only values that exist in the lists are applied. */
+    const params = new URLSearchParams(window.location.search);
+    const has = (sel, v) => !!v && [...sel.options].some(o => o.value === v);
+    const pc = params.get('country'), ps = params.get('service'), pq = params.get('q');
+    if (has(country, pc)) state.clinicFilter.country = pc;
+    if (has(service, ps)) state.clinicFilter.service = ps;
+    if (pq) state.clinicFilter.q = pq;
+    q.value = state.clinicFilter.q;
+    country.value = state.clinicFilter.country;
+    service.value = state.clinicFilter.service;
     q.addEventListener('input', e => { state.clinicFilter.q = e.target.value; renderClinicCards(); });
     country.addEventListener('change', e => { state.clinicFilter.country = e.target.value; renderClinicCards(); });
     service.addEventListener('change', e => { state.clinicFilter.service = e.target.value; renderClinicCards(); });
@@ -611,37 +662,96 @@
     });
   }
 
-  function stories() {
-    const s = t().stories;
+  function policy() {
+    const p = t().policy;
+    const total = p.groups.reduce((n, g) => n + g.countries.length, 0);
     return `
-      ${pageHero(s.eyebrow, s.title, s.subtitle)}
-      <section class="section-sm section-cream"><div class="container"><p class="story-note">${esc(s.note)}</p></div></section>
-      <section class="section"><div class="container story-intro">
-        <h2>${esc(s.introTitle)}</h2>
-        <div class="story-intro-text">${s.intro.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      ${pageHero(p.eyebrow, p.title, p.subtitle)}
+      <section class="section-sm section-cream"><div class="container-narrow"><p class="policy-note">${esc(p.note)}</p></div></section>
+      <section class="section"><div class="container">
+        <div class="policy-summary"><span class="policy-summary-num">${total}</span><span>${esc(p.countLabel)}</span><span class="policy-summary-sep">·</span><span>${esc(p.groups.length)}</span><span>${esc(L('类政策状态', 'policy categories', 'categorías de estado'))}</span></div>
+        ${p.groups.map(g => `
+          <div class="policy-group">
+            <div class="policy-group-head policy-${g.tone}">
+              <h2>${esc(g.name)}</h2>
+              <span class="policy-group-count">${g.countries.length}</span>
+            </div>
+            <p class="policy-group-desc">${esc(g.desc)}</p>
+            <div class="policy-grid">${g.countries.map(c => `
+              <article class="policy-card policy-${g.tone}">
+                <h3>${esc(c.name)}</h3>
+                <p>${esc(c.summary)}</p>
+              </article>`).join('')}</div>
+          </div>`).join('')}
       </div></section>
-      <section class="section section-white"><div class="container">
-        <div class="story-list">${s.items.map((it, i) => `
-          <article class="story-item">
-            <div class="story-side">
-              <span class="story-tag">${esc(it.tag)}</span>
-              <div class="story-avatar">${esc(it.name.slice(0, 1))}</div>
-              <strong>${esc(it.name)}</strong>
-              <span>${esc(it.detail)}</span>
-            </div>
-            <div class="story-body">
+      ${p.ivfTable ? `
+      <section class="section section-cream"><div class="container">
+        <div class="policy-table-head"><h2>${esc(p.ivfTable.title)}</h2><p>${esc(p.ivfTable.subtitle)}</p></div>
+        <div class="policy-table-wrap"><table class="policy-table">
+          <thead><tr>${p.ivfTable.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+          <tbody>${p.ivfTable.rows.map(r => `<tr>${r.map((cell, i) => `<td${i === 0 ? ' class="policy-table-country"' : ''}>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>
+        <p class="policy-note policy-table-note">${esc(p.ivfTable.note)}</p>
+      </div></section>` : ''}
+      <section class="section-sm"><div class="container">
+        <div class="cta-banner">
+          <div><h2>${esc(L('需要一对一咨询？', 'Need one-on-one advice?', '¿Necesitas asesoramiento personal?'))}</h2><p>${esc(L('顾问可协助解读各国政策与就诊路径。', 'An advisor can explain each country’s rules and treatment path.', 'Un asesor puede explicarte las normas y el camino de tratamiento de cada país.'))}</p></div>
+          <div class="buttons"><a href="/contact" data-link class="btn btn-primary">${esc(L('免费咨询顾问', 'Ask an advisor', 'Consultar a un asesor'))} ${icon('arrow')}</a></div>
+        </div>
+      </div></section>`;
+  }
+
+  function knowledge() {
+    const k = t().knowledge;
+    return `
+      ${pageHero(k.eyebrow, k.title, k.subtitle)}
+      <section class="section-sm section-cream"><div class="container-narrow"><p class="kb-note">${esc(k.disclaimer)}</p></div></section>
+      <section class="section"><div class="container">
+        <div class="kb-chips" role="group" aria-label="${esc(k.eyebrow)}">
+          <button type="button" class="kb-chip active" data-kb-cat="all">${esc(k.allLabel)} <span>${k.items.length}</span></button>
+          ${k.categories.map(cat => {
+            const n = k.items.filter(i => i.cat === cat.key).length;
+            return `<button type="button" class="kb-chip" data-kb-cat="${esc(cat.key)}">${esc(cat.name)} <span>${n}</span></button>`;
+          }).join('')}
+        </div>
+        <div class="kb-grid" id="kb-grid">
+          ${k.items.map(it => {
+            const cat = k.categories.find(c => c.key === it.cat);
+            return `
+            <article class="kb-card" data-kb-cat="${esc(it.cat)}">
+              <div class="kb-meta"><span class="kb-cat">${esc(cat ? cat.name : '')}</span><span class="kb-read">${esc(it.read)}</span></div>
               <h3>${esc(it.title)}</h3>
-              <blockquote>“${esc(it.quote)}”</blockquote>
-              <p>${esc(it.body)}</p>
-            </div>
-          </article>`).join('')}</div>
+              <p class="kb-summary">${esc(it.summary)}</p>
+              <details class="kb-details">
+                <summary><span class="kb-open">${esc(k.expandLabel)}</span><span class="kb-close">${esc(k.collapseLabel)}</span> ${icon('arrow', 'ico-sm')}</summary>
+                <div class="kb-body">${it.sections.map(s => `
+                  <h4>${esc(s.h)}</h4>
+                  ${s.p ? `<p>${esc(s.p)}</p>` : ''}
+                  ${s.list ? `<ul>${s.list.map(li => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}`).join('')}
+                  ${it.tip ? `<div class="kb-tip"><strong>${esc(k.tipLabel)}</strong>${esc(it.tip)}</div>` : ''}
+                </div>
+              </details>
+            </article>`;
+          }).join('')}
+        </div>
       </div></section>
       <section class="section-sm"><div class="container">
         <div class="cta-banner">
-          <div><h2>${esc(s.ctaTitle)}</h2><p>${esc(s.ctaText)}</p></div>
-          <div class="buttons"><a href="/contact" data-link class="btn btn-primary">${esc(s.ctaPrimary)} ${icon('arrow')}</a></div>
+          <div><h2>${esc(k.ctaTitle)}</h2><p>${esc(k.ctaText)}</p></div>
+          <div class="buttons"><a href="/contact" data-link class="btn btn-primary">${esc(k.ctaPrimary)} ${icon('arrow')}</a><a href="/services" data-link class="btn btn-white-outline">${esc(k.ctaSecondary)}</a></div>
         </div>
       </div></section>`;
+  }
+
+  function bindKnowledgeFilters() {
+    const chips = document.querySelectorAll('.kb-chip[data-kb-cat]');
+    const cards = document.querySelectorAll('.kb-card');
+    if (!chips.length) return;
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      const cat = chip.getAttribute('data-kb-cat');
+      chips.forEach(x => x.classList.toggle('active', x === chip));
+      cards.forEach(card => { card.style.display = (cat === 'all' || card.getAttribute('data-kb-cat') === cat) ? '' : 'none'; });
+    }));
   }
 
   function faq() {
@@ -672,7 +782,7 @@
 
   const ROUTES = {
     '/': home, '/clinics': clinics, '/services': servicesPage, '/about': about,
-    '/stories': stories, '/contact': contact, '/faq': faq, '/privacy': privacy
+    '/knowledge': knowledge, '/policy': policy, '/contact': contact, '/faq': faq, '/privacy': privacy
   };
 
   /* ---------------- Routing ---------------- */
@@ -690,6 +800,7 @@
     bindAccordions();
     bindCopyButtons();
     if (state.path === '/clinics') bindClinicFilters();
+    if (state.path === '/knowledge') bindKnowledgeFilters();
     if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   }
 

@@ -42,12 +42,20 @@
     <changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ivfnav.com/stories</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/stories"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/stories"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/stories"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/stories"/>
-    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <loc>https://ivfnav.com/knowledge</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/knowledge"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/knowledge"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/knowledge"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/knowledge"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/policy</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/policy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/policy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/policy"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
     <loc>https://ivfnav.com/contact</loc>
@@ -79,6 +87,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/kuala-lumpur-fertility-center"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/kuala-lumpur-fertility-center"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/kuala-lumpur-fertility-center"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/institutes/sugiyama-clinic-shinjuku</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/institutes/sugiyama-clinic-shinjuku"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/sugiyama-clinic-shinjuku"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/sugiyama-clinic-shinjuku"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/sugiyama-clinic-shinjuku"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/institutes/roppongi-ladies-clinic</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/institutes/roppongi-ladies-clinic"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/roppongi-ladies-clinic"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/roppongi-ladies-clinic"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/roppongi-ladies-clinic"/>
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
@@ -154,6 +178,22 @@
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ivfnav.com/en/institutes/sugiyama-clinic-shinjuku</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/institutes/sugiyama-clinic-shinjuku"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/sugiyama-clinic-shinjuku"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/sugiyama-clinic-shinjuku"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/sugiyama-clinic-shinjuku"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/en/institutes/roppongi-ladies-clinic</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/institutes/roppongi-ladies-clinic"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/roppongi-ladies-clinic"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/roppongi-ladies-clinic"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/roppongi-ladies-clinic"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ivfnav.com/es/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/"/>
@@ -223,6 +263,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/kuala-lumpur-fertility-center"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/kuala-lumpur-fertility-center"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/kuala-lumpur-fertility-center"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/es/institutes/sugiyama-clinic-shinjuku</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/institutes/sugiyama-clinic-shinjuku"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/sugiyama-clinic-shinjuku"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/sugiyama-clinic-shinjuku"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/sugiyama-clinic-shinjuku"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ivfnav.com/es/institutes/roppongi-ladies-clinic</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ivfnav.com/institutes/roppongi-ladies-clinic"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ivfnav.com/en/institutes/roppongi-ladies-clinic"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ivfnav.com/es/institutes/roppongi-ladies-clinic"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ivfnav.com/institutes/roppongi-ladies-clinic"/>
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
 </urlset>

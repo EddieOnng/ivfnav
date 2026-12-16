@@ -20,7 +20,8 @@
       '/clinics': '辅助生殖机构资质档案索引：美国/日本/马来西亚/泰国 | ivfnav',
       '/services': '辅助生殖治疗方案详解：IVF、冻卵、PGT、第三方辅助生殖 | ivfnav',
       '/about': '关于我们 | ivfnav 辅助生殖信息导航',
-      '/stories': '用户故事：他们的好孕旅程 | ivfnav',
+      '/knowledge': '科普知识：试管婴儿流程、PGT 基因筛查与海外就医准备 | ivfnav',
+      '/policy': '各国辅助生殖与代孕法律政策速览（2026）| ivfnav',
       '/faq': '常见问题：海外试管婴儿咨询、费用与流程 | ivfnav',
       '/contact': '免费咨询：联系海外辅助生殖顾问 | ivfnav',
       '/privacy': '隐私政策 | ivfnav'
@@ -30,7 +31,8 @@
       '/clinics': 'Assisted Reproduction Institution Credential Profiles: USA, Japan, Malaysia | ivfnav',
       '/services': 'Fertility Treatment Guide: IVF, Egg Freezing, PGT, Third-Party Reproduction | ivfnav',
       '/about': 'About Us | ivfnav Fertility Navigation',
-      '/stories': 'User Stories: Fertility Journeys | ivfnav',
+      '/knowledge': 'Patient Education: IVF Process, PGT Genetic Screening & Care Abroad | ivfnav',
+      '/policy': 'Assisted Reproduction & Surrogacy Law by Country (2026) | ivfnav',
       '/faq': 'FAQ: IVF Abroad Consultation, Costs & Process | ivfnav',
       '/contact': 'Free Consultation: Contact a Fertility Advisor | ivfnav',
       '/privacy': 'Privacy Policy | ivfnav'
@@ -40,7 +42,8 @@
       '/clinics': 'Perfiles de credenciales de instituciones de reproducción asistida: EE. UU., Japón, Malasia | ivfnav',
       '/services': 'Guía de tratamientos de fertilidad: FIV, crioconservación, PGT, reproducción de terceros | ivfnav',
       '/about': 'Sobre nosotros | ivfnav Orientación reproductiva',
-      '/stories': 'Historias de usuarios: sus caminos hacia la maternidad | ivfnav',
+      '/knowledge': 'Educación para pacientes: proceso de FIV, cribado genético PGT y tratamiento en el extranjero | ivfnav',
+      '/policy': 'Leyes de reproducción asistida y gestación subrogada por país (2026) | ivfnav',
       '/faq': 'Preguntas frecuentes: consulta de FIV en el extranjero, costes y proceso | ivfnav',
       '/contact': 'Consulta gratuita: contacta con un asesor de fertilidad | ivfnav',
       '/privacy': 'Política de privacidad | ivfnav'
@@ -53,7 +56,8 @@
       '/clinics': '可核验的辅助生殖机构资质档案索引。按国家与治疗项目检索，查看机构注册状态、准入规则、实验室认证与成功率数据口径，所有字段标注来源与核验日期。',
       '/services': '了解试管婴儿 IVF、冻卵冻胚、胚胎植入前遗传学检测 PGT、第三方辅助生殖的适用情况、流程、时间与费用。',
       '/about': 'ivfnav 整理经过核验的海外生殖机构信息与中国顾问服务，帮助家庭在辅助生殖选择中有据可依。',
-      '/stories': '听听其他家庭的真实声音：从方案对比到海外就诊陪伴，看顾问如何陪伴每一个好孕旅程。',
+      '/knowledge': '辅助生殖科普知识库：讲清不孕症评估、试管婴儿流程、促排取卵、胚胎培养与分级、PGT-A/PGT-M/PGT-SR 基因筛查、冻卵、成功率数据读法与海外就医准备。仅作科普，不构成医疗建议。',
+      '/policy': '按国家整理的辅助生殖与代孕法律政策速览：哪些地区仍可合法开展、哪些正在收紧，帮助您了解跨境咨询的法律边界。',
       '/faq': '关于海外试管婴儿的常见问题：咨询是否免费、覆盖哪些国家、治疗费用、成功率与隐私保护。',
       '/contact': '填写需求，资深辅助生殖顾问将在 24 小时内通过 WhatsApp、微信、LINE、Telegram 或邮箱提供免费初步方案评估。',
       '/privacy': 'ivfnav 隐私政策说明我们如何收集、使用与保护您的个人信息。'
@@ -63,7 +67,8 @@
       '/clinics': 'A verifiable index of assisted-reproduction institution credential profiles. Search by country and treatment to review registration status, eligibility rules, lab accreditation and success-rate definitions — every field with a source and verification date.',
       '/services': 'A clear guide to IVF, egg and embryo freezing, preimplantation genetic testing (PGT) and third-party reproduction — eligibility, process, timeline and cost.',
       '/about': 'ivfnav organizes verified clinic information and Chinese-language advisory support so families can make informed fertility decisions.',
-      '/stories': 'Real voices from other families: from comparing options to treatment support abroad, see how consultants accompany every fertility journey.',
+      '/knowledge': 'A patient education library on assisted reproduction: infertility assessment, the IVF process, stimulation and egg retrieval, embryo culture and grading, PGT-A / PGT-M / PGT-SR, egg freezing, reading success rates and preparing for care abroad. Educational only, not medical advice.',
+      '/policy': 'A country-by-country overview of assisted reproduction and surrogacy law: where it remains available and where it is tightening, to help you understand the legal boundaries.',
       '/faq': 'Common questions about IVF abroad: free consultation, covered countries, treatment costs, success rates and privacy.',
       '/contact': 'Share your needs and a senior fertility advisor will contact you within 24 hours via WhatsApp, WeChat, LINE, Telegram or email for a free assessment.',
       '/privacy': 'How ivfnav collects, uses and protects your personal information.'
@@ -73,7 +78,8 @@
       '/clinics': 'Un índice verificable de perfiles de credenciales de instituciones de reproducción asistida. Busca por país y tratamiento para revisar estatus de registro, normas de elegibilidad, acreditación de laboratorio y definiciones de tasas de éxito, cada campo con su fuente y fecha de verificación.',
       '/services': 'Una guía clara de FIV, crioconservación de óvulos y embriones, pruebas genéticas preimplantacionales (PGT) y reproducción de terceros: elegibilidad, proceso, duración y coste.',
       '/about': 'ivfnav organiza información verificada de clínicas y asesoramiento en español para que las familias tomen decisiones reproductivas informadas.',
-      '/stories': 'Voces reales de otras familias: desde comparar opciones hasta el acompañamiento en el extranjero, descubre cómo los asesores acompañan cada camino.',
+      '/knowledge': 'Biblioteca de educación para pacientes sobre reproducción asistida: valoración de infertilidad, proceso de FIV, estimulación y punción, cultivo y graduación embrionaria, PGT-A / PGT-M / PGT-SR, congelación de óvulos, lectura de tasas de éxito y preparación del viaje. Solo fines educativos, no es consejo médico.',
+      '/policy': 'Panorama país por país de las leyes de reproducción asistida y gestación subrogada: dónde sigue disponible y dónde se está restringiendo, para que conozcas los límites legales.',
       '/faq': 'Preguntas frecuentes sobre la FIV en el extranjero: consulta gratuita, países cubiertos, costes, tasas de éxito y privacidad.',
       '/contact': 'Comparte tus necesidades y un asesor senior de fertilidad te contactará en 24 horas por WhatsApp, WeChat, LINE, Telegram o correo para una evaluación gratuita.',
       '/privacy': 'Cómo ivfnav recopila, usa y protege tu información personal.'
@@ -146,13 +152,32 @@
       });
       graph.push({ '@type': 'FAQPage', '@id': cUrl + '#faq', 'mainEntity': faqEntities(c.servicesPage.faq) });
     }
-    if (path === '/stories' && c.stories) {
+    if (path === '/knowledge' && c.knowledge) {
+      const kbCats = {};
+      c.knowledge.categories.forEach(x => { kbCats[x.key] = x.name; });
       graph.push({
-        '@type': 'ItemList', '@id': cUrl + '#stories', 'name': c.stories.title,
-        'numberOfItems': c.stories.items.length,
-        'itemListElement': c.stories.items.map((s, i) => ({
+        '@type': 'ItemList', '@id': cUrl + '#knowledge', 'name': c.knowledge.title,
+        'numberOfItems': c.knowledge.items.length,
+        'itemListElement': c.knowledge.items.map((k, i) => ({
           '@type': 'ListItem', 'position': i + 1,
-          'item': { '@type': 'CreativeWork', 'name': s.title, 'description': s.quote }
+          'item': {
+            '@type': 'Article',
+            'headline': k.title,
+            'description': k.summary,
+            'articleSection': kbCats[k.cat] || '',
+            'inLanguage': LANG_TAG[lang] || 'zh-CN'
+          }
+        }))
+      });
+    }
+    if (path === '/policy' && c.policy) {
+      const allCountries = c.policy.groups.reduce((a, g) => a.concat(g.countries), []);
+      graph.push({
+        '@type': 'ItemList', '@id': cUrl + '#policy', 'name': c.policy.title,
+        'numberOfItems': allCountries.length,
+        'itemListElement': allCountries.map((x, i) => ({
+          '@type': 'ListItem', 'position': i + 1,
+          'item': { '@type': 'Place', 'name': x.name, 'description': x.summary }
         }))
       });
     }
@@ -236,6 +261,7 @@
 
   root.buildSeo = buildSeo;
   root.SEO_ORIGIN = ORIGIN;
-  root.SEO_PATHS = ['/', '/clinics', '/services', '/about', '/stories', '/faq', '/contact', '/privacy',
-    '/institutes/tokyo-reproductive-center', '/institutes/kuala-lumpur-fertility-center'];
+  root.SEO_PATHS = ['/', '/clinics', '/services', '/about', '/knowledge', '/policy', '/faq', '/contact', '/privacy',
+    '/institutes/tokyo-reproductive-center', '/institutes/kuala-lumpur-fertility-center',
+    '/institutes/sugiyama-clinic-shinjuku', '/institutes/roppongi-ladies-clinic'];
 })(typeof window !== 'undefined' ? window : globalThis);
