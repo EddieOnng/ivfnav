@@ -807,7 +807,11 @@
     if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   }
 
-  const urlFor = (lang, path) => LANGS.includes(lang) && lang !== 'zh' ? '/' + lang + (path === '/' ? '/' : path) : path;
+  /* Declared as a function (not a const) so it is hoisted: the language-restore block near the top of this
+     file calls it during initialisation, before this point is reached. */
+  function urlFor(lang, path) {
+    return LANGS.includes(lang) && lang !== 'zh' ? '/' + lang + (path === '/' ? '/' : path) : path;
+  }
 
   function navigate(path) {
     const loc = parseUrl(path);
