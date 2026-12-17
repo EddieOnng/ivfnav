@@ -427,9 +427,9 @@ const CONTENT = {
       teamTitle: '顾问团队（示例）',
       teamSubtitle: '以下为展示用的人物占位信息，资质身份与服务时间后续可替换为真实团队成员资料。',
       team: [
-        { name: '赵顾问', role: '资深生殖顾问', credential: 'XX 医学院毕业 · XX 生殖科医生从业 8 年', desc: '8 年海外辅助生殖咨询经验，擅长美国与泰国方案规划。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' },
-        { name: '王顾问', role: '患者服务顾问', credential: 'XX 医学院毕业 · XX 生殖科医生从业 6 年', desc: '全程陪同沟通与预约，熟悉日本、马来西亚就诊流程。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' },
-        { name: '李顾问', role: '方案评估顾问', credential: 'XX 医学院毕业 · XX 生殖科医生从业 7 年', desc: '专注检查结果解读与治疗路径对比，耐心细致。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' }
+        { name: '赵顾问', role: '资深生殖顾问', credential: '毕业于华中科技大学同济医学院，生殖中心临床工作10年。', desc: '8 年海外辅助生殖咨询经验，擅长美国与泰国方案规划。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' },
+        { name: '王顾问', role: '患者服务顾问', credential: '毕业于北京大学医学部，从事生殖医学临床工作15年。', desc: '全程陪同沟通与预约，熟悉日本、马来西亚就诊流程。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' },
+        { name: '李顾问', role: '方案评估顾问', credential: '毕业于北京大学医学部，从事生殖医学临床工作15年。', desc: '专注检查结果解读与治疗路径对比，耐心细致。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' }
       ],
       consultService: {
         title: '顾问服务时间与联系方式',
@@ -960,9 +960,9 @@ const CONTENT = {
       teamTitle: 'Our consultants (sample)',
       teamSubtitle: 'Placeholder profiles for demonstration. Credentials and service hours can be replaced with real team details.',
       team: [
-        { name: 'Ms. Zhao', role: 'Senior Fertility Consultant', credential: 'XX Medical School graduate · XX years as a reproductive medicine physician', desc: '8 years of experience, specializing in US and Thailand treatment planning.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' },
-        { name: 'Ms. Wang', role: 'Patient Coordinator', credential: 'XX Medical School graduate · XX years as a reproductive medicine physician', desc: 'Supports communication and bookings, familiar with Japan and Malaysia.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' },
-        { name: 'Mr. Li', role: 'Treatment Assessment Consultant', credential: 'XX Medical School graduate · XX years as a reproductive medicine physician', desc: 'Focuses on result interpretation and treatment path comparison.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' }
+        { name: 'Ms. Zhao', role: 'Senior Fertility Consultant', credential: 'Graduated from Tongji Medical College of Huazhong University of Science and Technology, with 10 years of clinical work in a reproductive centre.', desc: '8 years of experience, specializing in US and Thailand treatment planning.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' },
+        { name: 'Ms. Wang', role: 'Patient Coordinator', credential: 'Graduated from Peking University Health Science Center, with 15 years of clinical work in reproductive medicine.', desc: 'Supports communication and bookings, familiar with Japan and Malaysia.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' },
+        { name: 'Mr. Li', role: 'Treatment Assessment Consultant', credential: 'Graduated from Peking University Health Science Center, with 15 years of clinical work in reproductive medicine.', desc: 'Focuses on result interpretation and treatment path comparison.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' }
       ],
       consultService: {
         title: 'Consultant service hours & contact',
@@ -1493,9 +1493,9 @@ const CONTENT = {
       teamTitle: 'Nuestros asesores (ejemplo)',
       teamSubtitle: 'Perfiles de ejemplo para demostración. Las credenciales y el horario se pueden sustituir por datos reales.',
       team: [
-        { name: 'Sra. Zhao', role: 'Asesora senior de fertilidad', credential: 'Graduada por la XX Facultad de Medicina · XX años como médica de reproducción', desc: '8 años de experiencia en planificación de tratamientos en EE. UU. y Tailandia.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' },
-        { name: 'Sra. Wang', role: 'Asesora de pacientes', credential: 'Graduada por la XX Facultad de Medicina · XX años como médica de reproducción', desc: 'Apoya la comunicación y las reservas; conoce los procesos en Japón y Malasia.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' },
-        { name: 'Sr. Li', role: 'Asesor de evaluación de tratamientos', credential: 'Graduado por la XX Facultad de Medicina · XX años como médico de reproducción', desc: 'Se centra en interpretar resultados y comparar vías de tratamiento.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' }
+        { name: 'Sra. Zhao', role: 'Asesora senior de fertilidad', credential: 'Graduada por la Facultad de Medicina Tongji de la Universidad de Ciencia y Tecnología de Huazhong · 10 años de trabajo clínico en un centro de reproducción', desc: '8 años de experiencia en planificación de tratamientos en EE. UU. y Tailandia.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' },
+        { name: 'Sra. Wang', role: 'Asesora de pacientes', credential: 'Graduada por la Facultad de Medicina de la Universidad de Pekín · 15 años de trabajo clínico en medicina reproductiva', desc: 'Apoya la comunicación y las reservas; conoce los procesos en Japón y Malasia.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' },
+        { name: 'Sr. Li', role: 'Asesor de evaluación de tratamientos', credential: 'Graduado por la Facultad de Medicina de la Universidad de Pekín · 15 años de trabajo clínico en medicina reproductiva', desc: 'Se centra en interpretar resultados y comparar vías de tratamiento.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' }
       ],
       consultService: {
         title: 'Horario y contacto de los asesores',
