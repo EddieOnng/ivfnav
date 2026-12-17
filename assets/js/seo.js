@@ -250,8 +250,7 @@
         'name': cl.name,
         'alternateName': cl.nameLocal || undefined,
         'description': cl.desc || undefined,
-        'url': cl.website || cUrl,
-        'telephone': cl.phone || undefined,
+        'url': cUrl,
         'address': {
           '@type': 'PostalAddress',
           'streetAddress': cl.address || undefined,

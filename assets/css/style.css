@@ -378,7 +378,11 @@ p { color: var(--muted); }
 .footer-col a, .footer-col li { font-size: .86rem; color: rgba(255,255,255,.65); }
 .footer-col a:hover { color: var(--gold-light); }
 .footer-contact li { display: flex; gap: 8px; font-size: .84rem; }
-.footer-bottom { padding-top: 26px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: .76rem; color: rgba(255,255,255,.45); }
+.footer-editorial { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); font-size: .78rem; color: rgba(255,255,255,.62); line-height: 1.65; }
+.footer-bottom { padding-top: 20px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: .76rem; color: rgba(255,255,255,.45); }
+.detail-editorial { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
+.clinic-site-text { color: var(--muted); word-break: break-all; }
+.article-editorial { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); line-height: 1.6; }
 
 /* Toast */
 .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 999px; font-size: .84rem; opacity: 0; pointer-events: none; transition: .3s; z-index: 999; box-shadow: var(--shadow); }
@@ -692,7 +696,8 @@ p { color: var(--muted); }
 #clinic-grid { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
 .clinic-card-compact { position: relative; padding: 18px 20px 16px; }
 .clinic-card-compact:hover { transform: translateY(-2px); }
-.clinic-card-compact .clinic-name { font-size: 1.06rem; }
+.clinic-card-compact .clinic-name { font-size: 1.2rem; font-weight: 700; }
+.clinic-card-compact .clinic-name a { font-weight: inherit; }
 .clinic-card-compact .clinic-name a { color: inherit; text-decoration: none; }
 /* The whole card is clickable through the stretched title link. */
 .clinic-card-compact .clinic-name a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }

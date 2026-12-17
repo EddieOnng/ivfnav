@@ -65,6 +65,8 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   /* Trilingual inline label: L(中文, English, Español) */
   const L = (zh, en, es) => state.lang === 'zh' ? zh : state.lang === 'es' ? es : en;
+  const editorialCredit = () => L('IVFNAV医学编辑团队整理审阅', 'Compiled and reviewed by the IVFNAV Medical Editorial Team', 'Compilado y revisado por el Equipo Editorial Médico de IVFNAV');
+  const editorialNotice = () => L('本文由IVFNAV医学编辑团队根据公开资料整理审阅。最后更新:2026年12月15日。', 'This article was compiled and reviewed by the IVFNAV Medical Editorial Team based on public sources. Last updated: December 15, 2026.', 'Este artículo fue compilado y revisado por el Equipo Editorial Médico de IVFNAV a partir de fuentes públicas. Última actualización: 15 de diciembre de 2026.');
 
   /* Rewrite internal links to carry the language prefix when viewing a translated version. */
   function localizeLinks(root) {
@@ -161,6 +163,7 @@
           ${c.footer.columns.map(col => `<div class="footer-col"><h4>${esc(col.title)}</h4><ul>${col.links.map(l => `<li><a href="${l.h}" data-link>${esc(l.t)}</a></li>`).join('')}</ul></div>`).join('')}
           <div class="footer-col"><h4>${esc(c.footer.contactTitle)}</h4><ul class="footer-contact">${c.footer.contactLines.map(l => `<li>${icon('arrow')}<span>${esc(l)}</span></li>`).join('')}</ul></div>
         </div>
+        <div class="footer-editorial">${esc(editorialNotice())}</div>
         <div class="footer-bottom"><span>${esc(c.footer.copyright)}</span><span>${esc(c.footer.disclaimer)}</span></div>
       </div>`;
     document.getElementById('menu-btn')?.addEventListener('click', () => {
@@ -428,8 +431,7 @@
     const prof = iid ? profileFor(iid) : null;
     const tone = policyHintFor(x.country);
     const peers = CLINICS[state.lang].filter(y => y.country === x.country && y.id !== x.id).slice(0, 6);
-    const hasContact = !!(x.address || x.phone || x.hours || x.website);
-    const siteLabel = x.website ? String(x.website).replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+    const hasContact = !!(x.address || x.hours || x.website);
     return `
     <section class="clinic-hero"><div class="container">
       <nav class="crumb">
@@ -446,7 +448,6 @@
       </div>
       <div class="clinic-hero-actions">
         ${prof ? `<a href="/institutes/${iid}" data-link class="btn btn-primary">${L('查看完整资质档案', 'View full credential profile', 'Ver perfil de credenciales completo')} ${icon('arrow', 'ico-sm')}</a>` : ''}
-        ${x.website ? `<a href="${esc(x.website)}" target="_blank" rel="noopener" class="btn btn-outline">${L('访问官网', 'Official website', 'Sitio web oficial')}</a>` : ''}
         <a href="/contact" data-link class="btn btn-outline">${L('免费咨询', 'Free consultation', 'Consulta gratuita')}</a>
       </div>
     </div></section>
@@ -467,10 +468,9 @@
           <h2>${L('联系与就诊信息', 'Contact and visiting information', 'Contacto y visita')}</h2>
           ${hasContact ? `<dl class="clinic-meta clinic-meta-lg">
             ${x.address ? `<div><dt>${L('地址', 'Address', 'Dirección')}</dt><dd>${esc(x.address)}${x.addressLocal && normAddr(x.addressLocal) !== normAddr(x.address) ? `<span class="clinic-addr-local"><em>${L('原文', 'Original', 'Original')}</em>${esc(x.addressLocal)}</span>` : ''}</dd></div>` : ''}
-            ${x.phone ? `<div><dt>${L('电话', 'Phone', 'Teléfono')}</dt><dd><a href="tel:${esc(String(x.phone).replace(/[^\d+]/g, ''))}">${esc(x.phone)}</a></dd></div>` : ''}
             ${x.hours ? `<div><dt>${L('营业时间', 'Hours', 'Horario')}</dt><dd>${esc(x.hours)}</dd></div>` : ''}
-            ${x.website ? `<div><dt>${L('官网', 'Website', 'Web')}</dt><dd><a href="${esc(x.website)}" target="_blank" rel="noopener">${esc(siteLabel)}</a></dd></div>` : ''}
-          </dl>` : `<p class="detail-note">${L('地址、电话与营业时间未在公开来源中确认，请以机构官网为准。', 'Address, phone and hours were not confirmed in public sources — please check the institution website.', 'La dirección, el teléfono y el horario no se pudieron confirmar en fuentes públicas; consulta el sitio web de la institución.')}</p>`}
+            ${x.website ? `<div><dt>${L('官网', 'Website', 'Web')}</dt><dd class="clinic-site-text">${esc(x.website)}</dd></div>` : ''}
+          </dl>` : `<p class="detail-note">${L('地址、营业时间与官网未在公开来源中确认，请以机构官方信息为准。', 'Address, hours and website were not confirmed in public sources — please check the institution’s official information.', 'La dirección, el horario y el sitio web no se pudieron confirmar en fuentes públicas; consulta la información oficial de la institución.')}</p>`}
         </section>
 
         ${tone ? `<section class="detail-block">
@@ -478,10 +478,7 @@
           <p class="clinic-policy-hint clinic-policy-${tone}">${policyHintText(tone)}<a href="/policy" data-link>${L('政策速览', 'policy guide', 'guía legal')}</a></p>
         </section>` : ''}
 
-        <section class="detail-block">
-          <h2>${L('信息来源与核验状态', 'Sources and verification status', 'Fuentes y estado de verificación')}</h2>
-          <p class="detail-note">${esc(c.clinics.note)}</p>
-        </section>
+        <p class="detail-editorial">${esc(editorialCredit())}</p>
       </div>
 
       <aside class="clinic-detail-side">
@@ -531,7 +528,10 @@
     const d = prof[state.lang] || prof.zh;
     const cp = (typeof COUNTRY_PROFILES !== 'undefined') ? COUNTRY_PROFILES[prof.countryKey][state.lang] : null;
     const e = (s) => esc(s);
-    const ext = (s) => /^https?:\/\//.test(String(s || '')) ? `<a href="${e(s)}" target="_blank" rel="noopener">${e(s)}</a>` : e(s);
+    const clinicList = (typeof CLINICS !== 'undefined' && (CLINICS[state.lang] || CLINICS.zh)) || [];
+    const linkedClinic = clinicList.find(x => x.instituteId === id);
+    const siteUrl = linkedClinic ? linkedClinic.website : '';
+    const ext = (s) => (s && String(s) !== '—' ? e(s) : '—');
     const n = (arr) => (arr || []).length;
     const kv = (label, valueHtml, sub) => `<div class="pf-kv"><span>${e(label)}</span><div>${valueHtml}${sub && sub !== '—' ? `<small>${e(sub)}</small>` : ''}</div></div>`;
     const fold = (title, hint, body) => `<details class="pf-fold"><summary><span class="pf-fold-title">${e(title)}</span><span class="pf-fold-hint">${e(hint)}</span><span class="pf-fold-plus">+</span></summary><div class="pf-fold-body">${body}</div></details>`;
@@ -550,16 +550,16 @@
           <span><em>${L('国家 / 城市', 'Country / city', 'País / ciudad')}</em>${e(d.country)} · ${e(d.city)}</span>
           <span><em>${L('机构类型', 'Institution type', 'Tipo de institución')}</em>${e(d.type)}</span>
           <span><em>${e(U.verifiedLabel)}</em>${e(d.verifiedDate)}</span>
-          <span><em>${e(U.reviewerLabel)}</em>${e(d.reviewer)}</span>
+          <span><em>${e(U.reviewerLabel)}</em>${esc(editorialCredit())}</span>
         </div>
-        <p class="pf-hero-note">${L('页面性质', 'Page type', 'Tipo de página')}：${e(U.natureValue)} · ${e(U.reviewerLabel)}${L('资质', ' credentials', ' credenciales')}：${e(d.reviewerCredential)}</p>
+        <p class="pf-hero-note">${L('页面性质', 'Page type', 'Tipo de página')}：${e(U.natureValue)}</p>
         ${cp ? `<div class="pf-req"><strong>${L('该国关注项', 'Country-specific requirements', 'Requisitos del país')}</strong>${cp.required.map(x => `<span class="tag">${e(x)}</span>`).join('')}<small>${L('主要依据', 'Main basis', 'Base principal')}：${e(cp.guideline)}</small></div>` : ''}
       </div></section>
 
       ${(d.hospitalInfo || d.accreditations) ? `
       <section class="pf-section"><div class="container">
         ${d.hospitalInfo ? `<div class="pf-block"><h2 class="profile-h2">${e(U.hospitalInfoLabel)}</h2>
-        <div class="hosp-grid">${d.hospitalInfo.map(r => `<div class="hosp-item"><span>${e(r.label)}</span><strong>${e(r.value)}</strong></div>`).join('')}</div></div>` : ''}
+        <div class="hosp-grid">${d.hospitalInfo.map(r => `<div class="hosp-item"><span>${e(r.label)}</span><strong>${e(r.value)}</strong></div>`).join('')}${siteUrl ? `<div class="hosp-item"><span>${L('官网', 'Website', 'Web')}</span><strong>${e(siteUrl)}</strong></div>` : ''}</div></div>` : ''}
         ${d.accreditations ? `<div class="pf-block"><h2 class="profile-h2">${e(U.accreditLabel)}</h2>
         <p class="profile-note">${e(U.accreditNote)}</p>
         <div class="accred-grid">${d.accreditations.map(a => `<div class="accred-card ${a.kind === 'ok' ? 'accred-ok' : a.kind === 'warn' ? 'accred-warn' : ''}">
@@ -599,8 +599,6 @@
       </div></section>
 
       <section class="pf-section pf-folds"><div class="container">
-        ${fold(L('准入与适用人群', 'Eligibility & who can be treated', 'Elegibilidad y quién puede tratarse'), n(d.eligibility) + itemWord,
-          `<div class="pf-kv-list">${d.eligibility.map(r => kv(r.field, statusPill(r.value, U), r.basis)).join('')}</div>`)}
         ${fold(L('机构登记与公开信息', 'Registration & public facts', 'Registro y datos públicos'), n(d.facts) + itemWord,
           `<div class="pf-kv-list pf-two-kv">${d.facts.map(r => kv(r.label, statusPill(r.value, U), r.source)).join('')}</div>`)}
         ${fold(L('医生与实验室', 'Physicians & laboratory', 'Médicos y laboratorio'), n(d.physicians) + personWord + L('医生', ' physicians', ' médicos'),
@@ -612,10 +610,8 @@
            <h3 class="pf-sub">${e(U.s10)}</h3>
            <ul class="profile-legal">${d.legal.map(x => `<li>${e(x)}</li>`).join('')}</ul>
            <p class="profile-disclaimer"><strong>${L('声明', 'Disclaimer', 'Aviso')}：</strong>${e(U.legalDisclaimer)}</p>`)}
-        ${fold(U.s11, n(d.sources) + itemWord,
-          `${table([U.field, U.srcType, U.srcLink], d.sources.map(r => [e(r.label), e(r.type), ext(r.url)]))}
-           <h3 class="pf-sub">${L('修订记录', 'Revision log', 'Registro de revisiones')}</h3>
-           ${table([U.revisedDate, U.revisedChange, U.revisedBy], d.revisions.map(r => [e(r.date), e(r.change), e(r.by)]))}`)}
+        ${fold(L('来源', 'Sources', 'Fuentes'), n(d.sources) + itemWord,
+          `${table([U.field, U.srcType, U.srcLink], d.sources.map(r => [e(r.label), e(r.type), ext(r.url)]))}`)}
         ${fold(U.s12, n(d.faq) + itemWord,
           `<p class="profile-note">${e(U.faqIntro)}</p>
            <div class="profile-faq">${d.faq.map(it => `<div class="profile-faq-item"><h3>${e(it.q)}</h3><p>${e(it.a)}</p></div>`).join('')}</div>`)}
@@ -871,6 +867,7 @@
         ${next ? `<a href="/knowledge/${esc(next.id)}" data-link class="article-nav-item article-nav-next"><span>${esc(L('下一篇', 'Next', 'Siguiente'))}</span><strong>${esc(next.title)}</strong></a>` : '<span></span>'}
       </nav>
       <div class="article-back"><a href="/knowledge" data-link class="side-more">${icon('arrow', 'ico-sm')} ${esc(L('返回科普知识列表', 'Back to all articles', 'Volver a todos los artículos'))}</a></div>
+      <p class="article-editorial">${esc(editorialNotice())}</p>
     </div></section>
     <section class="section-sm"><div class="container">
       <div class="cta-banner">
