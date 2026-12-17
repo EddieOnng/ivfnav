@@ -248,11 +248,11 @@
         ${sectionHead(c.destinations.eyebrow, c.destinations.title, c.destinations.subtitle, true)}
         <div class="grid-4">${c.destinations.items.map((d, i) => `
           <a class="dest-card" href="/clinics" data-link>
-            <div class="dest-visual ${['us','th','jp','my','ru','ge','kg','co','mx','tw','hk','cn'][i] || 'us'}"><span class="dest-name">${esc(d.country)}</span></div>
+            <div class="dest-visual ${d.v || 'us'}"><span class="dest-name">${esc(d.country)}</span></div>
             <div class="dest-body">
               <p>${esc(d.desc)}</p>
               <div class="dest-tags">${d.tags.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
-              <div class="dest-meta"><span>${esc(d.count)}</span><span class="card-link">${esc(c.common.viewClinics)} ${icon('arrow', 'ico-sm')}</span></div>
+              <div class="dest-meta"><span class="card-link">${esc(c.common.viewClinics)} ${icon('arrow', 'ico-sm')}</span></div>
             </div>
           </a>`).join('')}</div>
       </div></section>

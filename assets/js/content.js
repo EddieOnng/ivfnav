@@ -60,18 +60,18 @@ const CONTENT = {
       title: '连接全球优质生殖资源',
       subtitle: '不同国家在法律法规、技术优势与预算上各有特点，我们帮您找到更适合的起点。',
       items: [
-        { country: '美国', en: 'United States', desc: '技术领先，实验室与基因筛查体系成熟。', count: '42 家合作诊所', tags: ['技术领先', 'PGT 筛查'] },
-        { country: '泰国', en: 'Thailand', desc: '性价比较高，流程成熟，信息透明。', count: '28 家合作诊所', tags: ['高性价比', '流程成熟'] },
-        { country: '日本', en: 'Japan', desc: '精细医疗与严谨流程，适合重视体验的家庭。', count: '26 家合作诊所', tags: ['精细医疗', '近距离'] },
-        { country: '马来西亚', en: 'Malaysia', desc: '合规框架清晰，费用相对友好。', count: '15 家合作诊所', tags: ['合规清晰', '预算友好'] },
-        { country: '俄罗斯', en: 'Russia', desc: '实验室体系成熟，可提供遗传学检测等服务。', count: '示例数据', tags: ['机构信息', '资质核验'] },
-        { country: '格鲁吉亚', en: 'Georgia', desc: '近年国际患者服务发展较快，注意核验法律框架。', count: '示例数据', tags: ['国际患者', '资质核验'] },
-        { country: '吉尔吉斯斯坦', en: 'Kyrgyzstan', desc: '需重点核验卫生部牌照与第三方辅助生殖法律状态。', count: '示例数据', tags: ['牌照核验', '法规提示'] },
-        { country: '哥伦比亚', en: 'Colombia', desc: '拉美地区重要目的地，注意核验机构注册与法规。', count: '示例数据', tags: ['资质核验', '法规提示'] },
-        { country: '墨西哥', en: 'Mexico', desc: '距离北美较近，注意核验机构资质与适用法律。', count: '示例数据', tags: ['资质核验', '就近便利'] },
-        { country: '中国台湾', en: 'Taiwan, China', desc: '医疗资源丰富，注意核验当地法规与机构资质。', count: '示例数据', tags: ['资质核验', '法规提示'] },
-        { country: '中国香港', en: 'Hong Kong, China', desc: '毗邻内地，辅助生殖与代孕受《人类生殖科技条例》规管。', count: '示例数据', tags: ['法规清晰', '毗邻内地'] },
-        { country: '中国大陆', en: 'Mainland China', desc: '合规机构可依法开展辅助生殖，明确禁止任何形式代孕。', count: '示例数据', tags: ['合规机构', '禁止代孕'] }
+        { country: '中国大陆', en: 'Mainland China', desc: '合规机构可依法开展辅助生殖，明确禁止任何形式代孕。', tags: ['合规机构', '禁止代孕'], v: 'cn' },
+        { country: '美国', en: 'United States', desc: '技术领先，实验室与基因筛查体系成熟。', tags: ['技术领先', 'PGT 筛查'], v: 'us' },
+        { country: '日本', en: 'Japan', desc: '精细医疗与严谨流程，适合重视体验的家庭。', tags: ['精细医疗', '近距离'], v: 'jp' },
+        { country: '俄罗斯', en: 'Russia', desc: '实验室体系成熟，可提供遗传学检测等服务。', tags: ['机构信息', '资质核验'], v: 'ru' },
+        { country: '格鲁吉亚', en: 'Georgia', desc: '近年国际患者服务发展较快，注意核验法律框架。', tags: ['国际患者', '资质核验'], v: 'ge' },
+        { country: '泰国', en: 'Thailand', desc: '性价比较高，流程成熟，信息透明。', tags: ['高性价比', '流程成熟'], v: 'th' },
+        { country: '马来西亚', en: 'Malaysia', desc: '合规框架清晰，费用相对友好。', tags: ['合规清晰', '预算友好'], v: 'my' },
+        { country: '吉尔吉斯斯坦', en: 'Kyrgyzstan', desc: '需重点核验卫生部牌照与第三方辅助生殖法律状态。', tags: ['牌照核验', '法规提示'], v: 'kg' },
+        { country: '哥伦比亚', en: 'Colombia', desc: '拉美地区重要目的地，注意核验机构注册与法规。', tags: ['资质核验', '法规提示'], v: 'co' },
+        { country: '墨西哥', en: 'Mexico', desc: '距离北美较近，注意核验机构资质与适用法律。', tags: ['资质核验', '就近便利'], v: 'mx' },
+        { country: '中国香港', en: 'Hong Kong, China', desc: '毗邻内地，辅助生殖与代孕受《人类生殖科技条例》规管。', tags: ['法规清晰', '毗邻内地'], v: 'hk' },
+        { country: '中国台湾', en: 'Taiwan, China', desc: '医疗资源丰富，注意核验当地法规与机构资质。', tags: ['资质核验', '法规提示'], v: 'tw' },
       ]
     },
     services: {
@@ -427,8 +427,8 @@ const CONTENT = {
       teamTitle: '顾问团队（示例）',
       teamSubtitle: '以下为展示用的人物占位信息，资质身份与服务时间后续可替换为真实团队成员资料。',
       team: [
-        { name: '陈顾问', role: '资深生殖顾问', credential: 'XX 医学院毕业 · XX 生殖科医生从业 8 年', desc: '8 年海外辅助生殖咨询经验，擅长美国与泰国方案规划。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' },
-        { name: '林顾问', role: '患者服务顾问', credential: 'XX 医学院毕业 · XX 生殖科医生从业 6 年', desc: '全程陪同沟通与预约，熟悉日本、马来西亚就诊流程。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' },
+        { name: '赵顾问', role: '资深生殖顾问', credential: 'XX 医学院毕业 · XX 生殖科医生从业 8 年', desc: '8 年海外辅助生殖咨询经验，擅长美国与泰国方案规划。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' },
+        { name: '王顾问', role: '患者服务顾问', credential: 'XX 医学院毕业 · XX 生殖科医生从业 6 年', desc: '全程陪同沟通与预约，熟悉日本、马来西亚就诊流程。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' },
         { name: '李顾问', role: '方案评估顾问', credential: 'XX 医学院毕业 · XX 生殖科医生从业 7 年', desc: '专注检查结果解读与治疗路径对比，耐心细致。', hours: '工作日 9:00–20:00', holiday: '节假日 10:00–18:00' }
       ],
       consultService: {
@@ -593,18 +593,18 @@ const CONTENT = {
       title: 'Connected to the world’s best fertility care',
       subtitle: 'Every country differs in regulation, expertise and cost. We help you find the right place to begin.',
       items: [
-        { country: 'United States', en: '美国', desc: 'Leading technology with mature lab and genetic screening systems.', count: '42 partner clinics', tags: ['Advanced tech', 'PGT screening'] },
-        { country: 'Thailand', en: '泰国', desc: 'Strong value, established processes and transparent information.', count: '28 partner clinics', tags: ['Great value', 'Clear process'] },
-        { country: 'Japan', en: '日本', desc: 'Precision care and rigorous processes for a comfortable experience.', count: '26 partner clinics', tags: ['Precision care', 'Close to home'] },
-        { country: 'Malaysia', en: '马来西亚', desc: 'Clear regulatory framework and more accessible costs.', count: '15 partner clinics', tags: ['Clear rules', 'Budget friendly'] },
-        { country: 'Russia', en: '俄罗斯', desc: 'Mature laboratory systems with genetic testing services available.', count: 'Sample data', tags: ['Clinic info', 'Credentials check'] },
-        { country: 'Georgia', en: '格鲁吉亚', desc: 'Growing international patient services; verify the legal framework.', count: 'Sample data', tags: ['International patients', 'Credentials check'] },
-        { country: 'Kyrgyzstan', en: '吉尔吉斯斯坦', desc: 'Verify MoH licence and third-party reproduction legal status.', count: 'Sample data', tags: ['Licence check', 'Legal notes'] },
-        { country: 'Colombia', en: '哥伦比亚', desc: 'A key Latin American destination; verify registration and rules.', count: 'Sample data', tags: ['Credentials check', 'Legal notes'] },
-        { country: 'Mexico', en: '墨西哥', desc: 'Close to North America; verify clinic credentials and applicable law.', count: 'Sample data', tags: ['Credentials check', 'Convenient'] },
-        { country: 'Taiwan, China', en: '中国台湾', desc: 'Strong healthcare resources; verify local regulations and clinic credentials.', count: 'Sample data', tags: ['Credentials check', 'Legal notes'] },
-        { country: 'Hong Kong, China', en: '中国香港', desc: 'Next to the mainland; assisted reproduction and surrogacy are governed by the Human Reproductive Technology Ordinance.', count: 'Sample data', tags: ['Clear rules', 'Close to the mainland'] },
-        { country: 'Mainland China', en: '中国大陆', desc: 'Licensed institutions may provide assisted reproduction; all forms of surrogacy are explicitly prohibited.', count: 'Sample data', tags: ['Licensed clinics', 'Surrogacy banned'] }
+        { country: 'Mainland China', en: '中国大陆', desc: 'Licensed institutions may provide assisted reproduction; all forms of surrogacy are explicitly prohibited.', tags: ['Licensed clinics', 'Surrogacy banned'], v: 'cn' },
+        { country: 'United States', en: '美国', desc: 'Leading technology with mature lab and genetic screening systems.', tags: ['Advanced tech', 'PGT screening'], v: 'us' },
+        { country: 'Japan', en: '日本', desc: 'Precision care and rigorous processes for a comfortable experience.', tags: ['Precision care', 'Close to home'], v: 'jp' },
+        { country: 'Russia', en: '俄罗斯', desc: 'Mature laboratory systems with genetic testing services available.', tags: ['Clinic info', 'Credentials check'], v: 'ru' },
+        { country: 'Georgia', en: '格鲁吉亚', desc: 'Growing international patient services; verify the legal framework.', tags: ['International patients', 'Credentials check'], v: 'ge' },
+        { country: 'Thailand', en: '泰国', desc: 'Strong value, established processes and transparent information.', tags: ['Great value', 'Clear process'], v: 'th' },
+        { country: 'Malaysia', en: '马来西亚', desc: 'Clear regulatory framework and more accessible costs.', tags: ['Clear rules', 'Budget friendly'], v: 'my' },
+        { country: 'Kyrgyzstan', en: '吉尔吉斯斯坦', desc: 'Verify MoH licence and third-party reproduction legal status.', tags: ['Licence check', 'Legal notes'], v: 'kg' },
+        { country: 'Colombia', en: '哥伦比亚', desc: 'A key Latin American destination; verify registration and rules.', tags: ['Credentials check', 'Legal notes'], v: 'co' },
+        { country: 'Mexico', en: '墨西哥', desc: 'Close to North America; verify clinic credentials and applicable law.', tags: ['Credentials check', 'Convenient'], v: 'mx' },
+        { country: 'Hong Kong, China', en: '中国香港', desc: 'Next to the mainland; assisted reproduction and surrogacy are governed by the Human Reproductive Technology Ordinance.', tags: ['Clear rules', 'Close to the mainland'], v: 'hk' },
+        { country: 'Taiwan, China', en: '中国台湾', desc: 'Strong healthcare resources; verify local regulations and clinic credentials.', tags: ['Credentials check', 'Legal notes'], v: 'tw' },
       ]
     },
     services: {
@@ -960,8 +960,8 @@ const CONTENT = {
       teamTitle: 'Our consultants (sample)',
       teamSubtitle: 'Placeholder profiles for demonstration. Credentials and service hours can be replaced with real team details.',
       team: [
-        { name: 'Ms. Chen', role: 'Senior Fertility Consultant', credential: 'XX Medical School graduate · XX years as a reproductive medicine physician', desc: '8 years of experience, specializing in US and Thailand treatment planning.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' },
-        { name: 'Ms. Lin', role: 'Patient Coordinator', credential: 'XX Medical School graduate · XX years as a reproductive medicine physician', desc: 'Supports communication and bookings, familiar with Japan and Malaysia.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' },
+        { name: 'Ms. Zhao', role: 'Senior Fertility Consultant', credential: 'XX Medical School graduate · XX years as a reproductive medicine physician', desc: '8 years of experience, specializing in US and Thailand treatment planning.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' },
+        { name: 'Ms. Wang', role: 'Patient Coordinator', credential: 'XX Medical School graduate · XX years as a reproductive medicine physician', desc: 'Supports communication and bookings, familiar with Japan and Malaysia.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' },
         { name: 'Mr. Li', role: 'Treatment Assessment Consultant', credential: 'XX Medical School graduate · XX years as a reproductive medicine physician', desc: 'Focuses on result interpretation and treatment path comparison.', hours: 'Mon–Fri 9:00–20:00', holiday: 'Holidays 10:00–18:00' }
       ],
       consultService: {
@@ -1126,18 +1126,18 @@ const CONTENT = {
       title: 'Conectado con la mejor atención reproductiva del mundo',
       subtitle: 'Cada país difiere en normativa, experiencia y coste. Te ayudamos a encontrar el mejor lugar para empezar.',
       items: [
-        { country: 'Estados Unidos', en: '美国', desc: 'Tecnología líder con laboratorios y cribado genético consolidados.', count: '42 clínicas asociadas', tags: ['Tecnología avanzada', 'Cribado PGT'] },
-        { country: 'Tailandia', en: '泰国', desc: 'Buena relación calidad-precio, procesos consolidados e información transparente.', count: '28 clínicas asociadas', tags: ['Buena relación', 'Proceso claro'] },
-        { country: 'Japón', en: '日本', desc: 'Atención precisa y procesos rigurosos para una experiencia cómoda.', count: '26 clínicas asociadas', tags: ['Atención precisa', 'Cercanía'] },
-        { country: 'Malasia', en: '马来西亚', desc: 'Marco normativo claro y costes más accesibles.', count: '15 clínicas asociadas', tags: ['Normas claras', 'Presupuesto'] },
-        { country: 'Rusia', en: '俄罗斯', desc: 'Sistemas de laboratorio consolidados con servicios de pruebas genéticas.', count: 'Datos de ejemplo', tags: ['Info. de clínicas', 'Verificación'] },
-        { country: 'Georgia', en: '格鲁吉亚', desc: 'Servicios para pacientes internacionales en crecimiento; verifica el marco legal.', count: 'Datos de ejemplo', tags: ['Pacientes internacionales', 'Verificación'] },
-        { country: 'Kirguistán', en: '吉尔吉斯斯坦', desc: 'Verifica la licencia del Ministerio de Salud y el estatus legal de la reproducción de terceros.', count: 'Datos de ejemplo', tags: ['Verificación de licencia', 'Notas legales'] },
-        { country: 'Colombia', en: '哥伦比亚', desc: 'Destino clave en Latinoamérica; verifica el registro de la clínica y la normativa.', count: 'Datos de ejemplo', tags: ['Verificación', 'Notas legales'] },
-        { country: 'México', en: '墨西哥', desc: 'Cerca de Norteamérica; verifica las credenciales y la legislación aplicable.', count: 'Datos de ejemplo', tags: ['Verificación', 'Practicidad'] },
-        { country: 'Taiwán, China', en: '中国台湾', desc: 'Recursos sanitarios sólidos; verifica la normativa local y las credenciales de la clínica.', count: 'Datos de ejemplo', tags: ['Verificación', 'Notas legales'] },
-        { country: 'Hong Kong, China', en: '中国香港', desc: 'Cerca de China continental; la reproducción asistida y la subrogación se rigen por la Ordenanza de Tecnología de Reproducción Humana.', count: 'Datos de ejemplo', tags: ['Normas claras', 'Cercanía'] },
-        { country: 'China continental', en: '中国大陆', desc: 'Los centros autorizados pueden practicar reproducción asistida; toda forma de subrogación está expresamente prohibida.', count: 'Datos de ejemplo', tags: ['Centros autorizados', 'Subrogación prohibida'] }
+        { country: 'China continental', en: '中国大陆', desc: 'Los centros autorizados pueden practicar reproducción asistida; toda forma de subrogación está expresamente prohibida.', tags: ['Centros autorizados', 'Subrogación prohibida'], v: 'cn' },
+        { country: 'Estados Unidos', en: '美国', desc: 'Tecnología líder con laboratorios y cribado genético consolidados.', tags: ['Tecnología avanzada', 'Cribado PGT'], v: 'us' },
+        { country: 'Japón', en: '日本', desc: 'Atención precisa y procesos rigurosos para una experiencia cómoda.', tags: ['Atención precisa', 'Cercanía'], v: 'jp' },
+        { country: 'Rusia', en: '俄罗斯', desc: 'Sistemas de laboratorio consolidados con servicios de pruebas genéticas.', tags: ['Info. de clínicas', 'Verificación'], v: 'ru' },
+        { country: 'Georgia', en: '格鲁吉亚', desc: 'Servicios para pacientes internacionales en crecimiento; verifica el marco legal.', tags: ['Pacientes internacionales', 'Verificación'], v: 'ge' },
+        { country: 'Tailandia', en: '泰国', desc: 'Buena relación calidad-precio, procesos consolidados e información transparente.', tags: ['Buena relación', 'Proceso claro'], v: 'th' },
+        { country: 'Malasia', en: '马来西亚', desc: 'Marco normativo claro y costes más accesibles.', tags: ['Normas claras', 'Presupuesto'], v: 'my' },
+        { country: 'Kirguistán', en: '吉尔吉斯斯坦', desc: 'Verifica la licencia del Ministerio de Salud y el estatus legal de la reproducción de terceros.', tags: ['Verificación de licencia', 'Notas legales'], v: 'kg' },
+        { country: 'Colombia', en: '哥伦比亚', desc: 'Destino clave en Latinoamérica; verifica el registro de la clínica y la normativa.', tags: ['Verificación', 'Notas legales'], v: 'co' },
+        { country: 'México', en: '墨西哥', desc: 'Cerca de Norteamérica; verifica las credenciales y la legislación aplicable.', tags: ['Verificación', 'Practicidad'], v: 'mx' },
+        { country: 'Hong Kong, China', en: '中国香港', desc: 'Cerca de China continental; la reproducción asistida y la subrogación se rigen por la Ordenanza de Tecnología de Reproducción Humana.', tags: ['Normas claras', 'Cercanía'], v: 'hk' },
+        { country: 'Taiwán, China', en: '中国台湾', desc: 'Recursos sanitarios sólidos; verifica la normativa local y las credenciales de la clínica.', tags: ['Verificación', 'Notas legales'], v: 'tw' },
       ]
     },
     services: {
@@ -1493,8 +1493,8 @@ const CONTENT = {
       teamTitle: 'Nuestros asesores (ejemplo)',
       teamSubtitle: 'Perfiles de ejemplo para demostración. Las credenciales y el horario se pueden sustituir por datos reales.',
       team: [
-        { name: 'Sra. Chen', role: 'Asesora senior de fertilidad', credential: 'Graduada por la XX Facultad de Medicina · XX años como médica de reproducción', desc: '8 años de experiencia en planificación de tratamientos en EE. UU. y Tailandia.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' },
-        { name: 'Sra. Lin', role: 'Asesora de pacientes', credential: 'Graduada por la XX Facultad de Medicina · XX años como médica de reproducción', desc: 'Apoya la comunicación y las reservas; conoce los procesos en Japón y Malasia.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' },
+        { name: 'Sra. Zhao', role: 'Asesora senior de fertilidad', credential: 'Graduada por la XX Facultad de Medicina · XX años como médica de reproducción', desc: '8 años de experiencia en planificación de tratamientos en EE. UU. y Tailandia.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' },
+        { name: 'Sra. Wang', role: 'Asesora de pacientes', credential: 'Graduada por la XX Facultad de Medicina · XX años como médica de reproducción', desc: 'Apoya la comunicación y las reservas; conoce los procesos en Japón y Malasia.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' },
         { name: 'Sr. Li', role: 'Asesor de evaluación de tratamientos', credential: 'Graduado por la XX Facultad de Medicina · XX años como médico de reproducción', desc: 'Se centra en interpretar resultados y comparar vías de tratamiento.', hours: 'Lun–Vie 9:00–20:00', holiday: 'Festivos 10:00–18:00' }
       ],
       consultService: {
