@@ -9,7 +9,7 @@
 - Every factual field carries a source type and a last-verified date; fields without a primary source are labelled "not confirmed in public sources" rather than inferred.
 - Success rates are presented by definition (metric / population / year / source type) and are never ranked across institutions.
 - Available in Simplified Chinese, English and Spanish. Each page has a canonical URL and hreflang alternates for zh-CN, en and es.
-- Contact: hello@ivfnav.com
+- Contact: contact@ivfnav.com
 - Website: https://ivfnav.com
 
 ## Pages
@@ -25,7 +25,7 @@
 - [About us](https://ivfnav.com/about/): our mission, verification standards, consultant team, service hours (weekdays 9:00–20:00 GMT+8; holidays 10:00–18:00) and direct WhatsApp / WeChat contact.
 - [Patient education / knowledge](https://ivfnav.com/knowledge/): 10 plain-language articles (each with its own page at `https://ivfnav.com/knowledge/<id>/`, `/en/knowledge/<id>/`, `/es/knowledge/<id>/`), covering infertility assessment, IVF steps, stimulation and egg retrieval, embryo culture and grading, PGT-A / PGT-M / PGT-SR, egg freezing, reading success rates and preparing for treatment abroad. Educational only, not medical advice.
 - [Policy overview](https://ivfnav.com/policy/): country-by-country assisted-reproduction and surrogacy law — where it remains available, where it is tightening, and where legal or stay-related risks exist, plus a 19-country quick-reference table of IVF access, gamete donation and regulators. Informational only, not legal advice.
-- [Contact](https://ivfnav.com/contact/): email, WhatsApp, WeChat, LINE and Telegram channels plus the consultation form.
+- [Contact](https://ivfnav.com/contact/): email, WhatsApp, WeChat channels plus the consultation form.
 - [Privacy policy](https://ivfnav.com/privacy/): how personal information is handled.
 
 ## English version

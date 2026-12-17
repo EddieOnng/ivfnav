@@ -366,7 +366,7 @@ const CONTENT = {
         { title: '支持', links: [{ t: '常见问题', h: '/faq' }, { t: '隐私政策', h: '/privacy' }, { t: '关于我们', h: '/about' }, { t: '联系我们', h: '/contact' }] }
       ],
       contactTitle: '联系顾问',
-      contactLines: ['邮箱：hello@ivfnav.com', 'WhatsApp / 微信 / LINE / Telegram', '工作日 9:00–20:00（GMT+8）'],
+      contactLines: ['邮箱：contact@ivfnav.com', 'WhatsApp / 微信', '工作日 9:00–20:00（GMT+8）'],
       copyright: '© 2026 IVFNAV. 保留所有权利。',
       disclaimer: '本站内容仅供参考，不构成医疗建议。具体诊疗方案请咨询专业医生。'
     },
@@ -437,7 +437,7 @@ const CONTENT = {
         holiday: '节假日 10:00–18:00（GMT+8）',
         response: '工作日提交的咨询通常在 2–4 小时内回复；非工作日提交的咨询会在下一个工作日上午回复。',
         urgent: '紧急需求可直接通过 WhatsApp 或微信联系我们。',
-        channels: '邮箱 hello@ivfnav.com · WhatsApp / 微信 / LINE / Telegram',
+        channels: '邮箱 contact@ivfnav.com · WhatsApp / 微信',
         note: '以上顾问身份、资质与服务时间为展示示例，正式上线前请替换为真实、可核验的信息。'
       },
       numberTitle: '用数字说话',
@@ -461,11 +461,9 @@ const CONTENT = {
       directTitle: '直接联系我们',
       directSubtitle: '选择您方便的方式，顾问会尽快回复。',
       channels: [
-        { icon: 'mail', name: '邮箱', value: 'hello@ivfnav.com', href: 'mailto:hello@ivfnav.com', action: '发送邮件' },
+        { icon: 'mail', name: '邮箱', value: 'contact@ivfnav.com', href: 'mailto:contact@ivfnav.com', action: '发送邮件' },
         { icon: 'whatsapp', name: 'WhatsApp', value: '+1 (555) 000-0000', href: 'https://wa.me/15550000000', action: '开始聊天' },
-        { icon: 'message', name: '微信', value: 'ivfnav_official', href: '#', action: '复制微信号', copy: 'ivfnav_official' },
-        { icon: 'send', name: 'Telegram', value: '@ivfnav', href: 'https://t.me/ivfnav', action: '打开聊天' },
-        { icon: 'message', name: 'LINE', value: '@ivfnav', href: 'https://line.me/ti/p/~ivfnav', action: '添加好友' }
+        { icon: 'message', name: '微信', value: 'kevin19529', href: '#', action: '复制微信号', copy: 'kevin19529' },
       ],
       formTitle: '预约免费咨询',
       formSubtitle: '带 * 为必填项。信息仅顾问可见，严格保密。',
@@ -474,7 +472,7 @@ const CONTENT = {
         email: '邮箱', emailPh: 'name@example.com',
         phone: '手机号 / 即时通讯账号', phonePh: '手机号或 WeChat / WhatsApp 账号',
         channel: '希望的联系渠道',
-        channelOptions: ['WhatsApp', '微信', 'LINE', 'Telegram', '邮箱', '电话'],
+        channelOptions: ['WhatsApp', '微信', '邮箱', '电话'],
         interest: '咨询内容（可多选）',
         interests: ['试管婴儿IVF', '冻卵 / 冻胚', '基因筛查', '第三方辅助生殖', '预约医生远程沟通', '其他'],
         message: '补充说明（选填）', messagePh: '简单描述您的情况或想了解的问题…',
@@ -521,18 +519,19 @@ const CONTENT = {
         { title: '2. 信息的使用目的', body: '您的信息仅用于：回复您的咨询、提供方案与诊所信息、安排顾问沟通，以及改进我们的服务。我们不会将您的个人信息用于与咨询无关的目的。' },
         { title: '3. 信息的共享', body: '我们不会出售、出租或泄露您的个人信息。为完成您请求的服务，我们可能在您授权后，将必要信息共享给相关诊所或顾问，并要求其承担同等的保密义务。' },
         { title: '4. 数据保护', body: '我们采取合理的技术与管理措施保护您的信息，防止未经授权的访问、披露或丢失。但由于互联网环境的固有风险，我们无法保证绝对安全。' },
-        { title: '5. 您的权利', body: '您有权随时请求访问、更正或删除您的个人信息，或撤回同意。请通过 hello@ivfnav.com 与我们联系，我们将在合理期限内处理。' },
+        { title: '5. 您的权利', body: '您有权随时请求访问、更正或删除您的个人信息，或撤回同意。请通过 contact@ivfnav.com 与我们联系，我们将在合理期限内处理。' },
         { title: '6. 第三方链接', body: '本站可能链接至第三方网站或服务。我们不对第三方网站的隐私实践负责，建议您查阅其隐私政策。' },
         { title: '7. 免责声明', body: '本站内容仅供信息参考，不构成医疗诊断或治疗建议。具体诊疗决策请咨询具备资质的专业医生。' },
         { title: '8. 政策更新', body: '我们可能适时更新本政策，更新后的版本将公布在本页面并标注更新日期。' }
       ],
       contactTitle: '联系我们',
-      contactText: '如对隐私政策有任何疑问，请发送邮件至 hello@ivfnav.com。'
+      contactText: '如对隐私政策有任何疑问，请发送邮件至 contact@ivfnav.com。'
     },
     formExtra: {
       copied: '已复制到剪贴板',
       selectAtLeastOne: '请至少选择一项咨询内容。',
-      demoNote: '演示表单：提交后会显示成功提示，不会实际发送数据。接入邮箱或表单服务即可正式使用。'
+      submitNote: '提交后，顾问会在 2–4 小时内通过邮件或您留下的联系方式回复。信息仅用于咨询对接。',
+      sendFailed: '发送失败，请检查网络后重试；也可以直接发邮件联系我们。'
     },
     notFound: { title: '页面未找到', text: '您访问的页面不存在或已被移动。', button: '返回首页' }
   },
@@ -899,7 +898,7 @@ const CONTENT = {
         { title: 'Support', links: [{ t: 'FAQ', h: '/faq' }, { t: 'Privacy Policy', h: '/privacy' }, { t: 'About Us', h: '/about' }, { t: 'Contact', h: '/contact' }] }
       ],
       contactTitle: 'Talk to a consultant',
-      contactLines: ['Email: hello@ivfnav.com', 'WhatsApp / WeChat / LINE / Telegram', 'Mon–Fri 9:00–20:00 (GMT+8)'],
+      contactLines: ['Email: contact@ivfnav.com', 'WhatsApp / WeChat', 'Mon–Fri 9:00–20:00 (GMT+8)'],
       copyright: '© 2026 IVFNAV. All rights reserved.',
       disclaimer: 'Content on this site is for information only and is not medical advice. Please consult a qualified physician.'
     },
@@ -970,7 +969,7 @@ const CONTENT = {
         holiday: 'Holidays 10:00–18:00 (GMT+8)',
         response: 'Inquiries sent on working days are usually replied to within 2–4 hours; weekend inquiries are answered the next working morning.',
         urgent: 'For urgent needs, contact us directly via WhatsApp or WeChat.',
-        channels: 'Email hello@ivfnav.com · WhatsApp / WeChat / LINE / Telegram',
+        channels: 'Email contact@ivfnav.com · WhatsApp / WeChat',
         note: 'The consultant identities, credentials and service hours above are samples. Replace them with real, verifiable information before launch.'
       },
       numberTitle: 'By the numbers',
@@ -994,11 +993,9 @@ const CONTENT = {
       directTitle: 'Contact us directly',
       directSubtitle: 'Choose whatever works best for you — we’ll reply as soon as we can.',
       channels: [
-        { icon: 'mail', name: 'Email', value: 'hello@ivfnav.com', href: 'mailto:hello@ivfnav.com', action: 'Send email' },
+        { icon: 'mail', name: 'Email', value: 'contact@ivfnav.com', href: 'mailto:contact@ivfnav.com', action: 'Send email' },
         { icon: 'whatsapp', name: 'WhatsApp', value: '+1 (555) 000-0000', href: 'https://wa.me/15550000000', action: 'Start chat' },
-        { icon: 'message', name: 'WeChat', value: 'ivfnav_official', href: '#', action: 'Copy ID', copy: 'ivfnav_official' },
-        { icon: 'send', name: 'Telegram', value: '@ivfnav', href: 'https://t.me/ivfnav', action: 'Open chat' },
-        { icon: 'message', name: 'LINE', value: '@ivfnav', href: 'https://line.me/ti/p/~ivfnav', action: 'Add friend' }
+        { icon: 'message', name: 'WeChat', value: 'kevin19529', href: '#', action: 'Copy ID', copy: 'kevin19529' },
       ],
       formTitle: 'Book a free consultation',
       formSubtitle: 'Fields marked * are required. Your details are only visible to your consultant.',
@@ -1007,7 +1004,7 @@ const CONTENT = {
         email: 'Email', emailPh: 'name@example.com',
         phone: 'Phone / messaging account *', phonePh: 'Phone number or WeChat / WhatsApp ID',
         channel: 'Preferred contact channel',
-        channelOptions: ['WhatsApp', 'WeChat', 'LINE', 'Telegram', 'Email', 'Phone call'],
+        channelOptions: ['WhatsApp', 'WeChat', 'Email', 'Phone call'],
         interest: 'What are you interested in? (multiple)',
         interests: ['IVF', 'Egg / embryo freezing', 'Genetic testing', 'Third-party reproduction', 'Book a remote doctor consultation', 'Other'],
         message: 'Anything else? (optional)', messagePh: 'Briefly describe your situation or questions…',
@@ -1054,18 +1051,19 @@ const CONTENT = {
         { title: '2. How we use it', body: 'Your information is used only to respond to inquiries, provide clinic and treatment information, arrange consultant calls and improve our services. We do not use it for unrelated purposes.' },
         { title: '3. Sharing', body: 'We do not sell, rent or disclose your information. To deliver a service you request, we may share necessary details with the relevant clinic or consultant with your authorization, under equivalent confidentiality obligations.' },
         { title: '4. Data protection', body: 'We apply reasonable technical and organizational measures to protect your information against unauthorized access, disclosure or loss. However, no online environment can guarantee absolute security.' },
-        { title: '5. Your rights', body: 'You may request access, correction or deletion of your personal information, or withdraw consent at any time. Write to hello@ivfnav.com and we will respond within a reasonable period.' },
+        { title: '5. Your rights', body: 'You may request access, correction or deletion of your personal information, or withdraw consent at any time. Write to contact@ivfnav.com and we will respond within a reasonable period.' },
         { title: '6. Third-party links', body: 'This site may link to third-party websites or services. We are not responsible for their privacy practices and encourage you to review their policies.' },
         { title: '7. Disclaimer', body: 'Content on this site is for informational purposes only and is not medical diagnosis or treatment advice. Always consult a qualified physician.' },
         { title: '8. Updates', body: 'We may update this policy from time to time. The revised version will be posted here with an updated date.' }
       ],
       contactTitle: 'Contact us',
-      contactText: 'Questions about this policy? Email hello@ivfnav.com.'
+      contactText: 'Questions about this policy? Email contact@ivfnav.com.'
     },
     formExtra: {
       copied: 'Copied to clipboard',
       selectAtLeastOne: 'Please select at least one topic.',
-      demoNote: 'Demo form: submission shows a success message but does not send data. Connect an email service or form provider to go live.'
+      submitNote: 'After submission, a consultant will reply by email or through the contact details you provided within 2–4 hours. Your information is used only for this consultation.',
+      sendFailed: 'Sending failed. Please check your connection and try again, or email us directly.'
     },
     notFound: { title: 'Page not found', text: 'The page you were looking for doesn’t exist or has moved.', button: 'Back to home' }
   },
@@ -1432,7 +1430,7 @@ const CONTENT = {
         { title: 'Ayuda', links: [{ t: 'Preguntas frecuentes', h: '/faq' }, { t: 'Política de privacidad', h: '/privacy' }, { t: 'Sobre nosotros', h: '/about' }, { t: 'Contacto', h: '/contact' }] }
       ],
       contactTitle: 'Habla con un asesor',
-      contactLines: ['Correo: hello@ivfnav.com', 'WhatsApp / WeChat / LINE / Telegram', 'Lun–Vie 9:00–20:00 (GMT+8)'],
+      contactLines: ['Correo: contact@ivfnav.com', 'WhatsApp / WeChat', 'Lun–Vie 9:00–20:00 (GMT+8)'],
       copyright: '© 2026 IVFNAV. Todos los derechos reservados.',
       disclaimer: 'El contenido de este sitio es informativo y no constituye asesoramiento médico. Consulta a un médico cualificado.'
     },
@@ -1503,7 +1501,7 @@ const CONTENT = {
         holiday: 'Festivos 10:00–18:00 (GMT+8)',
         response: 'Las consultas enviadas en días laborables suelen responderse en 2–4 h; las del fin de semana se responden la mañana del siguiente día hábil.',
         urgent: 'Para necesidades urgentes, contáctanos directamente por WhatsApp o WeChat.',
-        channels: 'Correo hello@ivfnav.com · WhatsApp / WeChat / LINE / Telegram',
+        channels: 'Correo contact@ivfnav.com · WhatsApp / WeChat',
         note: 'La identidad, credenciales y horario de los asesores son ejemplos. Sustitúyelos por información real y verificable antes del lanzamiento.'
       },
       numberTitle: 'En cifras',
@@ -1527,11 +1525,9 @@ const CONTENT = {
       directTitle: 'Contáctanos directamente',
       directSubtitle: 'Elige lo que te resulte más cómodo: te responderemos lo antes posible.',
       channels: [
-        { icon: 'mail', name: 'Correo', value: 'hello@ivfnav.com', href: 'mailto:hello@ivfnav.com', action: 'Enviar correo' },
+        { icon: 'mail', name: 'Correo', value: 'contact@ivfnav.com', href: 'mailto:contact@ivfnav.com', action: 'Enviar correo' },
         { icon: 'whatsapp', name: 'WhatsApp', value: '+1 (555) 000-0000', href: 'https://wa.me/15550000000', action: 'Iniciar chat' },
-        { icon: 'message', name: 'WeChat', value: 'ivfnav_official', href: '#', action: 'Copiar ID', copy: 'ivfnav_official' },
-        { icon: 'send', name: 'Telegram', value: '@ivfnav', href: 'https://t.me/ivfnav', action: 'Abrir chat' },
-        { icon: 'message', name: 'LINE', value: '@ivfnav', href: 'https://line.me/ti/p/~ivfnav', action: 'Añadir amigo' }
+        { icon: 'message', name: 'WeChat', value: 'kevin19529', href: '#', action: 'Copiar ID', copy: 'kevin19529' },
       ],
       formTitle: 'Reservar una consulta gratuita',
       formSubtitle: 'Los campos con * son obligatorios. Tus datos solo los ve tu asesor.',
@@ -1540,7 +1536,7 @@ const CONTENT = {
         email: 'Correo', emailPh: 'nombre@ejemplo.com',
         phone: 'Teléfono / cuenta de mensajería *', phonePh: 'Número o ID de WeChat / WhatsApp',
         channel: 'Canal de contacto preferido',
-        channelOptions: ['WhatsApp', 'WeChat', 'LINE', 'Telegram', 'Correo', 'Llamada'],
+        channelOptions: ['WhatsApp', 'WeChat', 'Correo', 'Llamada'],
         interest: '¿Qué te interesa? (varios)',
         interests: ['FIV', 'Crioconservación de óvulos / embriones', 'Pruebas genéticas', 'Reproducción de terceros', 'Reservar consulta remota con un médico', 'Otro'],
         message: '¿Algo más? (opcional)', messagePh: 'Describe brevemente tu situación o tus preguntas…',
@@ -1587,18 +1583,19 @@ const CONTENT = {
         { title: '2. Cómo la usamos', body: 'Tu información se usa solo para responder consultas, ofrecer información de clínicas y tratamientos, organizar llamadas con asesores y mejorar nuestros servicios. No la usamos para fines ajenos a la consulta.' },
         { title: '3. Compartir información', body: 'No vendemos, alquilamos ni divulgamos tu información. Para prestar el servicio que solicitas, podemos compartir los datos necesarios con la clínica o el asesor correspondiente con tu autorización, bajo obligaciones de confidencialidad equivalentes.' },
         { title: '4. Protección de datos', body: 'Aplicamos medidas técnicas y organizativas razonables para proteger tu información frente a accesos, divulgaciones o pérdidas no autorizados. Sin embargo, ningún entorno online puede garantizar seguridad absoluta.' },
-        { title: '5. Tus derechos', body: 'Puedes solicitar el acceso, la corrección o la eliminación de tu información personal, o retirar tu consentimiento en cualquier momento. Escribe a hello@ivfnav.com y responderemos en un plazo razonable.' },
+        { title: '5. Tus derechos', body: 'Puedes solicitar el acceso, la corrección o la eliminación de tu información personal, o retirar tu consentimiento en cualquier momento. Escribe a contact@ivfnav.com y responderemos en un plazo razonable.' },
         { title: '6. Enlaces de terceros', body: 'Este sitio puede enlazar a sitios o servicios de terceros. No nos hacemos responsables de sus prácticas de privacidad y te recomendamos revisar sus políticas.' },
         { title: '7. Aviso legal', body: 'El contenido de este sitio es solo informativo y no constituye diagnóstico ni consejo médico. Consulta siempre a un médico cualificado.' },
         { title: '8. Actualizaciones', body: 'Podemos actualizar esta política de vez en cuando. La versión revisada se publicará aquí con una fecha actualizada.' }
       ],
       contactTitle: 'Contáctanos',
-      contactText: '¿Dudas sobre esta política? Escribe a hello@ivfnav.com.'
+      contactText: '¿Dudas sobre esta política? Escribe a contact@ivfnav.com.'
     },
     formExtra: {
       copied: 'Copiado al portapapeles',
       selectAtLeastOne: 'Selecciona al menos un tema.',
-      demoNote: 'Formulario de demostración: al enviar se muestra un mensaje de éxito pero no se envían datos. Conecta un servicio de correo o formularios para activarlo.'
+      submitNote: 'Tras enviar, un asesor te responderá por correo o por los datos de contacto que dejaste en un plazo de 2–4 horas. Tu información se usa solo para esta consulta.',
+      sendFailed: 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo, o escríbenos directamente por correo.'
     },
     notFound: { title: 'Página no encontrada', text: 'La página que buscabas no existe o se ha movido.', button: 'Volver al inicio' }
   }

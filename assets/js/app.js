@@ -720,6 +720,10 @@
           <div id="form-body">
             <div class="form-error" id="form-error">${esc(d.errorText)}</div>
             <form id="consult-form" novalidate>
+              <input type="hidden" name="_subject" value="IVFNAV 网站咨询表单">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
               <div class="form-grid">
                 <div class="field"><label>${esc(f.name)}</label><input name="name" placeholder="${esc(f.namePh)}"></div>
                 <div class="field"><label>${esc(f.email)}</label><input name="email" type="email" placeholder="${esc(f.emailPh)}"></div>
@@ -730,7 +734,7 @@
               </div>
               <label class="agree-row"><input type="checkbox" name="agree"><span>${esc(f.agree)} <a href="/privacy" data-link style="color:var(--green);text-decoration:underline">${esc(L('隐私政策', 'Privacy Policy', 'Política de privacidad'))}</a></span></label>
               <button type="submit" class="btn btn-primary btn-block" id="submit-btn">${esc(f.submit)}</button>
-              <p class="form-note">${esc(c.formExtra.demoNote)}</p>
+              <p class="form-note">${esc(c.formExtra.submitNote)}</p>
             </form>
           </div>
         </div>
@@ -998,8 +1002,8 @@
     window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
   }
 
-  /* Contact form submit — 前端演示，提交后显示成功状态 */
-  document.addEventListener('submit', e => {
+  /* Contact form submit — FormSubmit.co AJAX → contact@ivfnav.com */
+  document.addEventListener('submit', async e => {
     if (e.target.id !== 'consult-form') return;
     e.preventDefault();
     const form = e.target;
@@ -1011,8 +1015,26 @@
     if (!name || (!email && !phone)) { errEl.style.display = 'block'; return; }
     errEl.style.display = 'none';
     const btn = document.getElementById('submit-btn');
+    const originalLabel = btn.textContent;
+    btn.disabled = true;
     btn.textContent = t().contact.form.submitting;
-    setTimeout(() => {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      let res;
+      try {
+        res = await fetch('https://formsubmit.co/ajax/contact@ivfnav.com', {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' },
+          signal: controller.signal
+        });
+      } finally { clearTimeout(timer); }
+      let json = null;
+      try { json = await res.json(); } catch (_) { json = null; }
+      const raw = json ? (json.success !== undefined ? json.success : json.ok) : false;
+      const ok = res.ok && json && !json.error && (raw === true || raw === 'true' || (typeof raw === 'string' && /success|true/i.test(raw)));
+      if (!ok) throw new Error('form submit rejected');
       document.getElementById('form-body').innerHTML = `
         <div class="success-panel">
           <div class="success-icon"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
@@ -1020,7 +1042,12 @@
           <button type="button" class="btn btn-outline" id="again-btn" style="margin-top:24px">${esc(t().contact.successAgain)}</button>
         </div>`;
       document.getElementById('again-btn').addEventListener('click', () => renderRoute(true));
-    }, 550);
+    } catch (_) {
+      btn.disabled = false;
+      btn.textContent = originalLabel;
+      errEl.textContent = t().formExtra.sendFailed;
+      errEl.style.display = 'block';
+    }
   });
 
   renderRoute();

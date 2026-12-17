@@ -59,7 +59,7 @@
       '/knowledge': '辅助生殖科普知识库：讲清不孕症评估、试管婴儿流程、促排取卵、胚胎培养与分级、PGT-A/PGT-M/PGT-SR 基因筛查、冻卵、成功率数据读法与海外就医准备。仅作科普，不构成医疗建议。',
       '/policy': '按国家整理的辅助生殖与代孕法律政策速览：哪些地区仍可合法开展、哪些正在收紧，帮助您了解跨境咨询的法律边界。',
       '/faq': '关于海外试管婴儿的常见问题：咨询是否免费、覆盖哪些国家、治疗费用、成功率与隐私保护。',
-      '/contact': '填写需求，资深辅助生殖顾问将在 24 小时内通过 WhatsApp、微信、LINE、Telegram 或邮箱提供免费初步方案评估。',
+      '/contact': '填写需求，资深辅助生殖顾问将在 24 小时内通过 WhatsApp、微信或邮箱提供免费初步方案评估。',
       '/privacy': 'IVFNAV 隐私政策说明我们如何收集、使用与保护您的个人信息。'
     },
     en: {
@@ -70,7 +70,7 @@
       '/knowledge': 'A patient education library on assisted reproduction: infertility assessment, the IVF process, stimulation and egg retrieval, embryo culture and grading, PGT-A / PGT-M / PGT-SR, egg freezing, reading success rates and preparing for care abroad. Educational only, not medical advice.',
       '/policy': 'A country-by-country overview of assisted reproduction and surrogacy law: where it remains available and where it is tightening, to help you understand the legal boundaries.',
       '/faq': 'Common questions about IVF abroad: free consultation, covered countries, treatment costs, success rates and privacy.',
-      '/contact': 'Share your needs and a senior fertility advisor will contact you within 24 hours via WhatsApp, WeChat, LINE, Telegram or email for a free assessment.',
+      '/contact': 'Share your needs and a senior fertility advisor will contact you within 24 hours via WhatsApp, WeChat or email for a free assessment.',
       '/privacy': 'How IVFNAV collects, uses and protects your personal information.'
     },
     es: {
@@ -81,7 +81,7 @@
       '/knowledge': 'Biblioteca de educación para pacientes sobre reproducción asistida: valoración de infertilidad, proceso de FIV, estimulación y punción, cultivo y graduación embrionaria, PGT-A / PGT-M / PGT-SR, congelación de óvulos, lectura de tasas de éxito y preparación del viaje. Solo fines educativos, no es consejo médico.',
       '/policy': 'Panorama país por país de las leyes de reproducción asistida y gestación subrogada: dónde sigue disponible y dónde se está restringiendo, para que conozcas los límites legales.',
       '/faq': 'Preguntas frecuentes sobre la FIV en el extranjero: consulta gratuita, países cubiertos, costes, tasas de éxito y privacidad.',
-      '/contact': 'Comparte tus necesidades y un asesor senior de fertilidad te contactará en 24 horas por WhatsApp, WeChat, LINE, Telegram o correo para una evaluación gratuita.',
+      '/contact': 'Comparte tus necesidades y un asesor senior de fertilidad te contactará en 24 horas por WhatsApp, WeChat o correo para una evaluación gratuita.',
       '/privacy': 'Cómo IVFNAV recopila, usa y protege tu información personal.'
     }
   };
@@ -146,9 +146,9 @@
       '@type': 'Organization', '@id': orgId,
       'name': 'IVFNAV', 'url': ORIGIN + '/',
       'description': c.footer ? c.footer.tagline : '',
-      'email': 'hello@ivfnav.com',
+      'email': 'contact@ivfnav.com',
       'logo': { '@type': 'ImageObject', 'url': ORIGIN + '/assets/img/logo.png', 'width': 666, 'height': 203 },
-      'contactPoint': [{ '@type': 'ContactPoint', 'contactType': 'customer support', 'email': 'hello@ivfnav.com', 'availableLanguage': ['Chinese', 'English', 'Spanish'] }]
+      'contactPoint': [{ '@type': 'ContactPoint', 'contactType': 'customer support', 'email': 'contact@ivfnav.com', 'availableLanguage': ['Chinese', 'English', 'Spanish'] }]
     };
     const webSite = {
       '@type': 'WebSite', '@id': ORIGIN + '/#website', 'url': ORIGIN + '/',

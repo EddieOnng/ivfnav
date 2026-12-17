@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#143b36">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <title>429 | IVFNAV</title>
+  <style>
+    :root{--ink:#143b36;--ink-2:#0d2b27;--green:#1f6b5c;--green-2:#2e8b76;--sage:#8fb6a8;--sage-light:#dceae4;--cream:#f7f4ee;--cream-2:#fbf9f5;--gold:#b99158;--text:#223330;--muted:#6b7b77;--line:#e4e5df;--shadow:0 18px 50px rgba(20,59,54,.08);--sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;--serif:Georgia,'Times New Roman','Songti SC','Noto Serif CJK SC',serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--sans);color:var(--text);background:var(--cream-2);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
+    body:before,body:after{content:"";position:fixed;border-radius:50%;pointer-events:none;z-index:0}
+    body:before{width:520px;height:520px;right:-180px;top:-210px;background:radial-gradient(circle,var(--sage-light),transparent 70%);opacity:.8}
+    body:after{width:420px;height:420px;left:-170px;bottom:-190px;background:radial-gradient(circle,#f0e6d5,transparent 70%);opacity:.6}
+    .wrap{width:min(100% - 48px,880px);margin:auto;padding:44px 0 32px;position:relative;z-index:1}
+    .brand{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+    .brand-mark{font-family:var(--serif);font-weight:700;font-size:1.45rem;letter-spacing:.14em;color:var(--ink)}
+    .brand-tag{font-size:.8rem;color:var(--muted);border-left:1px solid var(--line);padding-left:14px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:56px 58px 50px;text-align:center}
+    .code{font-family:var(--serif);font-size:clamp(78px,15vw,132px);line-height:1;letter-spacing:-.045em;color:var(--green);font-weight:400}
+    .status{margin-top:8px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .rule{width:58px;height:3px;background:var(--gold);border-radius:3px;margin:26px auto 22px}
+    h1{font-family:var(--serif);font-size:clamp(28px,5vw,42px);line-height:1.25;color:var(--ink);font-weight:600}
+    .desc{max-width:560px;margin:16px auto 0;color:var(--muted);font-size:1rem;line-height:1.8}
+    .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:11px;font-size:.93rem;font-weight:600;transition:transform .18s,box-shadow .18s,background .18s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{background:var(--ink);color:#fff;box-shadow:0 10px 24px rgba(20,59,54,.18)}
+    .btn.primary:hover{background:var(--green)}
+    .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .btn.ghost:hover{border-color:var(--sage);background:var(--cream-2)}
+    .hint{margin-top:32px;font-size:.83rem;color:var(--muted)}
+    footer{text-align:center;margin-top:28px;font-size:.78rem;color:var(--muted)}
+    footer a{color:var(--green)}
+    @media(max-width:640px){.wrap{width:min(100% - 32px,880px);padding-top:28px}.card{padding:38px 22px 34px;border-radius:18px}.brand-tag{display:none}.actions .btn{width:100%;justify-content:center}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark">IVFNAV</span><span class="brand-tag" id="tag">海外辅助生殖诊所导航</span></div>
+    <main class="card">
+      <div class="code" id="code">429</div>
+      <div class="status">HTTP 429 · STATUS NOTICE</div>
+      <div class="rule"></div>
+      <h1 id="title">页面状态提示</h1>
+      <p class="desc" id="desc"></p>
+      <div class="actions">
+        <a class="btn primary" id="lnk-home" href="/">返回首页</a>
+        <a class="btn ghost" id="lnk-clinics" href="/clinics">浏览诊所</a>
+        <a class="btn ghost" id="lnk-contact" href="/contact">联系我们</a>
+      </div>
+      <p class="hint" id="hint"></p>
+    </main>
+    <footer>© 2026 IVFNAV · <a href="mailto:contact@ivfnav.com">contact@ivfnav.com</a></footer>
+  </div>
+  <script>
+  (function () {
+    var path = location.pathname || '/';
+    var lang = /^\/en(\/|$)/.test(path) ? 'en' : (/^\/es(\/|$)/.test(path) ? 'es' : 'zh');
+    var code = '429';
+    var d = {"400": {"zh": ["请求有误", "服务器无法理解您的请求。请检查链接地址或表单内容后重试。"], "en": ["Bad Request", "The server could not understand your request. Please check the link or form and try again."], "es": ["Solicitud incorrecta", "El servidor no pudo entender tu solicitud. Revisa el enlace o el formulario e inténtalo de nuevo."]}, "403": {"zh": ["访问受限", "您没有权限访问此页面。如需协助，欢迎通过下方方式联系我们。"], "en": ["Access Forbidden", "You do not have permission to access this page. If you need help, please contact us below."], "es": ["Acceso prohibido", "No tienes permiso para acceder a esta página. Si necesitas ayuda, contáctanos abajo."]}, "404": {"zh": ["页面未找到", "您访问的页面不存在或已被移动。链接可能已失效，或该内容已被重命名。"], "en": ["Page Not Found", "The page you were looking for does not exist or has moved. The link may be outdated or the content may have been renamed."], "es": ["Página no encontrada", "La página que buscabas no existe o se ha movido. Puede que el enlace esté desactualizado o que el contenido haya cambiado de nombre."]}, "429": {"zh": ["请求过于频繁", "您的请求太频繁，服务器暂时限制了访问。请稍等片刻后再试。"], "en": ["Too Many Requests", "You have sent too many requests. Please wait a moment and try again."], "es": ["Demasiadas solicitudes", "Has enviado demasiadas solicitudes. Espera un momento y vuelve a intentarlo."]}, "500": {"zh": ["服务暂时不可用", "网站遇到了意外问题。请稍后刷新重试；如果持续出现，欢迎联系我们。"], "en": ["Something Went Wrong", "The site ran into an unexpected problem. Please refresh and try again later; if it keeps happening, get in touch."], "es": ["Algo salió mal", "El sitio tuvo un problema inesperado. Actualiza la página e inténtalo más tarde; si vuelve a ocurrir, contáctanos."]}, "502": {"zh": ["网关暂时不可用", "上游服务暂时没有响应，这通常只是临时故障。请几分钟后重试。"], "en": ["Bad Gateway", "An upstream service is not responding right now. This is usually temporary — please try again in a few minutes."], "es": ["Puerta de enlace no disponible", "Un servicio externo no responde en este momento. Suele ser temporal; inténtalo de nuevo en unos minutos."]}, "503": {"zh": ["维护中，请稍后再来", "网站正在进行维护或访问量暂时过高。我们很快就会恢复，请稍后重试。"], "en": ["Under Maintenance", "The site is being maintained or is temporarily busy. We will be back shortly — please try again soon."], "es": ["En mantenimiento", "El sitio está en mantenimiento o temporalmente ocupado. Volveremos pronto; inténtalo de nuevo en unos minutos."]}, "504": {"zh": ["请求超时", "服务器响应时间过长。请稍后重试，或先浏览其他页面。"], "en": ["Gateway Timeout", "The server took too long to respond. Please try again later or explore another page in the meantime."], "es": ["Tiempo de espera agotado", "El servidor tardó demasiado en responder. Inténtalo más tarde o explora otra página mientras tanto."]}}[code][lang];
+    var l = {"zh": {"home": "返回首页", "clinics": "浏览诊所", "contact": "联系我们", "hint": "如果您认为这是误判，或需要帮助，请直接与我们联系。", "tag": "海外辅助生殖诊所导航"}, "en": {"home": "Back to home", "clinics": "Browse clinics", "contact": "Contact us", "hint": "If you think this is a mistake or need help, please get in touch.", "tag": "IVF clinic directory"}, "es": {"home": "Volver al inicio", "clinics": "Ver clínicas", "contact": "Contactarnos", "hint": "Si crees que se trata de un error o necesitas ayuda, ponte en contacto.", "tag": "Directorio de clínicas de FIV"}}[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    function set(id, value) { var el = document.getElementById(id); if (el) el.textContent = value; }
+    set('code', code);
+    set('title', d[0]);
+    set('desc', d[1]);
+    set('tag', l.tag);
+    set('hint', l.hint);
+    set('lnk-home', l.home);
+    set('lnk-clinics', l.clinics);
+    set('lnk-contact', l.contact);
+    document.title = d[0] + ' | IVFNAV';
+    var base = lang === 'zh' ? '' : '/' + lang;
+    document.getElementById('lnk-home').href = base + '/';
+    document.getElementById('lnk-clinics').href = base + '/clinics';
+    document.getElementById('lnk-contact').href = base + '/contact';
+  })();
+  </script>
+</body>
+</html>
