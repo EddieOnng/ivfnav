@@ -602,7 +602,7 @@
         ${fold(L('机构登记与公开信息', 'Registration & public facts', 'Registro y datos públicos'), n(d.facts) + itemWord,
           `<div class="pf-kv-list pf-two-kv">${d.facts.map(r => kv(r.label, statusPill(r.value, U), r.source)).join('')}</div>`)}
         ${fold(L('医生与实验室', 'Physicians & laboratory', 'Médicos y laboratorio'), n(d.physicians) + personWord + L('医生', ' physicians', ' médicos'),
-          `${table([U.name, U.reg, U.regLink, U.langs, U.academic, U.srcType, U.lastChecked], d.physicians.map(p => [e(p.name), e(p.reg), ext(p.regLink), e(p.langs), e(p.academic), e(p.sourceType), e(p.lastChecked)]))}
+          `${table([U.name, U.reg, U.regLink, U.academic, U.srcType, U.lastChecked], d.physicians.map(p => [e(p.name), e(p.reg), ext(p.regLink), e(p.academic), e(p.sourceType), e(p.lastChecked)]))}
            <h3 class="pf-sub">${e(U.s5)}</h3>
            <div class="pf-kv-list">${d.lab.map(r => kv(r.label, statusPill(r.value, U), r.source)).join('')}</div>`)}
         ${fold(L('国际患者服务与法律边界', 'International services & legal boundaries', 'Servicios internacionales y límites legales'), L('含法律声明', 'incl. legal notice', 'incl. aviso legal'),

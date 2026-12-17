@@ -31,7 +31,7 @@ const INSTITUTE_UI = {
     s9: '费用信息', s10: '法律与风险边界', s11: '来源', s12: '常见问题',
     field: '字段', content: '内容', basis: '依据 / 来源',
     item: '项目', status: '标注', name: '姓名', reg: '执业注册号 / 资质', regLink: '注册库链接',
-    langs: '语言', academic: '公开学术 / 教学身份', srcType: '来源类型', srcLink: '来源链接',
+    academic: '公开学术 / 教学身份', srcType: '来源类型', srcLink: '来源链接',
     lastChecked: '最后核验', metric: '指标', value: '数值', definition: '口径',
     population: '人群', year: '年份', note: '备注',
     srcSelf: '机构自报', srcOfficial: '官方注册', srcGuide: '法规 / 学会指南', srcThird: '第三方',
@@ -61,7 +61,7 @@ const INSTITUTE_UI = {
     s9: 'Cost information', s10: 'Legal & risk boundaries', s11: 'Sources', s12: 'Frequently asked questions',
     field: 'Field', content: 'Content', basis: 'Basis / source',
     item: 'Item', status: 'Label', name: 'Name', reg: 'Registration / credential', regLink: 'Registry link',
-    langs: 'Languages', academic: 'Public academic / teaching role', srcType: 'Source type', srcLink: 'Source link',
+    academic: 'Public academic / teaching role', srcType: 'Source type', srcLink: 'Source link',
     lastChecked: 'Last verified', metric: 'Metric', value: 'Value', definition: 'Definition',
     population: 'Population', year: 'Year', note: 'Note',
     srcSelf: 'Institution-reported', srcOfficial: 'Official registry', srcGuide: 'Regulation / society guideline', srcThird: 'Third party',
@@ -91,7 +91,7 @@ const INSTITUTE_UI = {
     s9: 'Información de costes', s10: 'Límites legales y de riesgo', s11: 'Fuentes', s12: 'Preguntas frecuentes',
     field: 'Campo', content: 'Contenido', basis: 'Base / fuente',
     item: 'Elemento', status: 'Etiqueta', name: 'Nombre', reg: 'Registro / credencial', regLink: 'Enlace al registro',
-    langs: 'Idiomas', academic: 'Cargo académico / docente público', srcType: 'Tipo de fuente', srcLink: 'Enlace a la fuente',
+    academic: 'Cargo académico / docente público', srcType: 'Tipo de fuente', srcLink: 'Enlace a la fuente',
     lastChecked: 'Última verificación', metric: 'Indicador', value: 'Valor', definition: 'Definición',
     population: 'Población', year: 'Año', note: 'Nota',
     srcSelf: 'Informado por la institución', srcOfficial: 'Registro oficial', srcGuide: 'Normativa / guía de sociedad', srcThird: 'Terceros',
@@ -151,7 +151,7 @@ const INSTITUTES = [
       verifiedDate: '2026-12-16',
       reviewer: 'IVFNAV医学编辑团队整理审阅',
       reviewerCredential: 'IVFNAV医学编辑团队整理审阅',
-      tldr: '截至 2026 年 12 月，杉山产妇人科新宿院是杉山产妇人科集团旗下专注体外受精（ART）的生殖医疗院区。官网公开开展 IVF、ICSI（全例 Piezo-ICSI）、PGT-A/PGT-SR、卵子冷冻、难治性着床不全门诊与日归宫腔镜手术，并称集团拥有 80 余年历史、16 名生殖医疗专门医。院方国际患者页面说明：仅新宿院接诊海外患者，可协助预约中文口译，不协助签证与交通。该院为日本产妇人科学会（JSOG）生殖辅助医疗实施设施，并按 JSOG 承认范围开展 PGT-A/PGT-SR；两项认证的登记编号未在公开来源中确认。',
+      tldr: '截至 2026 年 12 月，杉山产妇人科新宿院是杉山产妇人科集团旗下专注体外受精（ART）的生殖医疗院区。官网公开开展 IVF、ICSI（全例 Piezo-ICSI）、PGT-A/PGT-SR、卵子冷冻、难治性着床不全门诊与日归宫腔镜手术，并称集团拥有 80 余年历史、16 名生殖医疗专门医。院方国际患者页面说明：仅新宿院接诊海外患者，不协助签证与交通。该院为日本产妇人科学会（JSOG）生殖辅助医疗实施设施，并按 JSOG 承认范围开展 PGT-A/PGT-SR；两项认证的登记编号未在公开来源中确认。',
       hospitalInfo: [
         { label: '地址', value: '〒160-0023 东京都新宿区西新宿 1-19-6 山手新宿大厦（新宿站步行约 2 分钟）' },
         { label: '诊疗时间', value: '周一/三/五 8:30–12:00、15:00–19:00；周二/四/六 8:30–12:00、14:00–16:00；周日及节假日 8:30–12:00（仅部分 IVF 周期，按官网说明）' },
@@ -200,7 +200,6 @@ const INSTITUTES = [
         { label: '地址', value: '〒160-0023 东京都新宿区西新宿 1-19-6 山手新宿大厦', source: '院方官网新宿院页面' },
         { label: '认证', value: 'JSOG 生殖辅助医疗实施设施；JSOG 着床前遗传学检查（PGT-A/PGT-SR）实施设施；特定不妊治疗助成指定医疗机构', source: '院方官网' },
         { label: '认证范围与有效期', value: 'PGT 按 JSOG 适应条件执行（自费）；有效期未公开', source: '院方官网 PGT 说明页' },
-        { label: '多语言服务', value: '日语；新宿院可预约中文口译（院方中文资料/第三方整理），其他语言需自行安排', source: '院方国际患者页面 / 第三方整理' }
       ],
       technologies: [
         { name: 'IVF（体外受精）', status: '机构公开信息' },
@@ -221,8 +220,8 @@ const INSTITUTES = [
         { label: '实验室负责人', value: '未公开', source: '—' }
       ],
       physicians: [
-        { name: '生殖医疗专门医 16 名（集团在籍）', reg: '日本生殖医学会 生殖医疗专门医（院方说明）', regLink: 'https://www.sugiyama.or.jp/reproduction/', langs: '日语（新宿院可预约中文口译）', academic: '—', sourceType: '机构自报', sourceLink: '', lastChecked: '2026-12-16' },
-        { name: '内窥镜手术专门医 10 名（集团在籍）', reg: '院方说明', regLink: 'https://www.sugiyama.or.jp/reproduction/', langs: '日语', academic: '—', sourceType: '机构自报', sourceLink: '', lastChecked: '2026-12-16' }
+        { name: '生殖医疗专门医 16 名（集团在籍）', reg: '日本生殖医学会 生殖医疗专门医（院方说明）', regLink: 'https://www.sugiyama.or.jp/reproduction/', academic: '—', sourceType: '机构自报', sourceLink: '', lastChecked: '2026-12-16' },
+        { name: '内窥镜手术专门医 10 名（集团在籍）', reg: '院方说明', regLink: 'https://www.sugiyama.or.jp/reproduction/', academic: '—', sourceType: '机构自报', sourceLink: '', lastChecked: '2026-12-16' }
       ],
       success: [
         { metric: '融解胚移植临床妊娠率（新宿院・40 岁以下）', value: '50.7%', definition: '2024 年冻融胚胎移植：每移植临床妊娠率（3,301 移植）', population: '40 岁以下', year: '2024', sourceType: '机构自报', sourceLink: 'https://www.sugiyama.or.jp/ivf/page4', note: '官网公开；同页列有丸之内院数据，不可与本表其他口径并列比较' },
@@ -232,7 +231,7 @@ const INSTITUTES = [
         { metric: 'PGT-A 正常胚移植临床妊娠率（40 岁以上）', value: '59.0%', definition: '2023 年 PGT-A 正常胚（含嵌合体胚）每移植周期临床妊娠率（98/166 周期）', population: '40 岁以上', year: '2023', sourceType: '机构自报', sourceLink: 'https://www.sugiyama.or.jp/ivf/page4', note: '35–39 岁 53.8%（42/78）；35 岁以下 65.4%（51/78）' }
       ],
       international: [
-        { label: '可沟通语言', value: '日语；新宿院可预约中文口译，其他语言需自行安排', source: '院方国际患者页面 / 第三方整理' },
+
         { label: '国际患者协调员', value: '仅新宿院接诊海外患者（官网明示）', source: '院方国际患者页面' },
         { label: '签证支持文件', value: '院方不协助签证与交通安排（官网明示）', source: '院方国际患者页面' },
         { label: '远程咨询', value: '未在公开来源中确认', source: '—' },
@@ -249,7 +248,7 @@ const INSTITUTES = [
         '日本 ART 以法律婚夫妇为对象，按 JSOG 指南与 ART 登记制度执行；海外患者不适用日本保险与自治体助成。',
         '日本不允许代孕；JSOG 对代理孕胎持否定见解，本页仅作法律状态说明。',
         'PGT-A/PGT-SR 仅限 JSOG 规定适应条件，全部自费；PGT-M 是否开展需向院方确认。',
-        '跨境就医的签证、病历翻译与回国衔接需自行安排，院方不提供签证与交通协助。'
+        '跨境就医的签证与回国衔接需自行安排，院方不提供签证与交通协助。'
       ],
       sources: [
         { label: '杉山产妇人科 新宿院官网', type: '机构自报', url: 'https://www.sugiyama.or.jp/shinjuku/' },
@@ -263,7 +262,7 @@ const INSTITUTES = [
       ],
       faq: [
         { q: '杉山产妇人科新宿院有哪些日本辅助生殖认证？', a: '官网公开开展体外受精（IVF）与显微授精（Piezo-ICSI），属于日本产妇人科学会（JSOG）生殖辅助医疗实施设施登录机构；同时按 JSOG 承认范围开展着床前遗传学检查 PGT-A/PGT-SR（仅限 35 岁以上、2 次以上移植失败或 2 次以上流死产史等适应条件，全部自费）。两项认证的登记编号未在公开来源中确认。来源：院方官网新宿院及 PGT 说明页。' },
-        { q: '海外患者可以去哪个院区？有中文服务吗？', a: '院方国际患者页面明示：仅新宿院接受海外患者；可协助预约中文口译，其他语言需自行安排；院方不协助签证与交通。建议出发前向院方确认预约与翻译安排。来源：院方国际患者页面。' },
+
         { q: '官网公布的成功率数字怎么理解？', a: '官网分别公布：2024 年新宿院冻融胚移植每移植临床妊娠率 40 岁以下 50.7%（3,301 移植）、40 岁以上 31.3%（1,347 移植）；保险诊疗 2022-04 至 2025-03 累计（3 次移植）妊娠率 40 岁以下 80% 以上、40–42 岁 72%；2023 年 PGT-A 正常胚移植 40 岁以上 59.0%。累计率不是单周期活产率，不同口径不可并列排名，具体方案效果需由医生评估。来源：院方官网治疗成绩页。' },
         { q: '本页是否推荐这家医院？', a: '不推荐。本页为机构资质与公开信息档案，不排序、不评分、不推荐机构，也不构成医疗或法律建议。所有事实字段标注来源与最后核验日期，未确认字段已明确标注。' }
       ]
@@ -276,7 +275,7 @@ const INSTITUTES = [
       verifiedDate: '2026-12-16',
       reviewer: 'Compiled and reviewed by the IVFNAV Medical Editorial Team',
       reviewerCredential: 'Compiled and reviewed by the IVFNAV Medical Editorial Team',
-      tldr: 'As of December 2026, Sugiyama Clinic Shinjuku is the IVF-focused reproductive medicine site of the Sugiyama Clinic Group. Its official site lists IVF, ICSI (Piezo-ICSI for all cases), PGT-A/PGT-SR, egg freezing, a recurrent implantation failure clinic and same-day hysteroscopic surgery, and states the group has 80+ years of history and 16 reproductive medicine specialists. The international page says only the Shinjuku clinic accepts overseas patients, can arrange Chinese interpretation, and does not assist with visas or transport. It is a Japan Society of Obstetrics and Gynecology (JSOG) ART registered facility and performs PGT-A/PGT-SR within JSOG-approved indications; registration numbers are not confirmed in public sources.',
+      tldr: 'As of December 2026, Sugiyama Clinic Shinjuku is the IVF-focused reproductive medicine site of the Sugiyama Clinic Group. Its official site lists IVF, ICSI (Piezo-ICSI for all cases), PGT-A/PGT-SR, egg freezing, a recurrent implantation failure clinic and same-day hysteroscopic surgery, and states the group has 80+ years of history and 16 reproductive medicine specialists. The international page says only the Shinjuku clinic accepts overseas patients and does not assist with visas or transport. It is a Japan Society of Obstetrics and Gynecology (JSOG) ART registered facility and performs PGT-A/PGT-SR within JSOG-approved indications; registration numbers are not confirmed in public sources.',
       hospitalInfo: [
         { label: 'Address', value: 'Yamate Shinjuku Bldg, 1-19-6 Nishi-Shinjuku, Shinjuku-ku, Tokyo 160-0023 (about 2 min on foot from Shinjuku Station)' },
         { label: 'Hours', value: 'Mon/Wed/Fri 8:30–12:00 and 15:00–19:00; Tue/Thu/Sat 8:30–12:00 and 14:00–16:00; Sun/holidays 8:30–12:00 (selected IVF cycles only, per official site)' },
@@ -325,7 +324,6 @@ const INSTITUTES = [
         { label: 'Address', value: 'Yamate Shinjuku Bldg, 1-19-6 Nishi-Shinjuku, Shinjuku-ku, Tokyo 160-0023', source: 'Clinic Shinjuku page' },
         { label: 'Accreditations', value: 'JSOG ART facility; JSOG PGT (PGT-A/PGT-SR) facility; designated infertility subsidy institution', source: 'Clinic official site' },
         { label: 'Accreditation scope & validity', value: 'PGT under JSOG indications (self-pay); validity not published', source: 'Clinic PGT page' },
-        { label: 'Languages served', value: 'Japanese; Chinese interpretation can be arranged at Shinjuku (clinic Chinese materials / third-party summary); other languages self-arranged', source: 'Clinic international page / third-party summary' }
       ],
       technologies: [
         { name: 'IVF', status: 'Institution public info' },
@@ -346,8 +344,8 @@ const INSTITUTES = [
         { label: 'Laboratory director', value: 'Not published', source: '—' }
       ],
       physicians: [
-        { name: '16 reproductive medicine specialists (group)', reg: 'JSRM-certified reproductive medicine specialists (clinic statement)', regLink: 'https://www.sugiyama.or.jp/reproduction/', langs: 'Japanese (Chinese interpretation can be arranged at Shinjuku)', academic: '—', sourceType: 'Institution-reported', sourceLink: '', lastChecked: '2026-12-16' },
-        { name: '10 endoscopic surgery specialists (group)', reg: 'Clinic statement', regLink: 'https://www.sugiyama.or.jp/reproduction/', langs: 'Japanese', academic: '—', sourceType: 'Institution-reported', sourceLink: '', lastChecked: '2026-12-16' }
+        { name: '16 reproductive medicine specialists (group)', reg: 'JSRM-certified reproductive medicine specialists (clinic statement)', regLink: 'https://www.sugiyama.or.jp/reproduction/', academic: '—', sourceType: 'Institution-reported', sourceLink: '', lastChecked: '2026-12-16' },
+        { name: '10 endoscopic surgery specialists (group)', reg: 'Clinic statement', regLink: 'https://www.sugiyama.or.jp/reproduction/', academic: '—', sourceType: 'Institution-reported', sourceLink: '', lastChecked: '2026-12-16' }
       ],
       success: [
         { metric: 'Frozen-thawed embryo transfer clinical pregnancy rate (Shinjuku, under 40)', value: '50.7%', definition: '2024 FET: clinical pregnancies per transfer (3,301 transfers)', population: 'Under 40', year: '2024', sourceType: 'Institution-reported', sourceLink: 'https://www.sugiyama.or.jp/ivf/page4', note: 'Published on clinic site; Marunouchi figures also listed and must not be ranked against other definitions' },
@@ -357,7 +355,7 @@ const INSTITUTES = [
         { metric: 'PGT-A euploid transfer clinical pregnancy rate (40+)', value: '59.0%', definition: '2023 clinical pregnancies per transfer of PGT-A euploid embryos (including mosaic) (98/166 cycles)', population: '40 and over', year: '2023', sourceType: 'Institution-reported', sourceLink: 'https://www.sugiyama.or.jp/ivf/page4', note: '35–39: 53.8% (42/78); under 35: 65.4% (51/78)' }
       ],
       international: [
-        { label: 'Languages', value: 'Japanese; Chinese interpretation can be arranged at Shinjuku; other languages self-arranged', source: 'Clinic international page / third-party summary' },
+
         { label: 'International patient coordinator', value: 'Only Shinjuku accepts overseas patients (clinic states)', source: 'Clinic international page' },
         { label: 'Visa support documents', value: 'No visa or transport assistance (clinic states)', source: 'Clinic international page' },
         { label: 'Remote consultation', value: 'Not confirmed in public sources', source: '—' },
@@ -388,7 +386,7 @@ const INSTITUTES = [
       ],
       faq: [
         { q: 'What Japanese assisted-reproduction accreditations does Sugiyama Clinic Shinjuku hold?', a: 'Its official site lists IVF and Piezo-ICSI, and the clinic is a JSOG ART registered facility reporting cycles to the JSOG ART registry. It also offers PGT-A/PGT-SR within JSOG-approved indications (women 35+, two or more failed transfers, or two or more pregnancy losses; fully self-pay). Registration numbers are not confirmed in public sources. Source: clinic Shinjuku and PGT pages.' },
-        { q: 'Which campus accepts overseas patients and is Chinese support available?', a: 'The clinic\'s international page states that only the Shinjuku clinic accepts overseas patients. Chinese interpretation can be arranged; other languages must be self-arranged; the clinic does not arrange visas or transport. Confirm booking and interpretation when scheduling. Source: clinic international page.' },
+
         { q: 'How should the published success rates be read?', a: 'The clinic publishes: 2024 FET clinical pregnancy per transfer at Shinjuku — 50.7% under 40 (3,301 transfers) and 31.3% at 40+ (1,347 transfers); insured ART cumulative pregnancy by 3 transfers (Apr 2022–Mar 2025) — 80%+ under 40 and 72% at 40–42; 2023 PGT-A euploid transfer at 40+ — 59.0%. Cumulative figures are not per-cycle live birth rates and must not be ranked against other definitions. Source: clinic outcomes page.' },
         { q: 'Does this page recommend the clinic?', a: 'No. This is a credential and public-information profile. It does not rank, score or recommend providers and is not medical or legal advice. Every factual field carries a source and last-verified date; unconfirmed fields are labelled as such.' }
       ]
@@ -401,7 +399,7 @@ const INSTITUTES = [
       verifiedDate: '2026-12-16',
       reviewer: 'Compilado y revisado por el Equipo Editorial Médico de IVFNAV',
       reviewerCredential: 'Compilado y revisado por el Equipo Editorial Médico de IVFNAV',
-      tldr: 'A diciembre de 2026, la Clínica Sugiyama Shinjuku es la sede de medicina reproductiva centrada en FIV del Grupo Sugiyama. Su web oficial incluye FIV, ICSI (Piezo-ICSI en todos los casos), PGT-A/PGT-SR, congelación de óvulos, consulta de fallo recurrente de implantación y cirugía histeroscópica ambulatoria; el grupo declara más de 80 años de historia y 16 especialistas en medicina reproductiva. La página internacional indica que solo la sede de Shinjuku atiende a pacientes extranjeros, puede gestionar interpretación en chino y no ayuda con visados ni transporte. Es instalación de TRA registrada ante la Sociedad Japonesa de Obstetricia y Ginecología (JSOG) y realiza PGT-A/PGT-SR dentro de las indicaciones aprobadas por la JSOG; los números de registro no se confirman en fuentes públicas.',
+      tldr: 'A diciembre de 2026, la Clínica Sugiyama Shinjuku es la sede de medicina reproductiva centrada en FIV del Grupo Sugiyama. Su web oficial incluye FIV, ICSI (Piezo-ICSI en todos los casos), PGT-A/PGT-SR, congelación de óvulos, consulta de fallo recurrente de implantación y cirugía histeroscópica ambulatoria; el grupo declara más de 80 años de historia y 16 especialistas en medicina reproductiva. La página internacional indica que solo la sede de Shinjuku atiende a pacientes extranjeros y no ayuda con visados ni transporte. Es instalación de TRA registrada ante la Sociedad Japonesa de Obstetricia y Ginecología (JSOG) y realiza PGT-A/PGT-SR dentro de las indicaciones aprobadas por la JSOG; los números de registro no se confirman en fuentes públicas.',
       hospitalInfo: [
         { label: 'Dirección', value: 'Edificio Yamate Shinjuku, 1-19-6 Nishi-Shinjuku, Shinjuku-ku, Tokio 160-0023 (a unos 2 min a pie de la estación Shinjuku)' },
         { label: 'Horario', value: 'Lun/Mié/Vie 8:30–12:00 y 15:00–19:00; Mar/Jue/Sáb 8:30–12:00 y 14:00–16:00; Dom/festivos 8:30–12:00 (solo ciclos de FIV seleccionados, según la web oficial)' },
@@ -450,7 +448,6 @@ const INSTITUTES = [
         { label: 'Dirección', value: 'Edificio Yamate Shinjuku, 1-19-6 Nishi-Shinjuku, Shinjuku-ku, Tokio 160-0023', source: 'Página de Shinjuku' },
         { label: 'Acreditaciones', value: 'Instalación de TRA de la JSOG; instalación de PGT (PGT-A/PGT-SR) de la JSOG; centro designado de ayudas', source: 'Web oficial' },
         { label: 'Alcance y vigencia', value: 'PGT según indicaciones de la JSOG (pago privado); vigencia no publicada', source: 'Página de PGT' },
-        { label: 'Idiomas', value: 'Japonés; interpretación en chino concertable en Shinjuku (materiales en chino / resumen de terceros); otros idiomas a cargo del paciente', source: 'Página internacional / resumen de terceros' }
       ],
       technologies: [
         { name: 'FIV', status: 'Información pública de la institución' },
@@ -471,8 +468,8 @@ const INSTITUTES = [
         { label: 'Director del laboratorio', value: 'No publicado', source: '—' }
       ],
       physicians: [
-        { name: '16 especialistas en medicina reproductiva (grupo)', reg: 'Especialistas en medicina reproductiva certificados por la JSRM (declaración de la clínica)', regLink: 'https://www.sugiyama.or.jp/reproduction/', langs: 'Japonés (interpretación en chino concertable en Shinjuku)', academic: '—', sourceType: 'Informado por la institución', sourceLink: '', lastChecked: '2026-12-16' },
-        { name: '10 especialistas en cirugía endoscópica (grupo)', reg: 'Declaración de la clínica', regLink: 'https://www.sugiyama.or.jp/reproduction/', langs: 'Japonés', academic: '—', sourceType: 'Informado por la institución', sourceLink: '', lastChecked: '2026-12-16' }
+        { name: '16 especialistas en medicina reproductiva (grupo)', reg: 'Especialistas en medicina reproductiva certificados por la JSRM (declaración de la clínica)', regLink: 'https://www.sugiyama.or.jp/reproduction/', academic: '—', sourceType: 'Informado por la institución', sourceLink: '', lastChecked: '2026-12-16' },
+        { name: '10 especialistas en cirugía endoscópica (grupo)', reg: 'Declaración de la clínica', regLink: 'https://www.sugiyama.or.jp/reproduction/', academic: '—', sourceType: 'Informado por la institución', sourceLink: '', lastChecked: '2026-12-16' }
       ],
       success: [
         { metric: 'Tasa de embarazo clínico en transferencia de embriones congelados (Shinjuku, menores de 40)', value: '50,7%', definition: '2024: embarazos clínicos por transferencia (3.301 transferencias)', population: 'Menores de 40', year: '2024', sourceType: 'Informado por la institución', sourceLink: 'https://www.sugiyama.or.jp/ivf/page4', note: 'Publicado en la web; también hay datos de Marunouchi, no comparables con otras definiciones' },
@@ -482,7 +479,7 @@ const INSTITUTES = [
         { metric: 'Embarazo clínico con transferencia euploide PGT-A (40+)', value: '59,0%', definition: '2023: embarazos clínicos por transferencia de embriones euploides PGT-A (incl. mosaico) (98/166 ciclos)', population: '40 o más', year: '2023', sourceType: 'Informado por la institución', sourceLink: 'https://www.sugiyama.or.jp/ivf/page4', note: '35–39: 53,8% (42/78); menores de 35: 65,4% (51/78)' }
       ],
       international: [
-        { label: 'Idiomas', value: 'Japonés; interpretación en chino concertable en Shinjuku; otros idiomas a cargo del paciente', source: 'Página internacional / resumen de terceros' },
+
         { label: 'Coordinador internacional', value: 'Solo Shinjuku atiende pacientes extranjeros (declaración de la clínica)', source: 'Página internacional' },
         { label: 'Documentos para visado', value: 'Sin ayuda con visados ni transporte (declaración de la clínica)', source: 'Página internacional' },
         { label: 'Consulta remota', value: 'No confirmado en fuentes públicas', source: '—' },
@@ -499,7 +496,7 @@ const INSTITUTES = [
         'La TRA japonesa se ofrece a parejas legalmente casadas según las guías de la JSOG y el registro de TRA; los pacientes extranjeros no tienen cobertura del seguro ni ayudas japonesas.',
         'La gestación subrogada no está permitida en Japón; la JSOG se opone. Esta página solo registra el estado legal.',
         'PGT-A/PGT-SR se limita a indicaciones de la JSOG y es totalmente privado; confirmar PGT-M con la clínica.',
-        'Visado, traducción de historiales y seguimiento transfronterizo son responsabilidad del paciente; la clínica no ayuda con visados ni transporte.'
+        'Visado y seguimiento transfronterizo son responsabilidad del paciente; la clínica no ayuda con visados ni transporte.'
       ],
       sources: [
         { label: 'Web oficial de Sugiyama Clinic Shinjuku', type: 'Informado por la institución', url: 'https://www.sugiyama.or.jp/shinjuku/' },
@@ -513,7 +510,7 @@ const INSTITUTES = [
       ],
       faq: [
         { q: '¿Qué acreditaciones japonesas de reproducción asistida tiene Sugiyama Clinic Shinjuku?', a: 'Su web oficial incluye FIV y Piezo-ICSI, y la clínica es instalación de TRA registrada ante la JSOG, notificando ciclos al registro de TRA. También ofrece PGT-A/PGT-SR dentro de las indicaciones aprobadas por la JSOG (mujer de 35 o más, dos o más transferencias fallidas o dos o más pérdidas; pago privado). Los números de registro no se confirman en fuentes públicas. Fuente: páginas de Shinjuku y PGT.' },
-        { q: '¿Qué sede atiende a pacientes extranjeros y hay apoyo en chino?', a: 'La página internacional declara que solo Shinjuku atiende pacientes extranjeros. Se puede concertar interpretación en chino; otros idiomas corren a cargo del paciente; la clínica no gestiona visados ni transporte. Confirmar cita e interpretación al reservar. Fuente: página internacional.' },
+
         { q: '¿Cómo deben leerse las tasas de éxito publicadas?', a: 'La clínica publica: embarazo clínico por transferencia en 2024 en Shinjuku — 50,7% menores de 40 (3.301 transferencias) y 31,3% 40+ (1.347); acumulado con seguro a 3 transferencias (abr 2022–mar 2025) — más del 80% menores de 40 y 72% 40–42; PGT-A euploide 2023 en 40+ — 59,0%. Las cifras acumuladas no son nacidos vivos por ciclo y no deben clasificarse frente a otras definiciones. Fuente: página de resultados.' },
         { q: '¿Esta página recomienda la clínica?', a: 'No. Es un perfil de credenciales e información pública. No clasifica, puntúa ni recomienda instituciones y no es asesoramiento médico ni legal. Cada dato lleva fuente y fecha de verificación; los no confirmados se marcan como tales.' }
       ]
@@ -534,7 +531,7 @@ const INSTITUTES = [
       tldr: '截至 2026 年 12 月，六本木女性诊所六本木院位于东京都港区六本木，官网公开开展体外受精（IVF）、显微授精（ICSI，全例 Piezo-ICSI）、Time-lapse 胚胎培养、冻融胚胎移植、人工授精与卵子冷冻，并说明会按日本产妇人科学会（JSOG）要求报告 ART 妊娠经过，属于 JSOG 生殖辅助医疗实施设施；官网 ART 页面未列 PGT 项目，故 PGT 资质标注为未在公开来源中确认。官网公开 2025 年胚移植妊娠率按年龄分层：33–35 岁 53.0%、36–38 岁 49.5%、39–41 岁 40.9%（每移植妊娠率）。',
       hospitalInfo: [
         { label: '地址', value: '〒106-0032 东京都港区六本木 7-18-18 住友不动产六本木通大厦 6F（日比谷线六本木站步行约 2 分钟）' },
-        { label: '诊疗时间', value: '官网说明平日诊疗至 19:30，周六、周日及节假日开诊；具体时段以官网/电话确认为准' },
+        { label: '诊疗时间', value: '官网说明平日诊疗至 19:30，周六、周日及节假日开诊；具体时段以官网确认为准' },
         { label: '休诊日', value: '官网未列固定休诊日；年末年始等另行公告（每月外来医生排班见官网）' },
         { label: '规模与团队', value: '2025 年 9 月时点：常勤医师 4 名、培养士 12 名、护士 22 名、助手 2 名、接待 18 名（官网）' },
         { label: '费用与助成', value: '官网公开 2022 年 4 月改定自费价格表（含税）及 2026 年 4 月起东京都不孕治疗费助成新制度说明' }
@@ -599,8 +596,8 @@ const INSTITUTES = [
         { label: '实验室负责人', value: '未公开', source: '—' }
       ],
       physicians: [
-        { name: '小松 保则（六本木院院长）', reg: '日本产妇人科学会 专门医（院方称医师团队以学会专门医为中心）', regLink: 'https://www.sbc-ladies.com/clinic/doctor.html', langs: '日语', academic: '曾任职：帝京大学医学部附属沟口医院、爱育医院、国立成育医疗研究中心不孕诊疗科', sourceType: '机构自报', sourceLink: '', lastChecked: '2026-12-16' },
-        { name: '常勤医师 4 名（2025 年 9 月时点）', reg: '院方说明以 JSOG 认定专门医为中心', regLink: 'https://www.sbc-ladies.com/clinic/doctor.html', langs: '日语', academic: '—', sourceType: '机构自报', sourceLink: '', lastChecked: '2026-12-16' }
+        { name: '小松 保则（六本木院院长）', reg: '日本产妇人科学会 专门医（院方称医师团队以学会专门医为中心）', regLink: 'https://www.sbc-ladies.com/clinic/doctor.html', academic: '曾任职：帝京大学医学部附属沟口医院、爱育医院、国立成育医疗研究中心不孕诊疗科', sourceType: '机构自报', sourceLink: '', lastChecked: '2026-12-16' },
+        { name: '常勤医师 4 名（2025 年 9 月时点）', reg: '院方说明以 JSOG 认定专门医为中心', regLink: 'https://www.sbc-ladies.com/clinic/doctor.html', academic: '—', sourceType: '机构自报', sourceLink: '', lastChecked: '2026-12-16' }
       ],
       success: [
         { metric: '胚移植妊娠率（33–35 岁，六本木院）', value: '53.0%', definition: '2025 年 1–12 月 每胚移植妊娠率', population: '33–35 岁', year: '2025', sourceType: '机构自报', sourceLink: 'https://www.sbc-ladies.com/clinic/roppongi/', note: '官网与 JSOG 2023 ART 数据手册同年龄层全国平均（47.4%）对照展示' },
@@ -624,7 +621,7 @@ const INSTITUTES = [
         '日本 ART 以法律婚夫妇为对象，按 JSOG 指南与 ART 登记制度执行；海外患者不适用日本保险与东京都助成。',
         '日本不允许代孕；JSOG 对代理孕胎持否定见解，本页仅作法律状态说明。',
         '院方明示不开展第三方精子或卵子提供；PGT 是否开展未在官网确认，需向院方确认。',
-        '跨境就医的签证、病历翻译与回国衔接需自行安排。'
+        '跨境就医的签证与回国衔接需自行安排。'
       ],
       sources: [
         { label: '六本木院官方页面', type: '机构自报', url: 'https://www.sbc-ladies.com/clinic/roppongi/' },
@@ -639,7 +636,7 @@ const INSTITUTES = [
       faq: [
         { q: '六本木女性诊所六本木院有哪些日本辅助生殖认证？', a: '官网 ART 页面说明院方有义务向日本产妇人科学会（JSOG）报告体外受精后妊娠与分娩经过，并按 JSOG ART 登记制度执行；该院官网列明开展 IVF、ICSI（Piezo-ICSI）、冻融胚移植等 ART 项目。关于第二项认证——JSOG 着床前遗传学检查（PGT）实施设施承认——官网未列 PGT-A/PGT-M/PGT-SR 项目，故标注为未在公开来源中确认，需向院方核实。来源：院方官网 ART 页面。' },
         { q: '官网公布的妊娠率数据怎么读？', a: '六本木院官网公开 2025 年 1–12 月按年龄分层的每胚移植妊娠率：33–35 岁 53.0%、36–38 岁 49.5%、39–41 岁 40.9%，并与 JSOG 2023 年 ART 数据手册同年龄层全国平均（47.4% / 42.2% / 33.4%）对照。该口径为每移植妊娠率，不是单周期活产率，不可与其他口径并列排名。来源：院方官网六本木院页面。' },
-        { q: '是否接受海外患者、能否中文沟通？', a: '官网未设海外患者或中文服务页面，就诊语言与海外患者预约安排未在公开来源中确认。来源：院方公开资料。' },
+
         { q: '本页是否推荐这家医院？', a: '不推荐。本页为机构资质与公开信息档案，不排序、不评分、不推荐机构，也不构成医疗或法律建议。所有事实字段标注来源与最后核验日期，未确认字段已明确标注。' }
       ]
     },
@@ -654,7 +651,7 @@ const INSTITUTES = [
       tldr: 'As of December 2026, Roppongi Ladies Clinic (Roppongi) is an infertility and ART clinic in Minato-ku, Tokyo. Its official site lists IVF, ICSI (Piezo-ICSI for all cases), time-lapse embryo culture, frozen-thawed embryo transfer, IUI and egg freezing, and states that it reports ART pregnancy outcomes to the Japan Society of Obstetrics and Gynecology (JSOG) as required, making it a JSOG ART registered facility. The official ART pages do not list PGT, so PGT accreditation is marked as not confirmed in public sources. For 2025 the clinic publishes pregnancy per embryo transfer by age: 33–35 53.0%, 36–38 49.5%, 39–41 40.9%.',
       hospitalInfo: [
         { label: 'Address', value: 'Sumitomo Fudosan Roppongi-dori Bldg 6F, 7-18-18 Roppongi, Minato-ku, Tokyo 106-0032 (about 2 min on foot from Roppongi Station, Hibiya Line)' },
-        { label: 'Hours', value: 'Official site states weekday care until 19:30 and Saturday, Sunday and holiday care; confirm exact slots on the official site or by phone' },
+        { label: 'Hours', value: 'Official site states weekday care until 19:30 and Saturday, Sunday and holiday care; confirm exact slots on the official site' },
         { label: 'Closed', value: 'No fixed weekly closure listed; year-end/New Year closures announced separately; monthly doctor schedule on official site' },
         { label: 'Scale & team', value: 'As of September 2025: 4 full-time physicians, 12 embryologists, 22 nurses, 2 assistants, 18 front-desk staff (official site)' },
         { label: 'Costs & subsidies', value: 'Official self-pay price list revised April 2022 (tax included) and Tokyo Metropolitan infertility subsidy scheme from April 2026 explained' }
@@ -719,8 +716,8 @@ const INSTITUTES = [
         { label: 'Laboratory director', value: 'Not published', source: '—' }
       ],
       physicians: [
-        { name: 'Yasunori Komatsu (Roppongi director)', reg: 'JSOG-certified OB/GYN specialist (clinic states its doctor team is centred on JSOG-certified specialists)', regLink: 'https://www.sbc-ladies.com/clinic/doctor.html', langs: 'Japanese', academic: 'Former posts: Teikyo University Hospital Mizonokuchi, Aiiku Hospital, National Center for Child Health and Development (infertility clinic)', sourceType: 'Institution-reported', sourceLink: '', lastChecked: '2026-12-16' },
-        { name: '4 full-time physicians (as of Sept 2025)', reg: 'Clinic states team centred on JSOG-certified specialists', regLink: 'https://www.sbc-ladies.com/clinic/doctor.html', langs: 'Japanese', academic: '—', sourceType: 'Institution-reported', sourceLink: '', lastChecked: '2026-12-16' }
+        { name: 'Yasunori Komatsu (Roppongi director)', reg: 'JSOG-certified OB/GYN specialist (clinic states its doctor team is centred on JSOG-certified specialists)', regLink: 'https://www.sbc-ladies.com/clinic/doctor.html', academic: 'Former posts: Teikyo University Hospital Mizonokuchi, Aiiku Hospital, National Center for Child Health and Development (infertility clinic)', sourceType: 'Institution-reported', sourceLink: '', lastChecked: '2026-12-16' },
+        { name: '4 full-time physicians (as of Sept 2025)', reg: 'Clinic states team centred on JSOG-certified specialists', regLink: 'https://www.sbc-ladies.com/clinic/doctor.html', academic: '—', sourceType: 'Institution-reported', sourceLink: '', lastChecked: '2026-12-16' }
       ],
       success: [
         { metric: 'Pregnancy rate per embryo transfer (age 33–35, Roppongi)', value: '53.0%', definition: 'Jan–Dec 2025 pregnancy per embryo transfer', population: '33–35', year: '2025', sourceType: 'Institution-reported', sourceLink: 'https://www.sbc-ladies.com/clinic/roppongi/', note: 'Clinic compares with JSOG 2023 ART Data Book national average for same age band (47.4%)' },
@@ -759,7 +756,7 @@ const INSTITUTES = [
       faq: [
         { q: 'What Japanese assisted-reproduction accreditations does Roppongi Ladies Clinic hold?', a: 'The official ART page states that the clinic must report IVF pregnancy and delivery progress to JSOG for anonymous ART statistics, and lists IVF, ICSI (Piezo-ICSI) and frozen-thawed transfer, consistent with JSOG ART facility registration. For the second accreditation — JSOG PGT facility approval — the official site does not list PGT-A/PGT-M/PGT-SR, so it is marked as not confirmed in public sources; confirm with the clinic. Source: clinic ART page.' },
         { q: 'How should the published pregnancy rates be read?', a: 'The Roppongi page publishes 2025 (Jan–Dec) pregnancy per embryo transfer by age: 33–35 53.0%, 36–38 49.5%, 39–41 40.9%, shown against JSOG 2023 ART Data Book national averages (47.4% / 42.2% / 33.4%). These are per-transfer pregnancy rates, not per-cycle live birth rates, and must not be ranked against other definitions. Source: clinic Roppongi page.' },
-        { q: 'Does the clinic accept overseas patients or offer Chinese support?', a: 'The official site has no international patient or Chinese-language service page; language support and overseas booking arrangements are not confirmed in public sources. Source: publicly available clinic information.' },
+
         { q: 'Does this page recommend the clinic?', a: 'No. This is a credential and public-information profile. It does not rank, score or recommend providers and is not medical or legal advice. Every factual field carries a source and last-verified date; unconfirmed fields are labelled as such.' }
       ]
     },
@@ -774,7 +771,7 @@ const INSTITUTES = [
       tldr: 'A diciembre de 2026, Roppongi Ladies Clinic (Roppongi) es una clínica de infertilidad y TRA en Minato-ku, Tokio. Su web oficial incluye FIV, ICSI (Piezo-ICSI en todos los casos), cultivo con time-lapse, transferencia de embriones congelados, IUI y congelación de óvulos, y declara notificar los resultados de embarazo a la Sociedad Japonesa de Obstetricia y Ginecología (JSOG), por lo que es instalación de TRA registrada. Las páginas oficiales de TRA no incluyen PGT, por lo que la acreditación PGT se marca como no confirmada en fuentes públicas. Para 2025 publica embarazo por transferencia embrionaria por edad: 33–35 53,0%, 36–38 49,5%, 39–41 40,9%.',
       hospitalInfo: [
         { label: 'Dirección', value: 'Edificio Sumitomo Fudosan Roppongi-dori 6F, 7-18-18 Roppongi, Minato-ku, Tokio 106-0032 (a unos 2 min a pie de la estación Roppongi, línea Hibiya)' },
-        { label: 'Horario', value: 'La web oficial indica atención entre semana hasta las 19:30 y también sábados, domingos y festivos; confirmar franjas exactas en la web o por teléfono' },
+        { label: 'Horario', value: 'La web oficial indica atención entre semana hasta las 19:30 y también sábados, domingos y festivos; confirmar franjas exactas en la web' },
         { label: 'Cerrado', value: 'Sin cierre semanal fijo publicado; cierres de fin de año anunciados aparte; calendario mensual de médicos en la web' },
         { label: 'Tamaño y equipo', value: 'A septiembre de 2025: 4 médicos a tiempo completo, 12 embriólogos, 22 enfermeras, 2 asistentes y 18 recepcionistas (web oficial)' },
         { label: 'Costes y ayudas', value: 'Tarifario privado oficial revisado en abril de 2022 (IVA incl.) y explicación del nuevo sistema de ayudas de Tokio desde abril de 2026' }
@@ -839,8 +836,8 @@ const INSTITUTES = [
         { label: 'Director del laboratorio', value: 'No publicado', source: '—' }
       ],
       physicians: [
-        { name: 'Yasunori Komatsu (director de Roppongi)', reg: 'Especialista en obstetricia y ginecología certificado por la JSOG (la clínica declara equipo centrado en especialistas JSOG)', regLink: 'https://www.sbc-ladies.com/clinic/doctor.html', langs: 'Japonés', academic: 'Puestos previos: Hospital Teikyo University Mizonokuchi, Hospital Aiiku, Centro Nacional de Salud y Desarrollo Infantil (clínica de infertilidad)', sourceType: 'Informado por la institución', sourceLink: '', lastChecked: '2026-12-16' },
-        { name: '4 médicos a tiempo completo (sept. 2025)', reg: 'La clínica declara equipo centrado en especialistas JSOG', regLink: 'https://www.sbc-ladies.com/clinic/doctor.html', langs: 'Japonés', academic: '—', sourceType: 'Informado por la institución', sourceLink: '', lastChecked: '2026-12-16' }
+        { name: 'Yasunori Komatsu (director de Roppongi)', reg: 'Especialista en obstetricia y ginecología certificado por la JSOG (la clínica declara equipo centrado en especialistas JSOG)', regLink: 'https://www.sbc-ladies.com/clinic/doctor.html', academic: 'Puestos previos: Hospital Teikyo University Mizonokuchi, Hospital Aiiku, Centro Nacional de Salud y Desarrollo Infantil (clínica de infertilidad)', sourceType: 'Informado por la institución', sourceLink: '', lastChecked: '2026-12-16' },
+        { name: '4 médicos a tiempo completo (sept. 2025)', reg: 'La clínica declara equipo centrado en especialistas JSOG', regLink: 'https://www.sbc-ladies.com/clinic/doctor.html', academic: '—', sourceType: 'Informado por la institución', sourceLink: '', lastChecked: '2026-12-16' }
       ],
       success: [
         { metric: 'Embarazo por transferencia embrionaria (33–35 años, Roppongi)', value: '53,0%', definition: 'Ene–dic 2025: embarazo por transferencia embrionaria', population: '33–35', year: '2025', sourceType: 'Informado por la institución', sourceLink: 'https://www.sbc-ladies.com/clinic/roppongi/', note: 'La clínica compara con la media nacional del ART Data Book de la JSOG 2023 para el mismo grupo (47,4%)' },
@@ -864,7 +861,7 @@ const INSTITUTES = [
         'La TRA japonesa se ofrece a parejas legalmente casadas según las guías de la JSOG y el registro de TRA; los pacientes extranjeros no tienen cobertura del seguro ni ayudas de Tokio.',
         'La gestación subrogada no está permitida en Japón; la JSOG se opone. Esta página solo registra el estado legal.',
         'La clínica declara no ofrecer donación de semen ni óvulos de terceros; la disponibilidad de PGT no se confirma en la web y debe consultarse.',
-        'Visado, traducción de historiales y seguimiento transfronterizo son responsabilidad del paciente.'
+        'Visado y seguimiento transfronterizo son responsabilidad del paciente.'
       ],
       sources: [
         { label: 'Página oficial de Roppongi', type: 'Informado por la institución', url: 'https://www.sbc-ladies.com/clinic/roppongi/' },
@@ -879,7 +876,7 @@ const INSTITUTES = [
       faq: [
         { q: '¿Qué acreditaciones japonesas de reproducción asistida tiene Roppongi Ladies Clinic?', a: 'La página oficial de TRA declara que la clínica debe notificar a la JSOG la evolución de embarazos y partos tras FIV para estadísticas anónimas, e incluye FIV, ICSI (Piezo-ICSI) y transferencia de congelados, coherente con el registro de instalación de TRA de la JSOG. Sobre la segunda acreditación —aprobación de la JSOG para PGT— la web oficial no incluye PGT-A/PGT-M/PGT-SR, por lo que se marca como no confirmado en fuentes públicas; confirmar con la clínica. Fuente: página de TRA.' },
         { q: '¿Cómo deben leerse las tasas de embarazo publicadas?', a: 'La página de Roppongi publica 2025 (ene–dic) embarazo por transferencia embrionaria por edad: 33–35 53,0%, 36–38 49,5%, 39–41 40,9%, frente a las medias nacionales del ART Data Book de la JSOG 2023 (47,4% / 42,2% / 33,4%). Son tasas por transferencia, no nacidos vivos por ciclo, y no deben clasificarse frente a otras definiciones. Fuente: página de Roppongi.' },
-        { q: '¿Atiende a pacientes extranjeros o hay apoyo en chino?', a: 'La web oficial no tiene página de pacientes internacionales ni de servicio en chino; el apoyo idiomático y la reserva de extranjeros no se confirman en fuentes públicas. Fuente: información pública de la clínica.' },
+
         { q: '¿Esta página recomienda la clínica?', a: 'No. Es un perfil de credenciales e información pública. No clasifica, puntúa ni recomienda instituciones y no es asesoramiento médico ni legal. Cada dato lleva fuente y fecha de verificación; los no confirmados se marcan como tales.' }
       ]
     }
@@ -915,7 +912,6 @@ const INSTITUTES = [
         { label: '地址', value: '待补充（示例：东京都）', source: '机构官网（待补链接）' },
         { label: '认证', value: '待补充（如 JISART / 厚劳省先进医疗设施等）', source: '待补充认证机构链接' },
         { label: '认证范围与有效期', value: '未公开', source: '—' },
-        { label: '多语言服务', value: '待补充（如 中文 / 英语，标注来源）', source: '机构自报' }
       ],
       technologies: [
         { name: 'IVF', status: '机构公开信息' },
@@ -935,7 +931,7 @@ const INSTITUTES = [
         { label: '实验室负责人', value: '未公开', source: '—' }
       ],
       physicians: [
-        { name: '待补充（示例位，不虚构医生）', reg: '未在公开来源中确认', regLink: '待补充注册库链接', langs: '待补充', academic: '未公开', sourceType: '待补充', sourceLink: '', lastChecked: '2026-12-15' }
+        { name: '待补充（示例位，不虚构医生）', reg: '未在公开来源中确认', regLink: '待补充注册库链接', academic: '未公开', sourceType: '待补充', sourceLink: '', lastChecked: '2026-12-15' }
       ],
       success: [
         { metric: '临床妊娠率', value: '55.6%', definition: 'FET 临床妊娠率（示例）', population: '未分年龄', year: '2025', sourceType: '机构自报', sourceLink: '待补充链接', note: '未注明是否审计' },
@@ -943,7 +939,7 @@ const INSTITUTES = [
         { metric: '累计成功率', value: '90%', definition: '3 次尝试累计（示例）', population: '未分年龄', year: '未注明', sourceType: '机构宣传', sourceLink: '待补充链接', note: '非单周期活产率，禁止与单周期数据并列排名' }
       ],
       international: [
-        { label: '可沟通语言', value: '待补充（标注来源）', source: '机构自报' },
+
         { label: '国际患者协调员', value: '未在公开来源中确认', source: '—' },
         { label: '签证支持文件', value: '未在公开来源中确认', source: '—' },
         { label: '远程咨询', value: '未在公开来源中确认', source: '—' },
@@ -1005,7 +1001,6 @@ const INSTITUTES = [
         { label: 'Address', value: 'To add (e.g. Tokyo)', source: 'Institution website (link pending)' },
         { label: 'Accreditations', value: 'To add (e.g. JISART / MHLW advanced-treatment designation)', source: 'Accreditation body link pending' },
         { label: 'Accreditation scope & validity', value: 'Not published', source: '—' },
-        { label: 'Languages served', value: 'To add (e.g. Chinese / English, with source)', source: 'Institution-reported' }
       ],
       technologies: [
         { name: 'IVF', status: 'Institution public info' },
@@ -1025,7 +1020,7 @@ const INSTITUTES = [
         { label: 'Lab director', value: 'Not published', source: '—' }
       ],
       physicians: [
-        { name: 'To add (sample slot, no invented physicians)', reg: 'Not confirmed in public sources', regLink: 'Registry link pending', langs: 'To add', academic: 'Not published', sourceType: 'To add', sourceLink: '', lastChecked: '2026-12-15' }
+        { name: 'To add (sample slot, no invented physicians)', reg: 'Not confirmed in public sources', regLink: 'Registry link pending', academic: 'Not published', sourceType: 'To add', sourceLink: '', lastChecked: '2026-12-15' }
       ],
       success: [
         { metric: 'Clinical pregnancy rate', value: '55.6%', definition: 'FET clinical pregnancy rate (sample)', population: 'All ages', year: '2025', sourceType: 'Institution-reported', sourceLink: 'Link pending', note: 'Audit status not stated' },
@@ -1033,7 +1028,7 @@ const INSTITUTES = [
         { metric: 'Cumulative success', value: '90%', definition: '3-attempt cumulative (sample)', population: 'All ages', year: 'Not stated', sourceType: 'Institution marketing', sourceLink: 'Link pending', note: 'Not per-cycle live birth; must not be ranked with single-cycle figures' }
       ],
       international: [
-        { label: 'Languages', value: 'To add (with source)', source: 'Institution-reported' },
+
         { label: 'International patient coordinator', value: 'Not confirmed in public sources', source: '—' },
         { label: 'Visa support documents', value: 'Not confirmed in public sources', source: '—' },
         { label: 'Remote consultation', value: 'Not confirmed in public sources', source: '—' },
@@ -1095,7 +1090,6 @@ const INSTITUTES = [
         { label: 'Dirección', value: 'Por añadir (p. ej. Tokio)', source: 'Sitio web de la institución (enlace pendiente)' },
         { label: 'Acreditaciones', value: 'Por añadir (p. ej. JISART / designación de tratamiento avanzado MHLW)', source: 'Enlace del organismo de acreditación pendiente' },
         { label: 'Alcance y validez de acreditación', value: 'No publicado', source: '—' },
-        { label: 'Idiomas atendidos', value: 'Por añadir (p. ej. chino / español, con fuente)', source: 'Informado por la institución' }
       ],
       technologies: [
         { name: 'FIV', status: 'Info. pública de la institución' },
@@ -1115,7 +1109,7 @@ const INSTITUTES = [
         { label: 'Director del laboratorio', value: 'No publicado', source: '—' }
       ],
       physicians: [
-        { name: 'Por añadir (espacio de ejemplo, sin médicos inventados)', reg: 'No confirmado en fuentes públicas', regLink: 'Enlace al registro pendiente', langs: 'Por añadir', academic: 'No publicado', sourceType: 'Por añadir', sourceLink: '', lastChecked: '2026-12-15' }
+        { name: 'Por añadir (espacio de ejemplo, sin médicos inventados)', reg: 'No confirmado en fuentes públicas', regLink: 'Enlace al registro pendiente', academic: 'No publicado', sourceType: 'Por añadir', sourceLink: '', lastChecked: '2026-12-15' }
       ],
       success: [
         { metric: 'Tasa de embarazo clínico', value: '55.6%', definition: 'Tasa de embarazo clínico en FET (ejemplo)', population: 'Todas las edades', year: '2025', sourceType: 'Informado por la institución', sourceLink: 'Enlace pendiente', note: 'No se indica estatus de auditoría' },
@@ -1123,7 +1117,7 @@ const INSTITUTES = [
         { metric: 'Éxito acumulado', value: '90%', definition: 'Acumulado de 3 intentos (ejemplo)', population: 'Todas las edades', year: 'No indicado', sourceType: 'Publicidad de la institución', sourceLink: 'Enlace pendiente', note: 'No es nacimiento vivo por ciclo; no debe compararse con cifras de ciclo único' }
       ],
       international: [
-        { label: 'Idiomas', value: 'Por añadir (con fuente)', source: 'Informado por la institución' },
+
         { label: 'Coordinador de pacientes internacionales', value: 'No confirmado en fuentes públicas', source: '—' },
         { label: 'Documentos de apoyo para visado', value: 'No confirmado en fuentes públicas', source: '—' },
         { label: 'Consulta remota', value: 'No confirmado en fuentes públicas', source: '—' },
@@ -1189,7 +1183,6 @@ const INSTITUTES = [
         { label: '地址', value: '待补充（示例：吉隆坡）', source: '机构官网（待补链接）' },
         { label: '认证', value: '待补充（如 RTAC / MSQH / ISO 15189）', source: '待补充认证机构链接' },
         { label: '认证范围与有效期', value: '未公开', source: '—' },
-        { label: '多语言服务', value: '待补充（如 中文 / 英语，标注来源）', source: '机构自报' }
       ],
       technologies: [
         { name: 'IVF', status: '机构公开信息' },
@@ -1209,7 +1202,7 @@ const INSTITUTES = [
         { label: '实验室负责人', value: '未公开', source: '—' }
       ],
       physicians: [
-        { name: '待补充（示例位，不虚构医生）', reg: '未在公开来源中确认（可查 MMC 注册库）', regLink: '待补充 MMC 注册库链接', langs: '待补充', academic: '未公开', sourceType: '待补充', sourceLink: '', lastChecked: '2026-12-15' }
+        { name: '待补充（示例位，不虚构医生）', reg: '未在公开来源中确认（可查 MMC 注册库）', regLink: '待补充 MMC 注册库链接', academic: '未公开', sourceType: '待补充', sourceLink: '', lastChecked: '2026-12-15' }
       ],
       success: [
         { metric: '临床妊娠率', value: '52.3%', definition: '整体临床妊娠率（示例）', population: '未分年龄', year: '2025', sourceType: '机构自报', sourceLink: '待补充链接', note: '未注明是否审计' },
@@ -1217,7 +1210,7 @@ const INSTITUTES = [
         { metric: '累计成功率', value: '85%', definition: '3 次尝试累计（示例）', population: '未分年龄', year: '未注明', sourceType: '机构宣传', sourceLink: '待补充链接', note: '非单周期活产率，禁止与单周期数据并列排名' }
       ],
       international: [
-        { label: '可沟通语言', value: '待补充（中文 / 英语，标注来源）', source: '机构自报' },
+
         { label: '国际患者协调员', value: '未在公开来源中确认', source: '—' },
         { label: '签证支持文件', value: '未在公开来源中确认', source: '—' },
         { label: '远程咨询', value: '未在公开来源中确认', source: '—' },
@@ -1279,7 +1272,6 @@ const INSTITUTES = [
         { label: 'Address', value: 'To add (e.g. Kuala Lumpur)', source: 'Institution website (link pending)' },
         { label: 'Accreditations', value: 'To add (e.g. RTAC / MSQH / ISO 15189)', source: 'Accreditation body link pending' },
         { label: 'Accreditation scope & validity', value: 'Not published', source: '—' },
-        { label: 'Languages served', value: 'To add (e.g. Chinese / English, with source)', source: 'Institution-reported' }
       ],
       technologies: [
         { name: 'IVF', status: 'Institution public info' },
@@ -1299,7 +1291,7 @@ const INSTITUTES = [
         { label: 'Lab director', value: 'Not published', source: '—' }
       ],
       physicians: [
-        { name: 'To add (sample slot, no invented physicians)', reg: 'Not confirmed in public sources (MMC registry searchable)', regLink: 'MMC registry link pending', langs: 'To add', academic: 'Not published', sourceType: 'To add', sourceLink: '', lastChecked: '2026-12-15' }
+        { name: 'To add (sample slot, no invented physicians)', reg: 'Not confirmed in public sources (MMC registry searchable)', regLink: 'MMC registry link pending', academic: 'Not published', sourceType: 'To add', sourceLink: '', lastChecked: '2026-12-15' }
       ],
       success: [
         { metric: 'Clinical pregnancy rate', value: '52.3%', definition: 'Overall clinical pregnancy rate (sample)', population: 'All ages', year: '2025', sourceType: 'Institution-reported', sourceLink: 'Link pending', note: 'Audit status not stated' },
@@ -1307,7 +1299,7 @@ const INSTITUTES = [
         { metric: 'Cumulative success', value: '85%', definition: '3-attempt cumulative (sample)', population: 'All ages', year: 'Not stated', sourceType: 'Institution marketing', sourceLink: 'Link pending', note: 'Not per-cycle live birth; must not be ranked with single-cycle figures' }
       ],
       international: [
-        { label: 'Languages', value: 'To add (Chinese / English, with source)', source: 'Institution-reported' },
+
         { label: 'International patient coordinator', value: 'Not confirmed in public sources', source: '—' },
         { label: 'Visa support documents', value: 'Not confirmed in public sources', source: '—' },
         { label: 'Remote consultation', value: 'Not confirmed in public sources', source: '—' },
@@ -1369,7 +1361,6 @@ const INSTITUTES = [
         { label: 'Dirección', value: 'Por añadir (p. ej. Kuala Lumpur)', source: 'Sitio web de la institución (enlace pendiente)' },
         { label: 'Acreditaciones', value: 'Por añadir (p. ej. RTAC / MSQH / ISO 15189)', source: 'Enlace del organismo de acreditación pendiente' },
         { label: 'Alcance y validez de acreditación', value: 'No publicado', source: '—' },
-        { label: 'Idiomas atendidos', value: 'Por añadir (p. ej. chino / inglés, con fuente)', source: 'Informado por la institución' }
       ],
       technologies: [
         { name: 'FIV', status: 'Info. pública de la institución' },
@@ -1389,7 +1380,7 @@ const INSTITUTES = [
         { label: 'Director del laboratorio', value: 'No publicado', source: '—' }
       ],
       physicians: [
-        { name: 'Por añadir (espacio de ejemplo, sin médicos inventados)', reg: 'No confirmado en fuentes públicas (registro MMC consultable)', regLink: 'Enlace al registro MMC pendiente', langs: 'Por añadir', academic: 'No publicado', sourceType: 'Por añadir', sourceLink: '', lastChecked: '2026-12-15' }
+        { name: 'Por añadir (espacio de ejemplo, sin médicos inventados)', reg: 'No confirmado en fuentes públicas (registro MMC consultable)', regLink: 'Enlace al registro MMC pendiente', academic: 'No publicado', sourceType: 'Por añadir', sourceLink: '', lastChecked: '2026-12-15' }
       ],
       success: [
         { metric: 'Tasa de embarazo clínico', value: '52.3%', definition: 'Tasa global de embarazo clínico (ejemplo)', population: 'Todas las edades', year: '2025', sourceType: 'Informado por la institución', sourceLink: 'Enlace pendiente', note: 'No se indica estatus de auditoría' },
@@ -1397,7 +1388,7 @@ const INSTITUTES = [
         { metric: 'Éxito acumulado', value: '85%', definition: 'Acumulado de 3 intentos (ejemplo)', population: 'Todas las edades', year: 'No indicado', sourceType: 'Publicidad de la institución', sourceLink: 'Enlace pendiente', note: 'No es nacimiento vivo por ciclo; no debe compararse con cifras de ciclo único' }
       ],
       international: [
-        { label: 'Idiomas', value: 'Por añadir (chino / inglés, con fuente)', source: 'Informado por la institución' },
+
         { label: 'Coordinador de pacientes internacionales', value: 'No confirmado en fuentes públicas', source: '—' },
         { label: 'Documentos de apoyo para visado', value: 'No confirmado en fuentes públicas', source: '—' },
         { label: 'Consulta remota', value: 'No confirmado en fuentes públicas', source: '—' },

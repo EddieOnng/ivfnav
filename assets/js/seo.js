@@ -52,7 +52,7 @@
 
   const DESCRIPTIONS = {
     zh: {
-      '/': 'IVFNAV 提供海外辅助生殖诊所导航、治疗方案对比与免费中文顾问咨询，覆盖美国、泰国、日本、马来西亚等热门目的地。',
+      '/': 'IVFNAV 提供海外辅助生殖诊所导航、治疗方案对比与免费一对一咨询，覆盖美国、泰国、日本、马来西亚等热门目的地。',
       '/clinics': '可核验的辅助生殖机构资质档案索引。按国家与治疗项目检索，查看机构注册状态、准入规则、实验室认证与成功率数据口径，所有字段标注来源与核验日期。',
       '/services': '了解试管婴儿 IVF、冻卵冻胚、胚胎植入前遗传学检测 PGT、第三方辅助生殖的适用情况、流程、时间与费用。',
       '/about': 'IVFNAV 整理经过核验的海外生殖机构信息与中国顾问服务，帮助家庭在辅助生殖选择中有据可依。',
@@ -63,10 +63,10 @@
       '/privacy': 'IVFNAV 隐私政策说明我们如何收集、使用与保护您的个人信息。'
     },
     en: {
-      '/': 'IVFNAV connects you with verified fertility clinics worldwide, clear treatment comparisons, and free one-on-one Chinese-language consultations.',
+      '/': 'IVFNAV connects you with verified fertility clinics worldwide, clear treatment comparisons, and free one-on-one consultations.',
       '/clinics': 'A verifiable index of assisted-reproduction institution credential profiles. Search by country and treatment to review registration status, eligibility rules, lab accreditation and success-rate definitions — every field with a source and verification date.',
       '/services': 'A clear guide to IVF, egg and embryo freezing, preimplantation genetic testing (PGT) and third-party reproduction — eligibility, process, timeline and cost.',
-      '/about': 'IVFNAV organizes verified clinic information and Chinese-language advisory support so families can make informed fertility decisions.',
+      '/about': 'IVFNAV organizes verified clinic information and dedicated advisory support so families can make informed fertility decisions.',
       '/knowledge': 'A patient education library on assisted reproduction: infertility assessment, the IVF process, stimulation and egg retrieval, embryo culture and grading, PGT-A / PGT-M / PGT-SR, egg freezing, reading success rates and preparing for care abroad. Educational only, not medical advice.',
       '/policy': 'A country-by-country overview of assisted reproduction and surrogacy law: where it remains available and where it is tightening, to help you understand the legal boundaries.',
       '/faq': 'Common questions about IVF abroad: free consultation, covered countries, treatment costs, success rates and privacy.',
