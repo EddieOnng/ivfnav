@@ -703,7 +703,7 @@
           </div>
           <div class="stc-actions">
             <a href="https://wa.me/15550000000" target="_blank" rel="noopener" class="btn btn-primary">${icon('whatsapp', 'ico-sm')} ${esc(L('WhatsApp 联系顾问', 'Chat on WhatsApp', 'Escribir por WhatsApp'))}</a>
-            <button type="button" class="btn btn-outline" data-copy="ivfnav_official">${icon('message', 'ico-sm')} ${esc(L('复制微信号', 'Copy WeChat ID', 'Copiar ID de WeChat'))}</button>
+            <button type="button" class="btn btn-outline" data-copy="kevin19529">${icon('message', 'ico-sm')} ${esc(L('复制微信号：kevin19529', 'Copy WeChat ID: kevin19529', 'Copiar ID de WeChat: kevin19529'))}</button>
             <a href="/contact" data-link class="btn btn-outline">${esc(L('填写咨询表单', 'Fill in the form', 'Rellenar el formulario'))}</a>
           </div>
         </div>
