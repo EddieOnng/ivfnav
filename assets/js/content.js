@@ -357,7 +357,7 @@ const CONTENT = {
       title: '准备好开始了吗？',
       subtitle: '留下需求，让专业顾问帮您理清下一步。第一次沟通完全免费。',
       primary: '免费预约咨询',
-      secondary: '通过 WhatsApp 联系'
+      secondary: '复制微信号：kevin19529'
     },
     footer: {
       tagline: '清晰、可信、有温度的辅助生殖信息导航。',
@@ -366,7 +366,7 @@ const CONTENT = {
         { title: '支持', links: [{ t: '常见问题', h: '/faq' }, { t: '隐私政策', h: '/privacy' }, { t: '关于我们', h: '/about' }, { t: '联系我们', h: '/contact' }] }
       ],
       contactTitle: '联系顾问',
-      contactLines: ['邮箱：contact@ivfnav.com', 'WhatsApp / 微信', '工作日 9:00–20:00（GMT+8）'],
+      contactLines: ['邮箱：contact@ivfnav.com', '微信 / WhatsApp', '工作日 9:00–20:00（GMT+8）'],
       copyright: '© 2026 IVFNAV. 保留所有权利。',
       disclaimer: '本站内容仅供参考，不构成医疗建议。具体诊疗方案请咨询专业医生。'
     },
@@ -436,8 +436,8 @@ const CONTENT = {
         workday: '工作日 9:00–20:00（GMT+8）',
         holiday: '节假日 10:00–18:00（GMT+8）',
         response: '工作日提交的咨询通常在 2–4 小时内回复；非工作日提交的咨询会在下一个工作日上午回复。',
-        urgent: '紧急需求可直接通过 WhatsApp 或微信联系我们。',
-        channels: '邮箱 contact@ivfnav.com · WhatsApp / 微信',
+        urgent: '紧急需求可直接通过微信或 WhatsApp 联系我们。',
+        channels: '邮箱 contact@ivfnav.com · 微信 / WhatsApp',
         note: '以上顾问身份、资质与服务时间为展示示例，正式上线前请替换为真实、可核验的信息。'
       },
       numberTitle: '用数字说话',
@@ -462,8 +462,8 @@ const CONTENT = {
       directSubtitle: '选择您方便的方式，顾问会尽快回复。',
       channels: [
         { icon: 'mail', name: '邮箱', value: 'contact@ivfnav.com', href: 'mailto:contact@ivfnav.com', action: '发送邮件' },
-        { icon: 'whatsapp', name: 'WhatsApp', value: '+1 (555) 000-0000', href: 'https://wa.me/15550000000', action: '开始聊天' },
         { icon: 'message', name: '微信', value: 'kevin19529', href: '#', action: '复制微信号', copy: 'kevin19529' },
+        { icon: 'whatsapp', name: 'WhatsApp', value: '+1 (555) 000-0000', href: 'https://wa.me/15550000000', action: '开始聊天' },
       ],
       formTitle: '预约免费咨询',
       formSubtitle: '带 * 为必填项。信息仅顾问可见，严格保密。',
@@ -472,7 +472,7 @@ const CONTENT = {
         email: '邮箱', emailPh: 'name@example.com',
         phone: '手机号 / 即时通讯账号', phonePh: '手机号或 WeChat / WhatsApp 账号',
         channel: '希望的联系渠道',
-        channelOptions: ['WhatsApp', '微信', '邮箱', '电话'],
+        channelOptions: ['微信', 'WhatsApp', '邮箱', '电话'],
         interest: '咨询内容（可多选）',
         interests: ['试管婴儿IVF', '冻卵 / 冻胚', '基因筛查', '第三方辅助生殖', '预约医生远程沟通', '其他'],
         message: '补充说明（选填）', messagePh: '简单描述您的情况或想了解的问题…',
@@ -889,7 +889,7 @@ const CONTENT = {
       title: 'Ready to begin?',
       subtitle: 'Share your needs and let a consultant clarify your next step. The first conversation is free.',
       primary: 'Book a free consultation',
-      secondary: 'Contact us on WhatsApp'
+      secondary: 'Copy WeChat ID: kevin19529'
     },
     footer: {
       tagline: 'Clear, trusted and human guidance for fertility care abroad.',
@@ -898,7 +898,7 @@ const CONTENT = {
         { title: 'Support', links: [{ t: 'FAQ', h: '/faq' }, { t: 'Privacy Policy', h: '/privacy' }, { t: 'About Us', h: '/about' }, { t: 'Contact', h: '/contact' }] }
       ],
       contactTitle: 'Talk to a consultant',
-      contactLines: ['Email: contact@ivfnav.com', 'WhatsApp / WeChat', 'Mon–Fri 9:00–20:00 (GMT+8)'],
+      contactLines: ['Email: contact@ivfnav.com', 'WeChat / WhatsApp', 'Mon–Fri 9:00–20:00 (GMT+8)'],
       copyright: '© 2026 IVFNAV. All rights reserved.',
       disclaimer: 'Content on this site is for information only and is not medical advice. Please consult a qualified physician.'
     },
@@ -968,8 +968,8 @@ const CONTENT = {
         workday: 'Mon–Fri 9:00–20:00 (GMT+8)',
         holiday: 'Holidays 10:00–18:00 (GMT+8)',
         response: 'Inquiries sent on working days are usually replied to within 2–4 hours; weekend inquiries are answered the next working morning.',
-        urgent: 'For urgent needs, contact us directly via WhatsApp or WeChat.',
-        channels: 'Email contact@ivfnav.com · WhatsApp / WeChat',
+        urgent: 'For urgent needs, contact us directly via WeChat or WhatsApp.',
+        channels: 'Email contact@ivfnav.com · WeChat / WhatsApp',
         note: 'The consultant identities, credentials and service hours above are samples. Replace them with real, verifiable information before launch.'
       },
       numberTitle: 'By the numbers',
@@ -994,8 +994,8 @@ const CONTENT = {
       directSubtitle: 'Choose whatever works best for you — we’ll reply as soon as we can.',
       channels: [
         { icon: 'mail', name: 'Email', value: 'contact@ivfnav.com', href: 'mailto:contact@ivfnav.com', action: 'Send email' },
-        { icon: 'whatsapp', name: 'WhatsApp', value: '+1 (555) 000-0000', href: 'https://wa.me/15550000000', action: 'Start chat' },
         { icon: 'message', name: 'WeChat', value: 'kevin19529', href: '#', action: 'Copy ID', copy: 'kevin19529' },
+        { icon: 'whatsapp', name: 'WhatsApp', value: '+1 (555) 000-0000', href: 'https://wa.me/15550000000', action: 'Start chat' },
       ],
       formTitle: 'Book a free consultation',
       formSubtitle: 'Fields marked * are required. Your details are only visible to your consultant.',
@@ -1004,7 +1004,7 @@ const CONTENT = {
         email: 'Email', emailPh: 'name@example.com',
         phone: 'Phone / messaging account *', phonePh: 'Phone number or WeChat / WhatsApp ID',
         channel: 'Preferred contact channel',
-        channelOptions: ['WhatsApp', 'WeChat', 'Email', 'Phone call'],
+        channelOptions: ['WeChat', 'WhatsApp', 'Email', 'Phone call'],
         interest: 'What are you interested in? (multiple)',
         interests: ['IVF', 'Egg / embryo freezing', 'Genetic testing', 'Third-party reproduction', 'Book a remote doctor consultation', 'Other'],
         message: 'Anything else? (optional)', messagePh: 'Briefly describe your situation or questions…',
@@ -1421,7 +1421,7 @@ const CONTENT = {
       title: '¿Listo para empezar?',
       subtitle: 'Comparte tus necesidades y deja que un asesor aclare tu siguiente paso. La primera conversación es gratuita.',
       primary: 'Reservar una consulta gratis',
-      secondary: 'Escríbenos por WhatsApp'
+      secondary: 'Copiar ID de WeChat: kevin19529'
     },
     footer: {
       tagline: 'Orientación clara, fiable y humana para la fertilidad en el extranjero.',
@@ -1430,7 +1430,7 @@ const CONTENT = {
         { title: 'Ayuda', links: [{ t: 'Preguntas frecuentes', h: '/faq' }, { t: 'Política de privacidad', h: '/privacy' }, { t: 'Sobre nosotros', h: '/about' }, { t: 'Contacto', h: '/contact' }] }
       ],
       contactTitle: 'Habla con un asesor',
-      contactLines: ['Correo: contact@ivfnav.com', 'WhatsApp / WeChat', 'Lun–Vie 9:00–20:00 (GMT+8)'],
+      contactLines: ['Correo: contact@ivfnav.com', 'WeChat / WhatsApp', 'Lun–Vie 9:00–20:00 (GMT+8)'],
       copyright: '© 2026 IVFNAV. Todos los derechos reservados.',
       disclaimer: 'El contenido de este sitio es informativo y no constituye asesoramiento médico. Consulta a un médico cualificado.'
     },
@@ -1500,8 +1500,8 @@ const CONTENT = {
         workday: 'Lun–Vie 9:00–20:00 (GMT+8)',
         holiday: 'Festivos 10:00–18:00 (GMT+8)',
         response: 'Las consultas enviadas en días laborables suelen responderse en 2–4 h; las del fin de semana se responden la mañana del siguiente día hábil.',
-        urgent: 'Para necesidades urgentes, contáctanos directamente por WhatsApp o WeChat.',
-        channels: 'Correo contact@ivfnav.com · WhatsApp / WeChat',
+        urgent: 'Para necesidades urgentes, contáctanos directamente por WeChat o WhatsApp.',
+        channels: 'Correo contact@ivfnav.com · WeChat / WhatsApp',
         note: 'La identidad, credenciales y horario de los asesores son ejemplos. Sustitúyelos por información real y verificable antes del lanzamiento.'
       },
       numberTitle: 'En cifras',
@@ -1526,8 +1526,8 @@ const CONTENT = {
       directSubtitle: 'Elige lo que te resulte más cómodo: te responderemos lo antes posible.',
       channels: [
         { icon: 'mail', name: 'Correo', value: 'contact@ivfnav.com', href: 'mailto:contact@ivfnav.com', action: 'Enviar correo' },
-        { icon: 'whatsapp', name: 'WhatsApp', value: '+1 (555) 000-0000', href: 'https://wa.me/15550000000', action: 'Iniciar chat' },
         { icon: 'message', name: 'WeChat', value: 'kevin19529', href: '#', action: 'Copiar ID', copy: 'kevin19529' },
+        { icon: 'whatsapp', name: 'WhatsApp', value: '+1 (555) 000-0000', href: 'https://wa.me/15550000000', action: 'Iniciar chat' },
       ],
       formTitle: 'Reservar una consulta gratuita',
       formSubtitle: 'Los campos con * son obligatorios. Tus datos solo los ve tu asesor.',
@@ -1536,7 +1536,7 @@ const CONTENT = {
         email: 'Correo', emailPh: 'nombre@ejemplo.com',
         phone: 'Teléfono / cuenta de mensajería *', phonePh: 'Número o ID de WeChat / WhatsApp',
         channel: 'Canal de contacto preferido',
-        channelOptions: ['WhatsApp', 'WeChat', 'Correo', 'Llamada'],
+        channelOptions: ['WeChat', 'WhatsApp', 'Correo', 'Llamada'],
         interest: '¿Qué te interesa? (varios)',
         interests: ['FIV', 'Crioconservación de óvulos / embriones', 'Pruebas genéticas', 'Reproducción de terceros', 'Reservar consulta remota con un médico', 'Otro'],
         message: '¿Algo más? (opcional)', messagePh: 'Describe brevemente tu situación o tus preguntas…',

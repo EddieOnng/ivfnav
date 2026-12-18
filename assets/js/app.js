@@ -305,7 +305,7 @@
           <div><h2>${esc(c.cta.title)}</h2><p>${esc(c.cta.subtitle)}</p></div>
           <div class="buttons">
             <a href="/contact" data-link class="btn btn-primary">${esc(c.cta.primary)}</a>
-            <a href="https://wa.me/15550000000" target="_blank" rel="noopener" class="btn btn-outline">${icon('whatsapp', 'ico-sm')} ${esc(c.cta.secondary)}</a>
+            <button type="button" class="btn btn-outline" data-copy="kevin19529">${icon('message', 'ico-sm')} ${esc(c.cta.secondary)}</button>
           </div>
         </div>
       </div></section>`;
@@ -702,8 +702,8 @@
             <p class="stc-note">${esc(a.consultService.note)}</p>
           </div>
           <div class="stc-actions">
-            <a href="https://wa.me/15550000000" target="_blank" rel="noopener" class="btn btn-primary">${icon('whatsapp', 'ico-sm')} ${esc(L('WhatsApp 联系顾问', 'Chat on WhatsApp', 'Escribir por WhatsApp'))}</a>
             <button type="button" class="btn btn-outline" data-copy="kevin19529">${icon('message', 'ico-sm')} ${esc(L('复制微信号：kevin19529', 'Copy WeChat ID: kevin19529', 'Copiar ID de WeChat: kevin19529'))}</button>
+            <a href="https://wa.me/15550000000" target="_blank" rel="noopener" class="btn btn-outline">${icon('whatsapp', 'ico-sm')} ${esc(L('WhatsApp 联系顾问', 'Chat on WhatsApp', 'Escribir por WhatsApp'))}</a>
             <a href="/contact" data-link class="btn btn-outline">${esc(L('填写咨询表单', 'Fill in the form', 'Rellenar el formulario'))}</a>
           </div>
         </div>
