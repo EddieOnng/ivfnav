@@ -247,6 +247,26 @@ const CONTENT = {
             { h: '合规核验', p: '确认机构在当地的注册与受监管资质、医生执业信息，以及涉及第三方参与时当地的法律规定。涉及跨境生育政策的事项，宜同时咨询目的地律师与国内合规专业人士。' }
           ],
           tip: '第一次出国就医前，把检查报告、预算和行程三条线各列一份清单，会踏实很多。'
+        },
+        {
+          id: 'georgia-surrogacy-ban-2026', cat: 'decision',
+          title: '格鲁吉亚代孕禁令：立法进程与一手报道整理',
+          summary: '从议会主席团提交到三读通过，按时间线梳理格鲁吉亚 2026 年 12 月全面禁止代孕的立法进程，并标注一手报道来源。',
+          sections: [
+            { h: '立法进程时间线', list: ['2026 年 12 月 7 日：议会主席团提交一揽子立法方案，拟修改《健康保护法》《刑法典》等六项法律，禁止代孕。', '一读以 79 票通过；方案由基尔茨哈利亚等 18 名议员发起。', '12 月 10 日：三读以 84 票赞成、0 票反对通过，禁令适用于格鲁吉亚公民与外国人，待总统卡韦拉什维利签署后生效。'] },
+            { h: '核心内容与刑事罚则', p: '修正案重写《健康保护法》第 143 条，禁止将胚胎移植至代孕母亲子宫；刑法新增第 143⁴ 条“代孕”。同意他人代孕、实施相关医疗程序、招募代孕女性或为代孕目的联络等行为，处 3 至 6 年有期徒刑；团伙作案、针对未成年人或弱势群体、多次实施、滥用职权或针对两人以上等加重情节，处 6 至 8 年有期徒刑，并可剥夺担任职务或从事活动的权利最长三年。法人实体可处罚款、吊销执照或清算。代孕母亲本人不承担刑事责任。' },
+            { h: '存量家庭过渡期', p: '法律生效前已签订并经公证的代孕协议，其胚胎移植可延续至 2027 年 6 月 1 日；在此期间通过代孕受孕或出生的儿童，可在 2028 年 4 月 1 日前按原规则登记为意向父母子女并办理出境。生效前形成的其他代孕法律关系继续适用原有法律。' },
+            { h: '立法动因与争议', p: '草案解释性说明强调，需以预防性法律机制降低侵犯妇女儿童权利、人口贩运与伦理风险。文中披露：格鲁吉亚现有 26 家机构提供代孕服务，服务对象主要为外国公民；2012 年以来通过代孕出生儿童累计 13,099 名，2012 年至 2026 年 10 月登记代孕母亲 13,618 名（其中 8,984 名为格鲁吉亚公民）；代孕儿童出境数由 2019 年的 404 名增至 2026 年 10 月的 2,754 名，增长近七倍。批评者则认为应建立符合欧洲标准的监管而非全面禁止。' }
+          ],
+          tip: '本文为立法进程与媒体报道的整理，政策处于动态调整中，具体适用以格方主管部门最新官方公布及个案法律意见为准。',
+          sourcesTitle: '一手报道来源',
+          sources: [
+            '1tv.ge：议会主席团提交禁代孕立法方案：https://1tv.ge/news/parlamentis-biuros-surogaciis-akrdzalvastan-dakavshirebuli-sakanonmdeblo-paketi-waredgina/',
+            'Timer.ge：一读通过禁代孕方案：https://www.timer.ge/parlamentma-surogaciis-srulad-akrdzalvis-sakanonmdeblo-paketi-pirveli-mosmenith-daamtkica/',
+            'JAMnews：格鲁吉亚代孕现状与外国人限制：https://jam-news.net/ge/surogacia-saqartveloshi/',
+            'Interpressnews：三读通过禁代孕方案：https://www.interpressnews.ge/ka/article/887316-surogaciis-akrzalvis-shesaxeb-sakanonmdeblo-paketi-parlamentma-mesame-mosmenit-daamtkica/',
+            'Civil.ge：议会通过禁代孕法案：https://civil.ge/ka/archives/763839'
+          ]
         }
       ]
     },
@@ -337,7 +357,7 @@ const CONTENT = {
           title: '格鲁吉亚代孕法规综述（2026 年 12 月全面禁令）',
           lead: '以下依据格鲁吉亚议会立法信息及当地影响力媒体整理，综述这个自 1997 年起以合法商业代孕闻名的目的地在 2026 年 11 至 12 月间迅速转向全面禁止的过程，供跨境咨询前了解法律边界。内容以格方最新官方公布为准，不构成法律意见。',
           sections: [
-            { h: '一、立法进程：从「宽松中心」到「全面封禁」', p: '自 1997 年起，格鲁吉亚《卫生保健法》第 143 条允许符合条件的异性已婚夫妇通过妊娠型商业代孕生育。2022 年俄乌冲突后，大量国际代孕机构迁至第比利斯，市场急剧扩张；2023 年时任总理曾提出禁止外国人使用代孕的草案但未获通过。2026 年 11 月 22 日，执政党议会多数党领袖基尔茨哈利亚在与格鲁吉亚东正教牧首府磋商后宣布推动全面禁止；12 月 6 日一揽子草案提交议会主席团，12 月 9 日完成一读，12 月 10 日议会以 84 票赞成、0 票反对三读通过，待总统卡韦拉什维利签署后生效。' },
+            { h: '一、立法进程：从「宽松中心」到「全面封禁」', p: '自 1997 年起，格鲁吉亚《卫生保健法》第 143 条允许符合条件的异性已婚夫妇通过妊娠型商业代孕生育。2022 年俄乌冲突后，大量国际代孕机构迁至第比利斯，市场急剧扩张；2023 年时任总理曾提出禁止外国人使用代孕的草案但未获通过。2026 年 11 月 22 日，执政党议会多数党领袖基尔茨哈利亚在与格鲁吉亚东正教牧首府磋商后宣布推动全面禁止；12 月 7 日一揽子草案提交议会主席团，一读以 79 票赞成通过，12 月 10 日议会以 84 票赞成、0 票反对三读通过，待总统卡韦拉什维利签署后生效。' },
             { h: '二、核心内容与刑事罚则', p: '此次修订涉及《卫生保健法》《刑法典》以及出入境、外国人和民事登记等法规。新法同时禁止商业代孕与利他代孕，且平等适用于本国公民与外国人。刑法典明确：组织、协助代孕、招募代孕母亲及实施代孕相关医疗程序均构成犯罪，可处 3 至 6 年监禁，存在加重情节的处 6 至 8 年；涉事诊所与中介面临罚款、停业乃至清算，但代孕母亲本人不承担刑事责任。作为不孕治疗手段的常规体外受精（IVF）仍被允许，但将受到更严格监管。' },
             { h: '三、存量家庭的过渡期安排', p: '为减少对新规生效前已进入流程家庭的影响，新法设定过渡期：在法律生效前已正式签署并经公证的代孕协议，获准医疗机构可在 2027 年 6 月 1 日前继续实施胚胎移植；在 2027 年 6 月 1 日前通过代孕受孕或出生的儿童，在 2028 年 4 月 1 日前仍可按原有规则办理出生登记，将意向父母列为法定父母并带离格鲁吉亚。' },
             { h: '四、政策动因与争议', p: '政府与卫生部门指出，代孕产业失控带来人口贩卖、妇女剥削与儿童权益风险。官方数据显示，格鲁吉亚代孕出生婴儿从 2021 年约 300 名升至 2023 年逾 1100 名，2026 年预计超过 3000 名（2012 年至 2026 年 10 月累计记录 13618 名代孕母亲），约 98% 的服务使用者为外国人。东正教教会对禁令表示欢迎，但当地医疗界与部分民间团体批评立法未经充分公众咨询与专家论证，主张应建立符合欧洲标准的行业监管而非一刀切。' }
@@ -350,6 +370,8 @@ const CONTENT = {
             '海峡时报 / 路透社：格鲁吉亚议会投票通过禁令：https://www.straitstimes.com/world/europe/georgian-lawmakers-vote-to-ban-surrogacy',
             'VivaFert：三读票数、罚则与过渡期汇总（引述 Georgia Today 及 OCCRP）：https://vivafert.com/georgia-surrogacy-ban/'
           ],
+          
+          readMore: { text: '阅读立法进程与一手报道详情 →', href: '/knowledge/georgia-surrogacy-ban-2026' },
           note: '以上为对公开立法信息与媒体报道的整理，格鲁吉亚政策处于动态调整中，具体适用以格方主管部门最新官方公布及个案法律意见为准。'
         }
       ],
@@ -819,6 +841,26 @@ const CONTENT = {
             { h: 'Compliance checks', p: 'Verify the clinic’s local registration and regulatory status, physicians’ licensing, and local laws where third-party involvement applies. For cross-border reproductive matters, consult a destination-country lawyer and domestic compliance professionals as well.' }
           ],
           tip: 'Before your first trip abroad for treatment, make three checklists — records, budget and itinerary — and it will feel much more manageable.'
+        },
+        {
+          id: 'georgia-surrogacy-ban-2026', cat: 'decision',
+          title: 'Georgia’s surrogacy ban: legislative path and source reports',
+          summary: 'A timeline from the parliamentary bureau’s submission to the third-reading vote, with first-hand source reports on Georgia’s December 2026 total ban on surrogacy.',
+          sections: [
+            { h: 'Legislative timeline', list: ['7 December 2026: the parliamentary bureau tabled a legislative package to amend six laws, including the Law on Healthcare and the Criminal Code, to ban surrogacy.', 'The bill passed its first reading with 79 votes; it was sponsored by 18 MPs led by Irakli Kirtskhalia.', '10 December: the third reading passed by 84 votes to 0. The ban applies equally to Georgian citizens and foreigners, and takes effect upon signature by President Mikheil Kavelashvili.'] },
+            { h: 'Core provisions and criminal penalties', p: 'The amendments rewrite Article 143 of the Law on Healthcare to prohibit embryo transfer to a surrogate mother and add Article 143⁴ (“Surrogacy”) to the Criminal Code. Agreeing to surrogacy, performing the related medical procedures, recruiting a surrogate, or acting to arrange surrogacy carries 3 to 6 years’ imprisonment; aggravated circumstances—gang action, offences against minors or vulnerable persons, repeat offences, abuse of office, or offences against two or more persons—carry 6 to 8 years, plus up to three years’ deprivation of the right to hold office or conduct an activity. Legal entities face fines, loss of licence or liquidation. The surrogate mother herself bears no criminal responsibility.' },
+            { h: 'Transition for existing families', p: 'Embryo transfers under surrogacy agreements signed and notarised before the law takes effect may continue until 1 June 2027. Children conceived or born through surrogacy before that date may still be registered as the intended parents’ children and leave Georgia under the previous rules until 1 April 2028. Other legal relationships formed before the effective date remain governed by the prior law.' },
+            { h: 'Rationale and debate', p: 'The explanatory note stresses preventive legal mechanisms to reduce risks to women’s and children’s rights, human trafficking and ethical concerns. It reports that Georgia has 26 agencies offering surrogacy, mainly to foreign citizens; 13,099 children have been born through surrogacy since 2012; 13,618 surrogate mothers were registered from 2012 to October 2026, of whom 8,984 were Georgian citizens; and children taken out of Georgia through surrogacy rose from 404 in 2019 to 2,754 by October 2026, nearly sevenfold. Critics argue for regulation to European standards rather than an outright ban.' }
+          ],
+          tip: 'This article compiles the legislative process and media reports. Policy is evolving; the specific application is subject to the latest official releases of the Georgian authorities and case-specific legal advice.',
+          sourcesTitle: 'First-hand source reports',
+          sources: [
+            '1tv.ge: parliamentary bureau tables surrogacy ban package: https://1tv.ge/news/parlamentis-biuros-surogaciis-akrdzalvastan-dakavshirebuli-sakanonmdeblo-paketi-waredgina/',
+            'Timer.ge: parliament approves surrogacy ban at first reading: https://www.timer.ge/parlamentma-surogaciis-srulad-akrdzalvis-sakanonmdeblo-paketi-pirveli-mosmenith-daamtkica/',
+            'JAMnews: surrogacy in Georgia and restrictions on foreigners: https://jam-news.net/ge/surogacia-saqartveloshi/',
+            'Interpressnews: parliament approves surrogacy ban at third reading: https://www.interpressnews.ge/ka/article/887316-surogaciis-akrzalvis-shesaxeb-sakanonmdeblo-paketi-parlamentma-mesame-mosmenit-daamtkica/',
+            'Civil.ge: parliament passes bill banning surrogacy: https://civil.ge/ka/archives/763839'
+          ]
         }
       ]
     },
@@ -909,7 +951,7 @@ const CONTENT = {
           title: 'Georgia surrogacy law review (December 2026 total ban)',
           lead: 'The following is compiled from Georgian parliamentary legislative information and influential local media. It reviews how a destination known for lawful commercial surrogacy since 1997 moved rapidly to a total ban between November and December 2026, to help you understand the legal boundaries before cross-border consultation. Content is subject to the latest official Georgian publications and does not constitute legal advice.',
           sections: [
-            { h: 'I. Legislative path: from a permissive hub to a total ban', p: 'Since 1997, Article 143 of Georgia’s Law on Healthcare allowed eligible heterosexual married couples to have a child through gestational commercial surrogacy. After the 2022 Russia–Ukraine conflict, many international surrogacy agencies relocated to Tbilisi and the market expanded sharply; a 2023 draft by the then prime minister to bar foreigners failed to pass. On 22 November 2026, the parliamentary majority leader of the ruling party, Irakli Kirtskhalia, announced a push for a total ban after consulting the Georgian Orthodox Patriarchate. A legislative package was tabled on 6 December, cleared its first reading on 9 December, and passed its third reading on 10 December by 84 votes to 0, pending signature by President Mikheil Kavelashvili.' },
+            { h: 'I. Legislative path: from a permissive hub to a total ban', p: 'Since 1997, Article 143 of Georgia’s Law on Healthcare allowed eligible heterosexual married couples to have a child through gestational commercial surrogacy. After the 2022 Russia–Ukraine conflict, many international surrogacy agencies relocated to Tbilisi and the market expanded sharply; a 2023 draft by the then prime minister to bar foreigners failed to pass. On 22 November 2026, the parliamentary majority leader of the ruling party, Irakli Kirtskhalia, announced a push for a total ban after consulting the Georgian Orthodox Patriarchate. A legislative package was tabled on 7 December, cleared its first reading with 79 votes in favour, and passed its third reading on 10 December by 84 votes to 0, pending signature by President Mikheil Kavelashvili.' },
             { h: 'II. Core provisions and criminal penalties', p: 'The amendments revise the Law on Healthcare, the Criminal Code, and laws on migration, foreigners and civil registration. The new law bans both commercial and altruistic surrogacy and applies equally to Georgian citizens and foreigners. The Criminal Code makes organising or assisting surrogacy, recruiting surrogate mothers and performing related medical procedures criminal offences, punishable by 3 to 6 years of imprisonment, or 6 to 8 years with aggravating circumstances. Clinics and agencies involved face fines, closure or liquidation, while the surrogate mother herself bears no criminal liability. Routine in vitro fertilisation (IVF) as an infertility treatment remains allowed but will be subject to tighter government oversight.' },
             { h: 'III. Transitional arrangements for existing families', p: 'To limit the impact on families already in the process, the law sets clear transitional terms: medical institutions may still perform embryo transfer under notarised surrogacy agreements signed before the law takes effect until 1 June 2027; children conceived or born through surrogacy before 1 June 2027 may still be registered under the previous rules until 1 April 2028, with the intended parents listed as legal parents and able to leave Georgia with the child.' },
             { h: 'IV. Drivers and controversy', p: 'The government and health authorities cited risks of human trafficking, exploitation of women and children’s rights linked to the unchecked surrogacy industry. Official figures show births through surrogacy rising from about 300 in 2021 to over 1,100 in 2023, with more than 3,000 expected in 2026 (13,618 surrogate mothers recorded between 2012 and October 2026), and roughly 98% of clients being foreigners. The Orthodox Church welcomed the ban, while parts of the medical community and civil groups criticised the lack of thorough public consultation and expert review, arguing for regulation to European standards rather than a blanket prohibition.' }
@@ -922,6 +964,8 @@ const CONTENT = {
             'The Straits Times / Reuters — Georgian lawmakers vote to ban surrogacy: https://www.straitstimes.com/world/europe/georgian-lawmakers-vote-to-ban-surrogacy',
             'VivaFert — third-reading vote, penalties and transitional deadlines (citing Georgia Today and OCCRP): https://vivafert.com/georgia-surrogacy-ban/'
           ],
+          
+          readMore: { text: 'Read the legislative timeline and first-hand reports →', href: '/en/knowledge/georgia-surrogacy-ban-2026' },
           note: 'The above compiles public legislative information and media reports. Georgian policy is subject to change; specific application depends on the latest official publications by Georgian authorities and case-specific legal advice.'
         }
       ],
@@ -1391,6 +1435,26 @@ const CONTENT = {
             { h: 'Comprobaciones de cumplimiento', p: 'Verifica el registro y la situación regulatoria del centro en el país, la licencia de los médicos y la legislación local cuando haya terceros implicados. En asuntos reproductivos transfronterizos conviene consultar también a un abogado del país de destino y a profesionales de cumplimiento en el propio.' }
           ],
           tip: 'Antes del primer viaje, haz tres listas — informes, presupuesto e itinerario — y todo resultará más manejable.'
+        },
+        {
+          id: 'georgia-surrogacy-ban-2026', cat: 'decision',
+          title: 'La prohibición de la gestación subrogada en Georgia: trayectoria legislativa y fuentes',
+          summary: 'Una cronología desde la presentación en la mesa del Parlamento hasta la tercera lectura, con fuentes de primera mano sobre la prohibición total de Georgia en diciembre de 2026.',
+          sections: [
+            { h: 'Cronología legislativa', list: ['7 de diciembre de 2026: la mesa del Parlamento presentó un paquete legislativo para modificar seis leyes, entre ellas la Ley de Salud y el Código Penal, con el fin de prohibir la gestación subrogada.', 'El proyecto superó el primer debate con 79 votos; fue impulsado por 18 diputados, encabezados por Irakli Kirtskhalia.', '10 de diciembre: el tercer debate se aprobó por 84 votos a favor y 0 en contra. La prohibición se aplica por igual a ciudadanos georgianos y extranjeros, y entra en vigor tras la firma del presidente Mijail Kavelashvili.'] },
+            { h: 'Contenido central y penas', p: 'Las enmiendas reescriben el artículo 143 de la Ley de Salud para prohibir la transferencia de embriones a una madre de alquiler y añaden el artículo 143⁴ («Gestación subrogada») al Código Penal. Aceptar la gestación subrogada, realizar los procedimientos médicos, reclutar a una madre de alquiler o actuar con ese fin conlleva de 3 a 6 años de prisión; las circunstancias agravantes—actuar en grupo, contra menores o personas vulnerables, de forma reiterada, con abuso de cargo o contra dos o más personas—conllevan de 6 a 8 años, además de hasta tres años de privación del derecho a ocupar cargos o ejercer actividades. Las personas jurídicas se enfrentan a multas, pérdida de licencia o liquidación. La madre de alquiler no asume responsabilidad penal.' },
+            { h: 'Transición para familias existentes', p: 'Las transferencias de embriones previstas en acuerdos firmados y notarizados antes de la entrada en vigor pueden realizarse hasta el 1 de junio de 2027. Los niños concebidos o nacidos por gestación subrogada antes de esa fecha pueden seguir siendo inscritos como hijos de los padres intencionales y salir de Georgia conforme a la normativa anterior hasta el 1 de abril de 2028. Las demás relaciones jurídicas anteriores se rigen por la ley previa.' },
+            { h: 'Motivos y debate', p: 'La exposición de motivos subraya la necesidad de mecanismos legales preventivos para reducir los riesgos para los derechos de mujeres y niños, la trata de personas y cuestiones éticas. Según el texto, Georgia cuenta con 26 agencias que ofrecen gestación subrogada, principalmente a ciudadanos extranjeros; desde 2012 han nacido 13.099 niños por este medio; entre 2012 y octubre de 2026 se registraron 13.618 madres de alquiler, 8.984 de ellas georgianas; y los niños sacados del país aumentaron de 404 en 2019 a 2.754 en octubre de 2026, casi siete veces más. Los críticos abogan por una regulación conforme a estándares europeos en lugar de una prohibición total.' }
+          ],
+          tip: 'Este artículo recopila el proceso legislativo y los informes de prensa. La política está en evolución; la aplicación concreta depende de las últimas publicaciones oficiales de Georgia y del asesoramiento jurídico individual.',
+          sourcesTitle: 'Fuentes de primera mano',
+          sources: [
+            '1tv.ge: la mesa del Parlamento presenta el paquete de prohibición: https://1tv.ge/news/parlamentis-biuros-surogaciis-akrdzalvastan-dakavshirebuli-sakanonmdeblo-paketi-waredgina/',
+            'Timer.ge: el Parlamento aprueba la prohibición en primera lectura: https://www.timer.ge/parlamentma-surogaciis-srulad-akrdzalvis-sakanonmdeblo-paketi-pirveli-mosmenith-daamtkica/',
+            'JAMnews: gestación subrogada en Georgia y restricciones a extranjeros: https://jam-news.net/ge/surogacia-saqartveloshi/',
+            'Interpressnews: el Parlamento aprueba la prohibición en tercera lectura: https://www.interpressnews.ge/ka/article/887316-surogaciis-akrzalvis-shesaxeb-sakanonmdeblo-paketi-parlamentma-mesame-mosmenit-daamtkica/',
+            'Civil.ge: el Parlamento aprueba la ley que prohíbe la gestación subrogada: https://civil.ge/ka/archives/763839'
+          ]
         }
       ]
     },
@@ -1481,7 +1545,7 @@ const CONTENT = {
           title: 'Resumen de la ley de gestación subrogada en Georgia (prohibición total, diciembre de 2026)',
           lead: 'Lo siguiente se elabora a partir de información legislativa del Parlamento de Georgia y de medios locales influyentes. Repasa cómo un destino conocido por la gestación subrogada comercial legal desde 1997 pasó rápidamente a una prohibición total entre noviembre y diciembre de 2026, para ayudarte a comprender los límites legales antes de una consulta transfronteriza. El contenido está sujeto a las últimas publicaciones oficiales georgianas y no constituye asesoramiento jurídico.',
           sections: [
-            { h: 'I. Trayectoria legislativa: de centro permisivo a prohibición total', p: 'Desde 1997, el artículo 143 de la Ley de Salud de Georgia permitía a parejas casadas heterosexuales elegibles tener un hijo mediante gestación subrogada comercial gestacional. Tras el conflicto entre Rusia y Ucrania de 2022, muchas agencias internacionales se trasladaron a Tbilisi y el mercado creció con rapidez; un proyecto de 2023 del entonces primer ministro para prohibir a extranjeros fracasó. El 22 de noviembre de 2026, el líder de la mayoría parlamentaria del partido gobernante, Irakli Kirtskhalia, anunció una prohibición total tras consultar con el Patriarcado de la Iglesia Ortodoxa de Georgia. El paquete legislativo se presentó el 6 de diciembre, superó el primer debate el 9 de diciembre y aprobó el tercer debate el 10 de diciembre por 84 votos a favor y 0 en contra, pendiente de la firma del presidente Mikheil Kavelashvili.' },
+            { h: 'I. Trayectoria legislativa: de centro permisivo a prohibición total', p: 'Desde 1997, el artículo 143 de la Ley de Salud de Georgia permitía a parejas casadas heterosexuales elegibles tener un hijo mediante gestación subrogada comercial gestacional. Tras el conflicto entre Rusia y Ucrania de 2022, muchas agencias internacionales se trasladaron a Tbilisi y el mercado creció con rapidez; un proyecto de 2023 del entonces primer ministro para prohibir a extranjeros fracasó. El 22 de noviembre de 2026, el líder de la mayoría parlamentaria del partido gobernante, Irakli Kirtskhalia, anunció una prohibición total tras consultar con el Patriarcado de la Iglesia Ortodoxa de Georgia. El paquete legislativo se presentó el 7 de diciembre, superó el primer debate con 79 votos a favor y aprobó el tercer debate el 10 de diciembre por 84 votos a favor y 0 en contra, pendiente de la firma del presidente Mikheil Kavelashvili.' },
             { h: 'II. Contenido esencial y penas criminales', p: 'Las enmiendas revisan la Ley de Salud, el Código Penal y las leyes de migración, extranjería y registro civil. La nueva ley prohíbe tanto la gestación subrogada comercial como la altruista y se aplica por igual a ciudadanos georgianos y extranjeros. El Código Penal tipifica como delitos organizar o asistir la gestación subrogada, reclutar madres gestantes y realizar procedimientos médicos relacionados, con penas de 3 a 6 años de prisión, o de 6 a 8 años en casos agravados. Las clínicas y agencias implicadas se enfrentan a multas, cierre o liquidación, mientras que la madre gestante no asume responsabilidad penal. La fecundación in vitro (FIV) convencional como tratamiento de infertilidad sigue permitida, pero quedará bajo un control gubernamental más estricto.' },
             { h: 'III. Disposiciones transitorias para familias en curso', p: 'Para limitar el impacto en las familias ya iniciadas en el proceso, la ley establece plazos claros: las instituciones médicas pueden seguir realizando transferencias de embriones con acuerdos notariados firmados antes de la entrada en vigor hasta el 1 de junio de 2027; los niños concebidos o nacidos por gestación subrogada antes del 1 de junio de 2027 pueden inscribirse con las normas anteriores hasta el 1 de abril de 2028, constando los padres intencionales como padres legales y pudiendo salir de Georgia con el niño.' },
             { h: 'IV. Motivos y controversia', p: 'El gobierno y las autoridades sanitarias señalaron riesgos de trata de personas, explotación de mujeres y vulneración de los derechos del niño asociados a una industria de gestación subrogada sin control. Las cifras oficiales muestran un aumento de los nacimientos por gestación subrogada de unos 300 en 2021 a más de 1.100 en 2023, con más de 3.000 previstos en 2026 (13.618 madres gestantes registradas entre 2012 y octubre de 2026), y aproximadamente el 98 % de los clientes son extranjeros. La Iglesia Ortodoxa acogió la prohibición, mientras parte del ámbito médico y grupos civiles criticaron la ausencia de una consulta pública y un debate experto suficientes, abogando por una regulación conforme a estándares europeos en lugar de una prohibición absoluta.' }
@@ -1494,6 +1558,8 @@ const CONTENT = {
             'The Straits Times / Reuters — el Parlamento georgiano vota la prohibición: https://www.straitstimes.com/world/europe/georgian-lawmakers-vote-to-ban-surrogacy',
             'VivaFert — votación de la tercera lectura, penas y plazos transitorios (cita Georgia Today y OCCRP): https://vivafert.com/georgia-surrogacy-ban/'
           ],
+          
+          readMore: { text: 'Lee la cronología legislativa y las fuentes →', href: '/es/knowledge/georgia-surrogacy-ban-2026' },
           note: 'Lo anterior compila información legislativa pública y reportes de prensa. La política de Georgia está en cambio constante; la aplicación concreta depende de las últimas publicaciones oficiales de las autoridades georgianas y del asesoramiento jurídico caso por caso.'
         }
       ],

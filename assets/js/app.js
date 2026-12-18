@@ -814,6 +814,7 @@
           <ul>${focus.sources.map(src => `<li>${esc(src)}</li>`).join('')}</ul>
         </div>
         <p class="pf-note">${esc(focus.note)}</p>
+        ${focus.readMore ? `<div class="pf-readmore"><a href="${esc(focus.readMore.href)}" data-link class="btn btn-outline">${esc(focus.readMore.text)}</a></div>` : ''}
       </div></section>`).join('')}
       ${p.ivfTable ? `
       <section class="section section-cream" id="policy-ivf"><div class="container">
@@ -893,6 +894,7 @@
           <h2>${esc(sec.h)}</h2>
           ${sec.p ? `<p>${esc(sec.p)}</p>` : ''}
           ${sec.list ? `<ul>${sec.list.map(li => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}`).join('')}
+        ${x.sources ? `<div class="kb-sources"><h2>${esc(x.sourcesTitle || L('资料来源', 'Sources', 'Fuentes'))}</h2><ul>${x.sources.map(src => `<li>${esc(src)}</li>`).join('')}</ul></div>` : ''}
         ${x.tip ? `<div class="kb-tip"><strong>${esc(k.tipLabel)}</strong>${esc(x.tip)}</div>` : ''}
       </article>
       <nav class="article-nav">

@@ -729,6 +729,8 @@ p { color: var(--muted); }
 .pf-sources ul { list-style: none; display: grid; gap: 9px; }
 .pf-sources li { font-size: .78rem; line-height: 1.7; color: var(--muted); word-break: break-all; }
 .pf-note { font-size: .78rem; line-height: 1.8; color: var(--muted); margin-top: 18px; }
+.pf-readmore { margin-top: 20px; }
+.pf-readmore .btn { font-size: .86rem; }
 
 /* ---- Policy page: IVF access quick-reference table ---- */
 .policy-table-head h2 { font-size: 1.5rem; color: var(--ink); margin-bottom: 8px; }
@@ -826,6 +828,10 @@ p { color: var(--muted); }
 .kb-article ul { margin: 0 0 14px; padding-left: 20px; }
 .kb-article li { font-size: .93rem; line-height: 1.9; color: var(--text); margin-bottom: 6px; }
 .kb-article .kb-tip { margin-top: 28px; padding: 16px 18px; font-size: .88rem; }
+.kb-sources { margin-top: 30px; padding: 18px 20px; background: var(--cream); border: 1px solid var(--line); border-radius: 10px; }
+.kb-sources h2 { font-family: var(--serif); font-size: 1.05rem; line-height: 1.4; color: var(--ink); margin: 0 0 10px; }
+.kb-sources ul { margin: 0; padding-left: 18px; }
+.kb-sources li { font-size: .8rem; line-height: 1.85; color: var(--muted); margin-bottom: 5px; overflow-wrap: break-word; word-break: break-all; }
 .article-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 40px 0 0; }
 .article-nav-item { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; text-decoration: none; color: var(--ink); transition: border-color .18s ease, box-shadow .18s ease; }
 .article-nav-item:hover { border-color: var(--green); box-shadow: 0 10px 24px rgba(31,107,92,.08); }
