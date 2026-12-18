@@ -12,6 +12,54 @@
   const L = (lang, zh, en, es) => lang === 'zh' ? zh : lang === 'es' ? es : en;
   const ARROW = '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
 
+  /* 官方来源（policy-sources.js）渲染为可点击链接；无来源时给出说明 */
+  const EXT = '<span class="src-ext" aria-hidden="true">↗</span>';
+  function PS() { return global.PolicySources || (typeof window !== 'undefined' && window.PolicySources) || null; }
+  function officialSources(lang, slug, compact) {
+    const ps = PS();
+    const list = ps ? ps.forSlug(slug) : [];
+    if (!list.length) return `<div class="cd-sources${compact ? ' compact' : ''}"><span class="cd-sources-label">${esc(ps ? ps.label(lang, 'official') : L(lang, '官方来源', 'Official sources', 'Fuentes oficiales'))}</span><span class="cd-sources-none">${esc(ps ? ps.label(lang, 'none') : L(lang, '暂无可核验的官方公开链接', 'No verifiable official public link available', 'No hay enlace oficial público verificable'))}</span></div>`;
+    const links = list.map(s => {
+      const kind = ps.label(lang, s.type);
+      return `<a class="src-link src-${esc(s.type)}" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${kind ? `<span class="src-kind">${esc(kind)} · </span>` : ''}${esc(s.label)} ${EXT}</a>`;
+    }).join('');
+    return `<div class="cd-sources${compact ? ' compact' : ''}"><span class="cd-sources-label">${esc(ps ? ps.label(lang, 'official') : L(lang, '官方来源', 'Official sources', 'Fuentes oficiales'))}</span><div class="cd-sources-links">${links}</div></div>`;
+  }
+
+  /* 把综述 sources 里的纯文本（标题：URL）解析为可点击链接；保留无 URL 的文本 */
+  function focusSources(lang, sources) {
+    if (!sources || !sources.length) return '';
+    const items = sources.map(raw => {
+      const m = String(raw).match(/^(.*?)[：:]\s*(https?:\/\/\S+)\s*$/);
+      if (m) {
+        return `<li><a class="src-link" href="${esc(m[2])}" target="_blank" rel="noopener noreferrer">${esc(m[1])} ${EXT}</a></li>`;
+      }
+      return `<li>${esc(raw)}</li>`;
+    }).join('');
+    return `<ul>${items}</ul>`;
+  }
+
+  /* 格鲁吉亚一手报道：把知识库文章正文内嵌进详情页（不再是单独跳转） */
+  function embeddedArticle(lang, CONTENT, slug) {
+    if (slug !== 'georgia') return '';
+    const items = (CONTENT[lang] && CONTENT[lang].knowledge && CONTENT[lang].knowledge.items) || [];
+    const x = items.find(it => it.id === 'georgia-surrogacy-ban-2026');
+    if (!x) return '';
+    const secs = (x.sections || []).map(sec => `
+      <section class="pf-sec"><h3>${esc(sec.h)}</h3>
+        ${sec.p ? `<p>${esc(sec.p)}</p>` : ''}
+        ${sec.list ? `<ul class="emb-list">${sec.list.map(li => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}
+      </section>`).join('');
+    const srcs = focusSources(lang, x.sources);
+    return `
+      <section class="section section-cream" id="cd-report"><div class="container-narrow">
+        <div class="pf-head"><span class="pf-badge">${esc(L(lang, '一手报道整理', 'First-hand report', 'Reportaje de primera mano'))}</span><h2>${esc(x.title)}</h2><p class="pf-lead">${esc(x.summary)}</p></div>
+        <div class="pf-body">${secs}</div>
+        ${x.sourcesTitle ? `<div class="pf-sources"><h3>${esc(x.sourcesTitle)}</h3>${srcs}</div>` : ''}
+        ${x.tip ? `<p class="pf-note">${esc(x.tip)}</p>` : ''}
+      </div></section>`;
+  }
+
   const pageHero = (eyebrow, title, sub, note) => `
       <section class="page-hero"><div class="container">
         <span class="eyebrow">${esc(eyebrow)}</span>
@@ -132,10 +180,15 @@
       ${ctaBanner(lang)}`;
   }
 
-  function tocBar(lang, links, activeIdx) {
+  function tocBar(lang, links, activeIdx, countries, currentSlug) {
+    const countryHtml = (countries && countries.length)
+      ? `<span class="policy-toc-sep" aria-hidden="true"></span>` + countries.map(c =>
+          `<a href="${esc(c.href)}" data-link class="policy-toc-country${c.slug === currentSlug ? ' current' : ''}"${c.slug === currentSlug ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`
+        ).join('')
+      : '';
     return `<nav class="policy-toc" aria-label="${esc(L(lang, '本页目录', 'On this page', 'En esta página'))}"><div class="policy-toc-inner">
       <span class="policy-toc-label">${esc(L(lang, '本页导航', 'On this page', 'En esta página'))}</span>
-      <div class="policy-toc-links">${links.map((it, i) => `<a href="${esc(it.href)}" data-link class="policy-toc-link${i === activeIdx ? ' active' : ''}">${esc(it.label)}</a>`).join('')}</div>
+      <div class="policy-toc-links">${links.map((it, i) => `<a href="${esc(it.href)}" data-link class="policy-toc-link${i === activeIdx ? ' active' : ''}">${esc(it.label)}</a>`).join('')}${countryHtml}</div>
     </div></nav>`;
   }
 
@@ -161,10 +214,11 @@
 
     const links = [
       { href: back, label: '← ' + L(lang, '返回国家列表', 'All countries', 'Todos los países') },
-      { href: back + '#' + model[Math.max(0, idx - 1)].slug, label: L(lang, '上一国', 'Previous', 'Anterior') },
-      { href: back + '#' + model[Math.min(model.length - 1, idx + 1)].slug, label: L(lang, '下一国', 'Next', 'Siguiente') },
-      ...(item.focus ? [{ href: '#cd-focus', label: L(lang, '专题解读', 'In-depth', 'Análisis') }] : [])
+      ...(item.focus ? [{ href: '#cd-focus', label: L(lang, '专题解读', 'In-depth', 'Análisis') }] : []),
+      ...(slug === 'georgia' ? [{ href: '#cd-report', label: L(lang, '一手报道', 'First-hand report', 'Reportaje') }] : [])
     ];
+    // 全部国家/地区链接到各自详情页，当前国家高亮
+    const countries = model.map(x => ({ slug: x.slug, name: x.name, href: base + '/policy/' + x.slug }));
 
     const timelineHtml = regs.map((e) => `
       <li class="cd-item cd-${esc(e.kind)} cd-tone-${esc(e.tone)}">
@@ -173,21 +227,20 @@
           <span class="cd-label">${esc(e.label)}</span>
         </div>
         <div class="cd-dot" aria-hidden="true"></div>
-        <div class="cd-body"><p>${esc(e.text)}</p></div>
+        <div class="cd-body"><p>${esc(e.text)}</p>${officialSources(lang, slug, true)}</div>
       </li>`).join('');
 
     let focusHtml = '';
     if (item.focus) {
       const f = item.focus;
       const sections = (f.sections || []).map(sec => `<section class="pf-sec"><h3>${esc(sec.h)}</h3><p>${esc(sec.p)}</p></section>`).join('');
-      const sources = (f.sources || []).map(src => `<li>${esc(src)}</li>`).join('');
+      const sources = focusSources(lang, f.sources);
       focusHtml = `
         <section class="section" id="cd-focus"><div class="container-narrow">
           <div class="pf-head"><span class="pf-badge">${esc(f.badge)}</span><h2>${esc(f.title)}</h2><p class="pf-lead">${esc(f.lead)}</p></div>
           <div class="pf-body">${sections}</div>
-          <div class="pf-sources"><h3>${esc(f.sourcesTitle)}</h3><ul>${sources}</ul></div>
+          ${f.sourcesTitle ? `<div class="pf-sources"><h3>${esc(f.sourcesTitle)}</h3>${sources}</div>` : ''}
           ${f.note ? `<p class="pf-note">${esc(f.note)}</p>` : ''}
-          ${f.readMore ? `<div class="pf-readmore"><a href="${esc(f.readMore.href)}" data-link class="btn btn-outline">${esc(f.readMore.text)}</a></div>` : ''}
         </div></section>`;
     }
 
@@ -200,13 +253,14 @@
         <h1>${esc(item.name)} · ${esc(L(lang, '辅助生殖与代孕法规', 'Assisted reproduction & surrogacy law', 'Ley de reproducción asistida y gestación subrogada'))}</h1>
         <p class="lead">${esc(item.groupName)}${lastUpdate}</p>
       </div></section>
-      ${tocBar(lang, links, -1)}
+      ${tocBar(lang, links, -1, countries, slug)}
       <section class="section"><div class="container-narrow">
         <p class="cd-summary">${esc(item.summary)}</p>
         <div class="cd-section-head"><h2>${esc(L(lang, '法规与政策时间线', 'Regulations & policy timeline', 'Cronología de normativas y políticas'))}</h2><p>${esc(L(lang, '按时间倒序排列，最新动态在前；「现行」为长期有效的法规框架与准入规则。', 'Newest first; “Current” entries are long-standing frameworks and access rules.', 'Más reciente primero; «Vigente» son marcos y reglas de acceso de larga vigencia.'))}</p></div>
         <ol class="cd-timeline">${timelineHtml}</ol>
       </div></section>
       ${focusHtml}
+      ${embeddedArticle(lang, CONTENT, slug)}
       <section class="section-sm"><div class="container-narrow"><a href="${esc(back)}" data-link class="cd-back">← ${esc(L(lang, '返回国家列表', 'Back to all countries', 'Volver a todos los países'))}</a></div></section>
       ${ctaBanner(lang)}`;
   }
