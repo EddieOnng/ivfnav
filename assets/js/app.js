@@ -65,8 +65,10 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   /* Trilingual inline label: L(中文, English, Español) */
   const L = (zh, en, es) => state.lang === 'zh' ? zh : state.lang === 'es' ? es : en;
-  const editorialCredit = () => L('IVFNAV医学编辑团队整理审阅', 'Compiled and reviewed by the IVFNAV Medical Editorial Team', 'Compilado y revisado por el Equipo Editorial Médico de IVFNAV');
-  const editorialNotice = () => L('本文由IVFNAV医学编辑团队根据公开资料整理审阅。最后更新:2026年12月15日。', 'This article was compiled and reviewed by the IVFNAV Medical Editorial Team based on public sources. Last updated: December 15, 2026.', 'Este artículo fue compilado y revisado por el Equipo Editorial Médico de IVFNAV a partir de fuentes públicas. Última actualización: 15 de diciembre de 2026.');
+  const editorialCredit = () => (t().common && t().common.editorCredit) || '';
+  const editorialNotice = () => (t().common && t().common.editorNotice) || '';
+  // 内容页末尾统一署名 + 免责声明（含政策以各国政府为准）
+  const editorialBlock = () => `<p class="editorial-note">${esc(editorialNotice())}</p>`;
 
   /* Rewrite internal links to carry the language prefix when viewing a translated version. */
   function localizeLinks(root) {
@@ -478,7 +480,7 @@
           <p class="clinic-policy-hint clinic-policy-${tone}">${policyHintText(tone)}<a href="/policy" data-link>${L('各国最新政策', 'latest policies by country', 'últimas políticas por país')}</a></p>
         </section>` : ''}
 
-        <p class="detail-editorial">${esc(editorialCredit())}</p>
+        ${editorialBlock()}
       </div>
 
       <aside class="clinic-detail-side">
@@ -616,6 +618,7 @@
           `<p class="profile-note">${e(U.faqIntro)}</p>
            <div class="profile-faq">${d.faq.map(it => `<div class="profile-faq-item"><h3>${e(it.q)}</h3><p>${e(it.a)}</p></div>`).join('')}</div>`)}
         <p class="profile-verify-note">${e(U.verifyNote)}</p>
+        ${editorialBlock()}
       </div></section>
     </article>`;
   }
@@ -658,6 +661,7 @@
         <div style="margin-top:60px;max-width:820px">
           <h2 style="font-size:1.9rem;margin-bottom:24px">${esc(p.faqTitle)}</h2>${accordion(p.faq)}
         </div>
+        ${editorialBlock()}
       </div></section>`;
   }
 
@@ -810,6 +814,7 @@
             </article>`;
           }).join('')}
         </div>
+        ${editorialBlock()}
       </div></section>
       <section class="section-sm"><div class="container">
         <div class="cta-banner">
@@ -852,7 +857,7 @@
         ${next ? `<a href="/knowledge/${esc(next.id)}" data-link class="article-nav-item article-nav-next"><span>${esc(L('下一篇', 'Next', 'Siguiente'))}</span><strong>${esc(next.title)}</strong></a>` : '<span></span>'}
       </nav>
       <div class="article-back"><a href="/knowledge" data-link class="side-more">${icon('arrow', 'ico-sm')} ${esc(L('返回科普知识列表', 'Back to all articles', 'Volver a todos los artículos'))}</a></div>
-      <p class="article-editorial">${esc(editorialNotice())}</p>
+      ${editorialBlock()}
     </div></section>
     <section class="section-sm"><div class="container">
       <div class="cta-banner">
@@ -880,6 +885,7 @@
       <section class="section"><div class="container-narrow">
         <div style="text-align:center;margin-bottom:50px"><a href="/contact" data-link class="btn btn-primary">${esc(f.cta)} ${icon('arrow', 'ico-sm')}</a></div>
         ${f.groups.map(g => `<div class="faq-group"><h2>${esc(g.title)}</h2>${accordion(g.items)}</div>`).join('')}
+        ${editorialBlock()}
       </div></section>`;
   }
 

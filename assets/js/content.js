@@ -34,7 +34,9 @@ const CONTENT = {
       backHome: '返回首页',
       from: '起',
       verified: '已认证',
-      popular: '热门'
+      popular: '热门',
+      editorCredit: 'IVFNAV 编辑团队整理',
+      editorNotice: '本文由 IVFNAV 编辑团队依据权威一手报道与各国政府官方网站公开信息整理，仅作专业信息收集与参考，不构成医疗建议或法律意见。诊疗相关决定请以执业医生的意见为准；各国政策处于动态调整中，如有变化请以各国政府最新公布为准。'
     },
     hero: {
       eyebrow: '海外辅助生殖 · 一站式导航',
@@ -662,7 +664,9 @@ const CONTENT = {
       backHome: 'Back to home',
       from: 'from',
       verified: 'Verified',
-      popular: 'Popular'
+      popular: 'Popular',
+      editorCredit: 'Compiled by the IVFNAV Editorial Team',
+      editorNotice: 'Compiled by the IVFNAV Editorial Team based on authoritative first-hand reports and official government websites. This is professional information gathering for reference only and does not constitute medical or legal advice. Please follow your licensed physician for any medical decision; policies change over time, so always refer to the latest information published by the relevant government.'
     },
     hero: {
       eyebrow: 'IVF abroad · All in one place',
@@ -1290,7 +1294,9 @@ const CONTENT = {
       backHome: 'Volver al inicio',
       from: 'desde',
       verified: 'Verificado',
-      popular: 'Popular'
+      popular: 'Popular',
+      editorCredit: 'Compilado por el Equipo Editorial de IVFNAV',
+      editorNotice: 'Compilado por el Equipo Editorial de IVFNAV a partir de informes fiables de primera mano y sitios web oficiales de los gobiernos. Se trata de una recopilación profesional de información con fines de referencia y no constituye asesoramiento médico ni legal. Siga siempre a su médico colegiado en cualquier decisión médica; las políticas cambian con el tiempo, por lo que debe consultar la información más reciente publicada por el gobierno correspondiente.'
     },
     hero: {
       eyebrow: 'FIV en el extranjero · Todo en un solo lugar',

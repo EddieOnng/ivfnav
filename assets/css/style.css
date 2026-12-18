@@ -400,6 +400,8 @@ p { color: var(--muted); }
 .detail-editorial { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
 .clinic-site-text { color: var(--muted); word-break: break-all; }
 .article-editorial { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); line-height: 1.6; }
+.editorial-note { margin: 30px 0 4px; padding: 16px 18px; background: var(--cream); border-left: 3px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: .78rem; color: var(--muted); line-height: 1.75; }
+@media (max-width: 620px) { .editorial-note { margin: 24px 16px 4px; padding: 14px; font-size: .75rem; } }
 
 /* Toast */
 .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 999px; font-size: .84rem; opacity: 0; pointer-events: none; transition: .3s; z-index: 999; box-shadow: var(--shadow); }
