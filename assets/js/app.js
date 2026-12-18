@@ -475,7 +475,7 @@
 
         ${tone ? `<section class="detail-block">
           <h2>${L('政策提示', 'Policy note', 'Aviso legal')}</h2>
-          <p class="clinic-policy-hint clinic-policy-${tone}">${policyHintText(tone)}<a href="/policy" data-link>${L('政策速览', 'policy guide', 'guía legal')}</a></p>
+          <p class="clinic-policy-hint clinic-policy-${tone}">${policyHintText(tone)}<a href="/policy" data-link>${L('各国最新政策', 'latest policies by country', 'últimas políticas por país')}</a></p>
         </section>` : ''}
 
         <p class="detail-editorial">${esc(editorialCredit())}</p>
@@ -923,6 +923,38 @@
   };
 
   let policyTocObserver = null;
+  function bindPolicyFilters() {
+    const box = document.querySelector('.cl-filters');
+    if (!box) return;
+    const rows = Array.from(document.querySelectorAll('.cl-row'));
+    const countEl = document.querySelector('.cl-count-num');
+    const emptyEl = document.querySelector('.cl-empty');
+    const state = { region: 'all', status: 'all' };
+    const btns = Array.from(box.querySelectorAll('.flt-btn'));
+    const apply = () => {
+      let shown = 0;
+      rows.forEach(row => {
+        const ok = (state.region === 'all' || row.getAttribute('data-region') === state.region)
+          && (state.status === 'all' || row.getAttribute('data-status') === state.status);
+        row.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (countEl) countEl.textContent = String(shown);
+      if (emptyEl) emptyEl.hidden = shown > 0;
+    };
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      const group = btn.getAttribute('data-filter-group');
+      const value = btn.getAttribute('data-value');
+      if (state[group] === value) return;
+      state[group] = value;
+      btns.forEach(b => {
+        if (b.getAttribute('data-filter-group') === group) b.classList.toggle('active', b === btn);
+      });
+      apply();
+    }));
+    apply();
+  }
+
   function bindPolicyToc() {
     if (policyTocObserver) { policyTocObserver.disconnect(); policyTocObserver = null; }
     const nav = document.querySelector('.policy-toc');
@@ -974,6 +1006,7 @@
     bindCopyButtons();
     if (state.path === '/clinics') bindClinicFilters();
     if (state.path === '/knowledge') bindKnowledgeFilters();
+    if (state.path === '/policy') bindPolicyFilters();
     if (state.path === '/policy' || pid) bindPolicyToc();
     if (!keepScroll) {
       const hash = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;

@@ -19,7 +19,7 @@ const CONTENT = {
       services: '治疗方案',
       about: '关于我们',
       knowledge: '科普知识',
-      policy: '政策速览',
+      policy: '各国最新政策',
       faq: '常见问题',
       contact: '联系我们',
       cta: '免费获取方案',
@@ -458,7 +458,7 @@ const CONTENT = {
     footer: {
       tagline: '清晰、可信、有温度的辅助生殖信息导航。',
       columns: [
-        { title: '探索', links: [{ t: '诊所导航', h: '/clinics' }, { t: '治疗方案', h: '/services' }, { t: '科普知识', h: '/knowledge' }, { t: '政策速览', h: '/policy' }] },
+        { title: '探索', links: [{ t: '诊所导航', h: '/clinics' }, { t: '治疗方案', h: '/services' }, { t: '科普知识', h: '/knowledge' }, { t: '各国最新政策', h: '/policy' }] },
         { title: '支持', links: [{ t: '常见问题', h: '/faq' }, { t: '隐私政策', h: '/privacy' }, { t: '关于我们', h: '/about' }, { t: '联系我们', h: '/contact' }] }
       ],
       contactTitle: '联系顾问',
@@ -647,7 +647,7 @@ const CONTENT = {
       services: 'Treatments',
       about: 'About Us',
       knowledge: 'Knowledge',
-      policy: 'Policy Guide',
+      policy: 'Latest Policies by Country',
       faq: 'FAQ',
       contact: 'Contact',
       cta: 'Get a Free Plan',
@@ -1086,7 +1086,7 @@ const CONTENT = {
     footer: {
       tagline: 'Clear, trusted and human guidance for fertility care abroad.',
       columns: [
-        { title: 'Explore', links: [{ t: 'Clinic Directory', h: '/clinics' }, { t: 'Treatments', h: '/services' }, { t: 'Knowledge', h: '/knowledge' }, { t: 'Policy Guide', h: '/policy' }] },
+        { title: 'Explore', links: [{ t: 'Clinic Directory', h: '/clinics' }, { t: 'Treatments', h: '/services' }, { t: 'Knowledge', h: '/knowledge' }, { t: 'Latest Policies by Country', h: '/policy' }] },
         { title: 'Support', links: [{ t: 'FAQ', h: '/faq' }, { t: 'Privacy Policy', h: '/privacy' }, { t: 'About Us', h: '/about' }, { t: 'Contact', h: '/contact' }] }
       ],
       contactTitle: 'Talk to a consultant',
@@ -1275,7 +1275,7 @@ const CONTENT = {
       services: 'Tratamientos',
       about: 'Sobre nosotros',
       knowledge: 'Educación',
-      policy: 'Guía legal',
+      policy: 'Últimas políticas por país',
       faq: 'Preguntas frecuentes',
       contact: 'Contacto',
       cta: 'Obtén un plan gratis',
@@ -1714,7 +1714,7 @@ const CONTENT = {
     footer: {
       tagline: 'Orientación clara, fiable y humana para la fertilidad en el extranjero.',
       columns: [
-        { title: 'Explorar', links: [{ t: 'Directorio de clínicas', h: '/clinics' }, { t: 'Tratamientos', h: '/services' }, { t: 'Educación', h: '/knowledge' }, { t: 'Guía legal', h: '/policy' }] },
+        { title: 'Explorar', links: [{ t: 'Directorio de clínicas', h: '/clinics' }, { t: 'Tratamientos', h: '/services' }, { t: 'Educación', h: '/knowledge' }, { t: 'Últimas políticas por país', h: '/policy' }] },
         { title: 'Ayuda', links: [{ t: 'Preguntas frecuentes', h: '/faq' }, { t: 'Política de privacidad', h: '/privacy' }, { t: 'Sobre nosotros', h: '/about' }, { t: 'Contacto', h: '/contact' }] }
       ],
       contactTitle: 'Habla con un asesor',
