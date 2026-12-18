@@ -349,7 +349,7 @@
         ${verified ? `<p class="cd-verified">${esc(L(lang, '最后核实', 'Last verified', 'Última verificación'))} ${esc(verified)}</p>` : ''}
       </div></section>
 
-      <section class="section-sm"><div class="container">
+      <section class="section-sm cd-facts-wrap"><div class="container">
         <div class="cd-keyfacts">${keyFactsHtml}</div>
       </div></section>
 
@@ -394,7 +394,7 @@
         </aside>
       </div>
 
-      <section class="section-sm"><div class="container-narrow"><a href="${esc(back)}" data-link class="cd-back">← ${esc(L(lang, '返回国家列表', 'Back to all countries', 'Volver a todos los países'))}</a></div></section>
+      <section class="cd-back-wrap"><div class="container"><a href="${esc(back)}" data-link class="cd-back">← ${esc(L(lang, '返回国家列表', 'Back to all countries', 'Volver a todos los países'))}</a></div></section>
       ${editorialNote(lang, CONTENT)}
       ${ctaBanner(lang)}`;
   }
