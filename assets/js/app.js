@@ -771,7 +771,7 @@
     const focuses = Array.isArray(p.policyFocus) ? p.policyFocus : (p.policyFocus ? [p.policyFocus] : []);
     // 页内目录：吸顶横向标签条，点击直达各区块
     const tocItems = [
-      { id: 'policy-overview', label: L('政策分组', 'Policy groups', 'Grupos de políticas') },
+      { id: 'policy-overview', label: L('政策动态', 'Policy updates', 'Dinámica de políticas') },
       ...focuses.map((f, i) => ({ id: 'policy-focus-' + i, label: (f.badge || '').replace(/法规专题|legal update|Actualidad legal de |Actualización legal: /g, '').trim() || L('法规专题', 'Legal focus', 'Enfoque legal') })),
       ...(p.ivfTable ? [{ id: 'policy-ivf', label: L('IVF 速查表', 'IVF quick guide', 'Guía rápida de FIV') }] : [])
     ];
@@ -784,19 +784,20 @@
       <section class="section-sm section-cream"><div class="container-narrow"><p class="policy-note">${esc(p.note)}</p></div></section>
       <section class="section" id="policy-overview"><div class="container">
         <div class="policy-summary"><span class="policy-summary-num">${total}</span><span>${esc(p.countLabel)}</span><span class="policy-summary-sep">·</span><span>${esc(p.groups.length)}</span><span>${esc(L('类政策状态', 'policy categories', 'categorías de estado'))}</span></div>
-        ${p.groups.map(g => `
-          <div class="policy-group">
-            <div class="policy-group-head policy-${g.tone}">
-              <h2>${esc(g.name)}</h2>
-              <span class="policy-group-count">${g.countries.length}</span>
+        ${p.timeline ? `
+        <div class="pt-head"><h2>${esc(p.timelineTitle)}</h2><p>${esc(p.timelineSub)}</p></div>
+        <div class="pt-list">${p.timeline.map(item => {
+          const label = p.stageLabels[item.stage] || item.stage;
+          const date = item.date === 'current' ? p.currentLabel : item.date;
+          return `<article class="pt-row pt-${esc(item.tone)}">
+            <div class="pt-date">${esc(date)}</div>
+            <div class="pt-main">
+              <div class="pt-title"><strong class="pt-country">${esc(item.country)}</strong><span class="pt-badge pt-badge-${esc(item.stage)}">${esc(label)}</span></div>
+              <p class="pt-text">${esc(item.text)}</p>
             </div>
-            <p class="policy-group-desc">${esc(g.desc)}</p>
-            <div class="policy-grid">${g.countries.map(c => `
-              <article class="policy-card policy-${g.tone}">
-                <h3>${esc(c.name)}</h3>
-                <p>${esc(c.summary)}</p>
-              </article>`).join('')}</div>
-          </div>`).join('')}
+          </article>`;
+        }).join('')}</div>
+        <div class="pt-legend"><strong>${esc(p.legendTitle)}</strong><p>${esc(p.legend)}</p></div>` : ''}
       </div></section>
       ${focuses.map((focus, fi) => `
       <section class="section policy-focus" id="policy-focus-${fi}"><div class="container-narrow">

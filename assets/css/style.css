@@ -577,22 +577,37 @@ p { color: var(--muted); }
 .policy-summary-num { font-family:var(--serif); font-size:2.2rem; color:var(--gold); line-height:1; }
 .policy-summary-sep { color:rgba(255,255,255,.35); margin:0 6px; }
 .policy-group { margin-bottom:56px; }
-.policy-group-head { display:flex; align-items:center; gap:12px; padding:16px 22px; border-radius:var(--radius-sm) var(--radius-sm) 0 0; border-left:5px solid var(--sage); background:var(--sage-light); }
-.policy-group-head.policy-warn { border-left-color:var(--gold); background:var(--gold-light); }
-.policy-group-head.policy-risk { border-left-color:#b4453d; background:#f9ecea; }
-.policy-group-head.policy-info { border-left-color:#5b7a94; background:#eaf0f4; }
-.policy-group-head h2 { font-size:1.4rem; color:var(--ink); margin:0; }
-.policy-group-count { margin-left:auto; font-size:.8rem; color:var(--ink); background:rgba(255,255,255,.7); border-radius:999px; padding:3px 11px; font-weight:700; }
-.policy-group-desc { font-size:.86rem; color:var(--muted); margin:12px 2px 20px; line-height:1.7; }
-.policy-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
-.policy-card { background:#fff; border:1px solid var(--line); border-top:3px solid var(--sage); border-radius:var(--radius-sm); padding:20px 22px; }
-.policy-card.policy-warn { border-top-color:var(--gold); }
-.policy-card.policy-risk { border-top-color:#b4453d; }
-.policy-card.policy-info { border-top-color:#5b7a94; }
-.policy-card h3 { font-size:1.05rem; color:var(--ink); margin-bottom:8px; }
-.policy-card p { font-size:.84rem; line-height:1.75; color:var(--text); margin:0; }
-@media (max-width: 900px) {
-  .policy-grid { grid-template-columns:1fr; }
+/* ---- Policy page: compact timeline with status badges ---- */
+.pt-head { margin-bottom: 22px; }
+.pt-head h2 { font-size: 1.5rem; color: var(--ink); margin: 0 0 6px; }
+.pt-head p { font-size: .86rem; color: var(--muted); margin: 0; line-height: 1.7; }
+.pt-list { border-top: 1px solid var(--line); }
+.pt-row { display: flex; gap: 20px; padding: 11px 6px 11px 16px; border-bottom: 1px solid var(--line); border-left: 3px solid var(--sage); background: #fff; }
+.pt-row.pt-warn { border-left-color: var(--gold); }
+.pt-row.pt-risk { border-left-color: #b4453d; }
+.pt-row.pt-info { border-left-color: #5b7a94; }
+.pt-row.pt-open { border-left-color: var(--sage); }
+.pt-date { flex: 0 0 74px; font-size: .8rem; font-weight: 700; color: var(--muted); padding-top: 2px; white-space: nowrap; }
+.pt-main { flex: 1 1 auto; min-width: 0; }
+.pt-title { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; }
+.pt-country { font-size: 1.02rem; color: var(--ink); }
+.pt-badge { display: inline-block; font-size: .72rem; font-weight: 700; line-height: 1; padding: 5px 10px; border-radius: 999px; white-space: nowrap; color: #fff; background: #5b7a94; }
+.pt-badge-pending { background: #9a7b1f; }
+.pt-badge-draft { background: #5b7a94; }
+.pt-badge-signed { background: #4a7a5c; }
+.pt-badge-effective { background: #b4453d; }
+.pt-badge-stable { background: var(--green); }
+.pt-badge-none { background: #8a8f96; }
+.pt-text { font-size: .86rem; line-height: 1.7; color: var(--text); margin: 0; }
+.pt-legend { margin-top: 24px; padding: 16px 20px; background: var(--cream); border-radius: var(--radius-sm); font-size: .8rem; color: var(--muted); line-height: 1.75; }
+.pt-legend strong { color: var(--ink); }
+.pt-legend p { margin: 4px 0 0; }
+@media (max-width: 600px) {
+  .pt-row { gap: 10px; padding: 13px 4px 13px 12px; }
+  .pt-date { flex-basis: 60px; font-size: .74rem; }
+  .pt-country { font-size: .98rem; }
+  .pt-text { font-size: .82rem; }
+  .pt-badge { font-size: .68rem; padding: 4px 8px; }
 }
 
 /* Empty state with actions (clinic directory: country without profiles yet) */
@@ -729,8 +744,8 @@ p { color: var(--muted); }
 .pf-sources ul { list-style: none; display: grid; gap: 9px; }
 .pf-sources li { font-size: .78rem; line-height: 1.7; color: var(--muted); word-break: break-all; }
 .pf-note { font-size: .78rem; line-height: 1.8; color: var(--muted); margin-top: 18px; }
-.pf-readmore { margin-top: 20px; }
-.pf-readmore .btn { font-size: .86rem; }
+.pf-readmore { margin-top: 20px; max-width: 100%; }
+.pf-readmore .btn { font-size: .86rem; max-width: 100%; white-space: normal; text-align: center; }
 
 /* ---- Policy page: IVF access quick-reference table ---- */
 .policy-table-head h2 { font-size: 1.5rem; color: var(--ink); margin-bottom: 8px; }
