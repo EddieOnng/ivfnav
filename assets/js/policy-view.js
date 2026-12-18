@@ -174,22 +174,29 @@
       ${pageHero(p.eyebrow, p.title, p.subtitle, p.note)}
       <section class="section" id="country-list"><div class="container">
         <div class="policy-summary"><span class="policy-summary-num">${model.length}</span><span>${esc(p.countLabel)}</span><span class="policy-summary-sep">·</span><span>${esc(L(lang, '点击国家查看全部法规', 'Open a country for all its regulations', 'Abre un país para ver todas sus normativas'))}</span></div>
+        ${countryNameGrid(lang, model, null, base)}
         <div class="cc-grid">${cards}</div>
       </div></section>
       ${ivfHtml}
       ${ctaBanner(lang)}`;
   }
 
-  function tocBar(lang, links, activeIdx, countries, currentSlug) {
-    const countryHtml = (countries && countries.length)
-      ? `<span class="policy-toc-sep" aria-hidden="true"></span>` + countries.map(c =>
-          `<a href="${esc(c.href)}" data-link class="policy-toc-country${c.slug === currentSlug ? ' current' : ''}"${c.slug === currentSlug ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`
-        ).join('')
-      : '';
+  function tocBar(lang, links, activeIdx) {
     return `<nav class="policy-toc" aria-label="${esc(L(lang, '本页目录', 'On this page', 'En esta página'))}"><div class="policy-toc-inner">
       <span class="policy-toc-label">${esc(L(lang, '本页导航', 'On this page', 'En esta página'))}</span>
-      <div class="policy-toc-links">${links.map((it, i) => `<a href="${esc(it.href)}" data-link class="policy-toc-link${i === activeIdx ? ' active' : ''}">${esc(it.label)}</a>`).join('')}${countryHtml}</div>
+      <div class="policy-toc-links">${links.map((it, i) => `<a href="${esc(it.href)}" data-link class="policy-toc-link${i === activeIdx ? ' active' : ''}">${esc(it.label)}</a>`).join('')}</div>
     </div></nav>`;
+  }
+
+  /* 居中的国家名字网格：一行放几个，自动换行；点击进入对应详情页 */
+  function countryNameGrid(lang, model, currentSlug, base, title) {
+    const t = title || L(lang, '按国家 / 地区浏览', 'Browse by country / region', 'Explorar por país / región');
+    const items = model.map(x => {
+      const href = base + '/policy/' + x.slug;
+      const cur = x.slug === currentSlug;
+      return `<a href="${esc(href)}" data-link class="cng-item${cur ? ' current' : ''}"${cur ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`;
+    }).join('');
+    return `<div class="cng"><div class="cng-title">${esc(t)}</div><div class="cng-grid">${items}</div></div>`;
   }
 
   function ctaBanner(lang) {
@@ -217,8 +224,6 @@
       ...(item.focus ? [{ href: '#cd-focus', label: L(lang, '专题解读', 'In-depth', 'Análisis') }] : []),
       ...(slug === 'georgia' ? [{ href: '#cd-report', label: L(lang, '一手报道', 'First-hand report', 'Reportaje') }] : [])
     ];
-    // 全部国家/地区链接到各自详情页，当前国家高亮
-    const countries = model.map(x => ({ slug: x.slug, name: x.name, href: base + '/policy/' + x.slug }));
 
     const timelineHtml = regs.map((e) => `
       <li class="cd-item cd-${esc(e.kind)} cd-tone-${esc(e.tone)}">
@@ -253,7 +258,10 @@
         <h1>${esc(item.name)} · ${esc(L(lang, '辅助生殖与代孕法规', 'Assisted reproduction & surrogacy law', 'Ley de reproducción asistida y gestación subrogada'))}</h1>
         <p class="lead">${esc(item.groupName)}${lastUpdate}</p>
       </div></section>
-      ${tocBar(lang, links, -1, countries, slug)}
+      ${tocBar(lang, links, -1)}
+      <section class="section-sm cng-section"><div class="container">
+        ${countryNameGrid(lang, model, slug, base)}
+      </div></section>
       <section class="section"><div class="container-narrow">
         <p class="cd-summary">${esc(item.summary)}</p>
         <div class="cd-section-head"><h2>${esc(L(lang, '法规与政策时间线', 'Regulations & policy timeline', 'Cronología de normativas y políticas'))}</h2><p>${esc(L(lang, '按时间倒序排列，最新动态在前；「现行」为长期有效的法规框架与准入规则。', 'Newest first; “Current” entries are long-standing frameworks and access rules.', 'Más reciente primero; «Vigente» son marcos y reglas de acceso de larga vigencia.'))}</p></div>

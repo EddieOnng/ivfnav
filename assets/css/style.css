@@ -953,3 +953,21 @@ p { color: var(--muted); }
   .policy-toc-sep { margin: 0 2px; height: 18px; }
   .policy-toc-country { font-size: .74rem; padding: 7px 11px; }
 }
+
+/* ---- 政策页：居中的国家名字网格（换行，一行多个） ---- */
+.cng { margin: 0 auto; }
+.policy-summary + .cng { margin-top: -30px; margin-bottom: 44px; }
+.cng-section { padding-top: 16px; padding-bottom: 8px; }
+.cng-section + .section { padding-top: 26px; }
+.cng-title { text-align: center; font-size: .82rem; font-weight: 700; color: var(--muted); letter-spacing: .06em; margin: 0 0 18px; }
+.cng-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.cng-item { display: inline-block; font-size: .86rem; font-weight: 600; color: var(--ink); text-decoration: none; padding: 9px 17px; background: #fff; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+.cng-item:hover { background: var(--sage-light); border-color: var(--green); color: var(--green); }
+.cng-item.current { background: var(--green); color: #fff; border-color: var(--green); }
+.cng-item.current::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #fff; margin-right: 7px; vertical-align: 1px; }
+@media (max-width: 620px) {
+  .policy-summary + .cng { margin-bottom: 32px; }
+  .cng-title { font-size: .78rem; margin-bottom: 14px; }
+  .cng-grid { gap: 8px; }
+  .cng-item { font-size: .8rem; padding: 8px 13px; }
+}
