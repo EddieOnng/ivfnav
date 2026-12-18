@@ -111,6 +111,17 @@
     return items.find(x => x.id === m[1]) || null;
   }
 
+  /* Country policy detail pages carry dynamic titles from the country data. */
+  function findPolicyCountry(lang, path) {
+    const m = String(path).match(/^\/policy\/([a-z0-9-]+)$/);
+    if (!m || typeof PolicyView === 'undefined' || !PolicyView.buildModel) return null;
+    const c = t(lang);
+    if (!c.policy) return null;
+    const item = PolicyView.buildModel(c.policy).find(x => x.slug === m[1]);
+    return item || null;
+  }
+  const POLICY_LABEL = { zh: '辅助生殖与代孕法规', en: 'Assisted Reproduction & Surrogacy Law', es: 'Ley de reproducción asistida y gestación subrogada' };
+
   const PROFILE_LABEL = { zh: '机构资质档案', en: 'Credential profile', es: 'Perfil de credenciales' };
   const LANG_TAG = { zh: 'zh-CN', en: 'en', es: 'es' };
   const OG_LOCALE = { zh: 'zh_CN', en: 'en_US', es: 'es_ES' };
@@ -121,6 +132,8 @@
     if (cl) return cl.name + ' — ' + cl.city + ' · ' + cl.country + ' | IVFNAV';
     const art = findArticle(lang, path);
     if (art) return art.title + ' | IVFNAV';
+    const pc = findPolicyCountry(lang, path);
+    if (pc) return pc.name + ' · ' + (POLICY_LABEL[lang] || POLICY_LABEL.en) + '（2026）| IVFNAV';
     return (TITLES[lang] || TITLES.zh)[path] || (TITLES[lang] || TITLES.zh)['/'];
   };
   const description = (lang, path) => {
@@ -130,6 +143,8 @@
     if (cl) return (cl.desc || '').slice(0, 160);
     const art = findArticle(lang, path);
     if (art) return art.summary || '';
+    const pc = findPolicyCountry(lang, path);
+    if (pc) return (pc.summary || '').slice(0, 160);
     return (DESCRIPTIONS[lang] || DESCRIPTIONS.zh)[path] || (DESCRIPTIONS[lang] || DESCRIPTIONS.zh)['/'];
   };
 
@@ -220,6 +235,31 @@
             'address': { '@type': 'PostalAddress', 'addressLocality': x.city, 'addressCountry': x.country }
           }
         }))
+      });
+    }
+
+    /* ---- Country policy detail pages ---- */
+    const pc = findPolicyCountry(lang, path);
+    if (pc) {
+      page.additionalType = 'Article';
+      page.about = { '@id': cUrl + '#country-law' };
+      page.dateModified = '2026-12-18';
+      graph.push({
+        '@type': 'Article', '@id': cUrl + '#country-law',
+        'headline': pc.name + ' · ' + (POLICY_LABEL[lang] || POLICY_LABEL.en),
+        'description': pc.summary,
+        'inLanguage': LANG_TAG[lang] || 'zh-CN',
+        'mainEntityOfPage': { '@id': cUrl + '#webpage' },
+        'isPartOf': { '@id': ORIGIN + '/#website' },
+        'publisher': { '@id': orgId }
+      });
+      const policyUrl = abs(lang, '/policy');
+      graph.push({
+        '@type': 'BreadcrumbList', '@id': cUrl + '#breadcrumb',
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': t(lang).policy ? t(lang).policy.title : 'Policy', 'item': policyUrl },
+          { '@type': 'ListItem', 'position': 2, 'name': pc.name, 'item': cUrl }
+        ]
       });
     }
 

@@ -565,7 +565,7 @@ p { color: var(--muted); }
 .policy-toc-link:hover { background: var(--cream); color: var(--ink); }
 .policy-toc-link.active { background: var(--green); color: #fff; }
 /* 锚点跳转留出 header(79)+目录(54) 空间，避免标题被遮挡 */
-#policy-overview, .policy-focus, #policy-groups, .policy-group, #policy-ivf { scroll-margin-top: 150px; }
+#policy-overview, .policy-focus, #policy-groups, .policy-group, #policy-ivf, #country-list, #cd-focus { scroll-margin-top: 150px; }
 @media (max-width: 760px) {
   .policy-toc-inner { width: calc(100% - 32px); gap: 10px; min-height: 48px; }
   .policy-toc-label { display: none; }
@@ -730,57 +730,63 @@ p { color: var(--muted); }
 .clinic-policy-hint.clinic-policy-risk { border-left-color: #b4453d; background: #f9ecea; }
 .clinic-policy-hint a { color: inherit; text-decoration: underline; }
 
-/* ---- Policy page: country-first structure ---- */
-.policy-group-hint { font-size: .84rem; color: var(--muted); margin: -34px 0 40px; line-height: 1.7; }
-.pg-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 2px solid var(--ink); }
-.pg-tone { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; margin-top: 8px; background: var(--sage); box-shadow: 0 0 0 4px var(--sage-light); }
-.pg-tone.pg-tone-warn { background: var(--gold); box-shadow: 0 0 0 4px #f3ead2; }
-.pg-tone.pg-tone-risk { background: #b4453d; box-shadow: 0 0 0 4px #f3dedb; }
-.pg-tone.pg-tone-info { background: #5b7a94; box-shadow: 0 0 0 4px #dde6ee; }
-.pg-tone.pg-tone-open { background: var(--sage); }
-.pg-head h2 { font-size: 1.45rem; color: var(--ink); margin: 0 0 5px; display: flex; align-items: center; gap: 10px; line-height: 1.3; }
-.pg-head p { font-size: .86rem; color: var(--muted); margin: 0; line-height: 1.7; }
-.pg-count { display: inline-block; font-family: var(--serif); font-size: .82rem; font-weight: 600; color: var(--muted); background: var(--cream); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; line-height: 1.5; }
+/* ---- Policy page: country-list home ---- */
+.cc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cc-card { display: flex; flex-direction: column; min-width: 0; padding: 20px 22px 18px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--sage); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); scroll-margin-top: 150px; transition: transform .2s, box-shadow .2s; }
+.cc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.cc-card.cc-warn { border-top-color: var(--gold); }
+.cc-card.cc-risk { border-top-color: #b4453d; }
+.cc-card.cc-info { border-top-color: #5b7a94; }
+.cc-card.cc-open { border-top-color: var(--sage); }
+.cc-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.cc-head h2 { font-size: 1.22rem; color: var(--ink); margin: 0; line-height: 1.3; }
+.cc-head h2 a { color: inherit; text-decoration: none; }
+.cc-head h2 a:hover { color: var(--green); }
+.cc-group { font-size: .7rem; font-weight: 600; color: var(--muted); background: var(--cream); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.cc-lines { display: grid; gap: 12px; flex: 1 1 auto; }
+.cc-line { display: flex; flex-direction: column; gap: 5px; }
+.cc-line-tag { display: inline-block; align-self: flex-start; font-size: .68rem; font-weight: 700; color: var(--muted); background: var(--cream); border-radius: 6px; padding: 3px 8px; }
+.cc-line-tag.cc-line-dated { color: #fff; background: var(--green); }
+.cc-line-text { font-size: .82rem; line-height: 1.6; color: var(--text); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cc-more { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); width: 100%; font-size: .84rem; font-weight: 700; color: var(--green); text-decoration: none; }
+.cc-more:hover { color: var(--ink); }
+.cc-more .ico { width: 15px; height: 15px; flex: none; }
+.cc-more .ico svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 980px) { .cc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .cc-grid { grid-template-columns: 1fr; gap: 14px; } .cc-head h2 { font-size: 1.12rem; } }
 
-.pc-list { display: grid; gap: 10px; }
-.pc-item { border: 1px solid var(--line); border-left: 3px solid var(--sage); border-radius: var(--radius-sm); background: #fff; overflow: hidden; transition: box-shadow .2s, border-color .2s; }
-.pc-item.pc-warn { border-left-color: var(--gold); }
-.pc-item.pc-risk { border-left-color: #b4453d; }
-.pc-item.pc-info { border-left-color: #5b7a94; }
-.pc-item.pc-open { border-left-color: var(--sage); }
-.pc-item[open] { box-shadow: var(--shadow-sm); }
-.pc-sum { display: block; position: relative; cursor: pointer; list-style: none; padding: 15px 52px 15px 20px; }
-.pc-sum::-webkit-details-marker { display: none; }
-.pc-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
-.pc-country { font-size: 1.06rem; color: var(--ink); font-weight: 700; }
-.pc-head .pt-badge { font-size: .7rem; padding: 4px 9px; }
-.pc-more { font-size: .68rem; font-weight: 700; color: var(--green); background: var(--sage-light); border-radius: 999px; padding: 4px 9px; }
-.pc-brief { display: block; font-size: .84rem; line-height: 1.65; color: var(--text); margin: 0; }
-.pc-caret { position: absolute; top: 50%; right: 20px; width: 10px; height: 10px; margin-top: -3px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; }
-.pc-item[open] .pc-caret { transform: rotate(225deg); margin-top: -7px; }
-.pc-detail { padding: 2px 20px 22px; border-top: 1px dashed var(--line); }
-.pc-latest { position: relative; margin: 18px 0 4px; padding: 14px 18px; background: var(--cream); border-radius: var(--radius-sm); }
-.pc-latest-tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; color: var(--green); margin-right: 10px; }
-.pc-date { font-size: .76rem; font-weight: 700; color: var(--muted); }
-.pc-latest p { font-size: .86rem; line-height: 1.75; color: var(--text); margin: 8px 0 0; }
-.pc-focus { margin-top: 22px; padding-top: 6px; }
-.pc-focus .pf-head { margin-bottom: 14px; }
-.pc-focus .pf-badge { margin-bottom: 10px; }
-.pc-focus .pf-title { font-size: 1.12rem; line-height: 1.4; color: var(--ink); margin: 0; }
-.pc-focus .pf-lead { font-size: .86rem; line-height: 1.8; margin-bottom: 18px; }
-.pc-focus .pf-body { padding: 22px 24px; gap: 18px; }
-.pc-focus .pf-sec h4 { font-size: .96rem; color: var(--ink); margin-bottom: 7px; line-height: 1.5; }
-.pc-focus .pf-sec p { font-size: .84rem; }
-.pc-focus .pf-sources { margin-top: 20px; padding: 18px 20px; }
-.pc-focus .pf-sources strong { font-size: .86rem; color: var(--ink); display: block; margin-bottom: 10px; }
-@media (max-width: 600px) {
-  .pg-head h2 { font-size: 1.25rem; }
-  .pc-sum { padding: 14px 42px 14px 14px; }
-  .pc-caret { right: 14px; }
-  .pc-country { font-size: .98rem; }
-  .pc-brief { font-size: .8rem; }
-  .pc-detail { padding: 2px 14px 18px; }
-  .pc-focus .pf-body { padding: 18px 16px; }
+/* ---- Policy page: country detail timeline ---- */
+.cd-hero .eyebrow { color: var(--gold); }
+.cd-summary { font-size: .96rem; line-height: 1.85; color: var(--text); background: var(--cream); border-left: 3px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 18px 22px; margin: 0 0 42px; }
+.cd-section-head { margin-bottom: 30px; }
+.cd-section-head h2 { font-size: 1.5rem; color: var(--ink); margin: 0 0 7px; }
+.cd-section-head p { font-size: .86rem; color: var(--muted); margin: 0; line-height: 1.7; }
+.cd-timeline { list-style: none; margin: 0; padding: 0 0 0 4px; }
+.cd-item { position: relative; display: grid; grid-template-columns: 130px 22px 1fr; gap: 0; padding: 0 0 26px 0; }
+.cd-item::before { content: ''; position: absolute; left: 140px; top: 18px; bottom: -2px; width: 2px; background: var(--line); }
+.cd-item:last-child::before { display: none; }
+.cd-when { display: flex; flex-direction: column; gap: 6px; padding-top: 2px; text-align: right; padding-right: 14px; }
+.cd-date { font-size: .82rem; font-weight: 700; color: var(--ink); font-family: var(--serif); }
+.cd-label { font-size: .7rem; font-weight: 600; color: var(--muted); }
+.cd-dot { position: relative; z-index: 1; width: 14px; height: 14px; margin: 5px auto 0; border-radius: 50%; background: var(--sage); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--sage); }
+.cd-update .cd-dot { background: var(--green); box-shadow: 0 0 0 2px var(--green); }
+.cd-tone-warn .cd-dot { background: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.cd-tone-risk .cd-dot { background: #b4453d; box-shadow: 0 0 0 2px #b4453d; }
+.cd-tone-info .cd-dot { background: #5b7a94; box-shadow: 0 0 0 2px #5b7a94; }
+.cd-body { padding: 0 0 0 10px; }
+.cd-body p { font-size: .9rem; line-height: 1.85; color: var(--text); margin: 0; }
+.cd-ivf .cd-body { background: var(--cream); border-radius: var(--radius-sm); padding: 14px 16px; }
+.cd-back { display: inline-block; font-size: .88rem; font-weight: 700; color: var(--green); text-decoration: none; }
+.cd-back:hover { color: var(--ink); }
+@media (max-width: 620px) {
+  .cd-item { grid-template-columns: 78px 20px 1fr; padding-bottom: 22px; }
+  .cd-item::before { left: 87px; }
+  .cd-when { padding-right: 8px; }
+  .cd-date { font-size: .72rem; }
+  .cd-label { font-size: .62rem; }
+  .cd-body { padding-left: 6px; }
+  .cd-body p { font-size: .84rem; }
+  .cd-summary { font-size: .88rem; padding: 14px 16px; margin-bottom: 32px; }
 }
 
 /* ---- Policy page: Russia legal focus (legacy standalone sections) ---- */

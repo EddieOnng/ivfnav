@@ -766,10 +766,21 @@
   }
 
   function policy() {
+    if (window.PolicyView && typeof window.PolicyView.list === 'function') {
+      return window.PolicyView.list(state.lang, CONTENT);
+    }
     if (window.PolicyView && typeof window.PolicyView.html === 'function') {
       return window.PolicyView.html(state.lang, CONTENT);
     }
     return '<section class="section"><div class="container"><p>政策内容加载失败，请刷新页面。</p></div></section>';
+  }
+
+  function policyCountryPage(slug) {
+    if (window.PolicyView && typeof window.PolicyView.country === 'function') {
+      const html = window.PolicyView.country(state.lang, CONTENT, slug);
+      if (html) return html;
+    }
+    return notFound();
   }
 
   function knowledge() {
@@ -906,6 +917,10 @@
     const m = p.match(/^\/knowledge\/([a-z0-9-]+)$/);
     return m ? m[1] : null;
   };
+  const policyCountryRoute = (p) => {
+    const m = p.match(/^\/policy\/([a-z0-9-]+)$/);
+    return m ? m[1] : null;
+  };
 
   let policyTocObserver = null;
   function bindPolicyToc() {
@@ -945,7 +960,12 @@
     const cid = clinicRoute(state.path);
     const iid = cid ? null : instituteRoute(state.path);
     const kid = (cid || iid) ? null : knowledgeRoute(state.path);
-    const render = cid ? (() => clinicPage(cid)) : iid ? (() => institutePage(iid)) : kid ? (() => articlePage(kid)) : (ROUTES[state.path] || notFound);
+    const pid = (cid || iid || kid) ? null : policyCountryRoute(state.path);
+    const render = cid ? (() => clinicPage(cid))
+      : iid ? (() => institutePage(iid))
+      : kid ? (() => articlePage(kid))
+      : pid ? (() => policyCountryPage(pid))
+      : (ROUTES[state.path] || notFound);
     document.getElementById('app').innerHTML = render();
     renderShell();
     localizeLinks(document);
@@ -954,8 +974,12 @@
     bindCopyButtons();
     if (state.path === '/clinics') bindClinicFilters();
     if (state.path === '/knowledge') bindKnowledgeFilters();
-    if (state.path === '/policy') bindPolicyToc();
-    if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
+    if (state.path === '/policy' || pid) bindPolicyToc();
+    if (!keepScroll) {
+      const hash = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+      if (hash) { try { window.scrollTo({ top: Math.max(0, hash.getBoundingClientRect().top + window.pageYOffset - 145), behavior: 'auto' }); } catch (e) { window.scrollTo(0, hash.offsetTop); } }
+      else window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
+    }
   }
 
   /* Declared as a function (not a const) so it is hoisted: the language-restore block near the top of this

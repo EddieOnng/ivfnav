@@ -1,7 +1,9 @@
 /* ============================================================
-   IVFNAV — 政策页渲染（国家主体结构）
-   纯函数、无 DOM 依赖：SPA(app.js) 与静态预渲染脚本共用同一份模板，
-   保证动态页与预渲染页结构永远一致。
+   IVFNAV — 政策页渲染（国家列表 + 国家详情）
+   纯函数、无 DOM 依赖：SPA(app.js) 与静态预渲染脚本共用同一份模板。
+   - list(lang, CONTENT)             → 政策首页：26 国卡片，每国露 2 条最新政策
+   - country(lang, CONTENT, slug)    → 国家详情：该国所有 IVF 法规按时间倒序
+   数据全部来自 content.js 现有真实字段，不编造法律条文。
    ============================================================ */
 (function (global) {
   'use strict';
@@ -17,75 +19,100 @@
       <p class="lead">${esc(sub)}</p>
     </div></section>`;
 
-  /* 国家名归一化：去空白、括号、大小写，兼容「塞浦路斯（南部）」等差异 */
-  const norm = (name) => String(name || '').toLowerCase().replace(/\s+/g, '').replace(/[（）()]/g, '');
+  /* 稳定 slug：按 groups 展平顺序（三语一致）。URL 用英文 slug，跨语言共用。 */
+  const SLUGS = [
+    'united-states', 'mexico', 'ghana', 'armenia', 'russia', 'georgia', 'colombia',
+    'kyrgyzstan', 'kazakhstan', 'ukraine', 'thailand', 'cyprus-south', 'cyprus-north',
+    'greece', 'argentina', 'albania', 'kenya', 'south-africa', 'canada', 'denmark',
+    'new-zealand', 'ireland', 'taiwan-china', 'hong-kong-china', 'mainland-china', 'japan'
+  ];
 
-  /*  categoría 辅助：把 timeline / focus 按国家关联到 groups */
+  const norm = (name) => String(name || '').toLowerCase().replace(/\s+/g, '').replace(/[（）()·\/-]/g, '');
+
+  /* 把 timeline / policyFocus / ivfTable 按国家关联，展平成稳定顺序的模型 */
   function buildModel(p) {
     const tl = {};
     (p.timeline || []).forEach(t => { tl[norm(t.country)] = t; });
     const focuses = Array.isArray(p.policyFocus) ? p.policyFocus : (p.policyFocus ? [p.policyFocus] : []);
-    return (p.groups || []).map((g, gi) => ({
-      group: g,
-      index: gi,
-      countries: (g.countries || []).map(c => {
-        const t = tl[norm(c.name)] || {};
-        const focus = focuses.find(f => String(f.badge || '').includes(c.name)) || null;
-        return { country: c, timeline: t, focus };
-      })
+    const ivfRows = {};
+    ((p.ivfTable && p.ivfTable.rows) || []).forEach(r => { ivfRows[norm(r[0])] = r; });
+    const flat = [];
+    (p.groups || []).forEach((g) => (g.countries || []).forEach((c) => {
+      const key = norm(c.name);
+      flat.push({
+        slug: SLUGS[flat.length] || ('country-' + flat.length),
+        name: c.name,
+        summary: c.summary,
+        tone: g.tone || '',
+        groupName: g.name,
+        timeline: tl[key] || null,
+        focus: focuses.find(f => String(f.badge || '').includes(c.name)) || null,
+        ivfRow: ivfRows[key] || ivfRows[norm(String(c.name).replace(/（.*?）/g, ''))] || null
+      });
     }));
+    return flat;
   }
 
-  function focusBlock(focus, lang, p) {
-    if (!focus) return '';
-    const sections = (focus.sections || []).map(sec => `
-      <section class="pf-sec"><h4>${esc(sec.h)}</h4><p>${esc(sec.p)}</p></section>`).join('');
-    const sources = (focus.sources || []).map(src => `<li>${esc(src)}</li>`).join('');
-    return `
-      <div class="pc-focus">
-        <div class="pf-head"><span class="pf-badge">${esc(focus.badge)}</span><h4 class="pf-title">${esc(focus.title)}</h4></div>
-        <p class="pf-lead">${esc(focus.lead)}</p>
-        <div class="pf-body">${sections}</div>
-        <div class="pf-sources"><strong>${esc(focus.sourcesTitle)}</strong><ul>${sources}</ul></div>
-        ${focus.note ? `<p class="pf-note">${esc(focus.note)}</p>` : ''}
-        ${focus.readMore ? `<div class="pf-readmore"><a href="${esc(focus.readMore.href)}" data-link class="btn btn-outline">${esc(focus.readMore.text)}</a></div>` : ''}
-      </div>`;
+  /* 日期排序键：YYYY-MM / YYYY / current。current 视为最旧（现行长期状态置底）。 */
+  function dateRank(d) {
+    if (!d || d === 'current') return -1;
+    const m = String(d).match(/((?:19|20)\d{2})(?:-(\d{1,2}))?/);
+    if (!m) return -1;
+    return parseInt(m[1], 10) * 12 + parseInt(m[2] || '12', 10);
   }
 
-  function countryCard(item, lang, p) {
-    const { country, timeline, focus } = item;
-    const label = p.stageLabels[timeline.stage] || timeline.stage || '';
-    const date = timeline.date === 'current' || !timeline.date ? p.currentLabel : timeline.date;
-    const tone = timeline.tone || '';
-    const latest = timeline.text ? `
-      <div class="pc-latest"><span class="pc-latest-tag">${esc(L(lang, '最新动态', 'Latest update', 'Última actualización'))}</span><span class="pc-date">${esc(date)}</span><p>${esc(timeline.text)}</p></div>` : '';
-    return `<details class="pc-item pc-${esc(tone)}${focus ? ' has-focus' : ''}">
-      <summary class="pc-sum">
-        <span class="pc-head"><strong class="pc-country">${esc(country.name)}</strong>${label ? `<span class="pt-badge pt-badge-${esc(timeline.stage || 'stable')}">${esc(label)}</span>` : ''}${focus ? `<span class="pc-more">${esc(L(lang, '法规专题', 'Legal focus', 'Enfoque legal'))}</span>` : ''}</span>
-        <span class="pc-brief">${esc(country.summary)}</span>
-        <span class="pc-caret" aria-hidden="true"></span>
-      </summary>
-      <div class="pc-detail">
-        ${latest}
-        ${focusBlock(focus, lang, p)}
-      </div>
-    </details>`;
+  /* 组装某国的法规事件（全部来自真实字段），按时间倒序 */
+  function regulationsFor(item, p, lang) {
+    const evts = [];
+    if (item.timeline) {
+      evts.push({
+        kind: 'update',
+        date: item.timeline.date,
+        label: (p.stageLabels && p.stageLabels[item.timeline.stage]) || item.timeline.stage || '',
+        text: item.timeline.text,
+        tone: item.timeline.tone || item.tone
+      });
+    }
+    if (item.summary) {
+      evts.push({ kind: 'framework', date: 'current', label: p.currentLabel || L(lang, '现行', 'Current', 'Vigente'), text: item.summary, tone: item.tone });
+    }
+    if (item.ivfRow) {
+      const r = item.ivfRow;
+      const text = [
+        r[1] ? L(lang, '婚姻条件：', 'Marriage: ', 'Matrimonio: ') + r[1] : '',
+        r[2] ? L(lang, '配子捐赠：', 'Gamete donation: ', 'Donación de gametos: ') + r[2] : '',
+        r[3] ? L(lang, '监管机构：', 'Regulator: ', 'Autoridad: ') + r[3] : ''
+      ].filter(Boolean).join('　');
+      evts.push({ kind: 'ivf', date: 'current', label: L(lang, 'IVF 准入', 'IVF access', 'Acceso FIV'), text, tone: 'info' });
+    }
+    evts.sort((a, b) => dateRank(b.date) - dateRank(a.date));
+    return evts;
   }
 
-  function html(lang, CONTENT) {
+  /* ---------------- 政策首页：国家列表 ---------------- */
+  function list(lang, CONTENT) {
     const p = (CONTENT[lang] || CONTENT.zh).policy;
     const model = buildModel(p);
-    const total = (p.groups || []).reduce((n, g) => n + (g.countries || []).length, 0);
-    const tocItems = [
-      ...model.map(m => ({ id: 'policy-group-' + m.index, label: m.group.name })),
-      ...(p.ivfTable ? [{ id: 'policy-ivf', label: L(lang, 'IVF 速查表', 'IVF quick guide', 'Guía rápida de FIV') }] : [])
+    const links = [
+      { href: lang === 'zh' ? '/policy' : '/' + lang + '/policy', label: L(lang, '国家列表', 'By country', 'Por país') },
+      ...(p.ivfTable ? [{ href: '#policy-ivf', label: L(lang, 'IVF 速查表', 'IVF quick guide', 'Guía rápida de FIV') }] : [])
     ];
-    const groupsHtml = model.map(m => {
-      const g = m.group;
-      return `<section class="section policy-group" id="policy-group-${m.index}"><div class="container">
-        <div class="pg-head"><span class="pg-tone pg-tone-${esc(g.tone || '')}"></span><div><h2>${esc(g.name)}<span class="pg-count">${m.countries.length}</span></h2><p>${esc(g.desc || '')}</p></div></div>
-        <div class="pc-list">${m.countries.map(c => countryCard(c, lang, p)).join('')}</div>
-      </div></section>`;
+    const base = lang === 'zh' ? '' : '/' + lang;
+
+    const cards = model.map(item => {
+      const regs = regulationsFor(item, p, lang);
+      const top2 = regs.slice(0, 2);
+      const href = base + '/policy/' + item.slug;
+      return `<article class="cc-card cc-${esc(item.tone)}" id="${esc(item.slug)}">
+        <div class="cc-head">
+          <h2><a href="${esc(href)}" data-link>${esc(item.name)}</a></h2>
+          <span class="cc-group">${esc(item.groupName)}</span>
+        </div>
+        <div class="cc-lines">
+          ${top2.map(e => `<div class="cc-line"><span class="cc-line-tag${e.date !== 'current' ? ' cc-line-dated' : ''}">${esc((e.date && e.date !== 'current') ? e.date : e.label)}</span><span class="cc-line-text">${esc(e.text)}</span></div>`).join('')}
+        </div>
+        <a href="${esc(href)}" data-link class="cc-more">${esc(L(lang, '查看全部法规', 'View all regulations', 'Ver todas las normativas'))} ${ARROW}</a>
+      </article>`;
     }).join('');
 
     const ivfHtml = p.ivfTable ? `
@@ -100,24 +127,97 @@
 
     return `
       ${pageHero(p.eyebrow, p.title, p.subtitle)}
-      <nav class="policy-toc" aria-label="${esc(L(lang, '本页目录', 'On this page', 'En esta página'))}"><div class="policy-toc-inner">
-        <span class="policy-toc-label">${esc(L(lang, '本页导航', 'On this page', 'En esta página'))}</span>
-        <div class="policy-toc-links">${tocItems.map((it, i) => `<a href="#${it.id}" class="policy-toc-link${i === 0 ? ' active' : ''}">${esc(it.label)}</a>`).join('')}</div>
-      </div></nav>
+      ${tocBar(lang, links, 0)}
       <section class="section-sm section-cream"><div class="container-narrow"><p class="policy-note">${esc(p.note)}</p></div></section>
-      <section class="section-sm" id="policy-groups"><div class="container">
-        <div class="policy-summary"><span class="policy-summary-num">${total}</span><span>${esc(p.countLabel)}</span><span class="policy-summary-sep">·</span><span>${esc(p.groups.length)}</span><span>${esc(L(lang, '类政策状态', 'policy categories', 'categorías de estado'))}</span></div>
-        <p class="policy-group-hint">${esc(L(lang, '按政策状态浏览各国；点击国家查看法规最新动态与深度解读。', 'Browse countries by policy status; open a country for its latest legal update and in-depth review.', 'Explora los países por estado de política; abre uno para ver su actualización legal y análisis detallado.'))}</p>
+      <section class="section" id="country-list"><div class="container">
+        <div class="policy-summary"><span class="policy-summary-num">${model.length}</span><span>${esc(p.countLabel)}</span><span class="policy-summary-sep">·</span><span>${esc(L(lang, '点击国家查看全部法规', 'Open a country for all its regulations', 'Abre un país para ver todas sus normativas'))}</span></div>
+        <div class="cc-grid">${cards}</div>
       </div></section>
-      ${groupsHtml}
       ${ivfHtml}
-      <section class="section-sm"><div class="container">
-        <div class="cta-banner">
-          <div><h2>${esc(L(lang, '需要一对一咨询？', 'Need one-on-one advice?', '¿Necesitas asesoramiento personal?'))}</h2><p>${esc(L(lang, '顾问可协助解读各国政策与就诊路径。', 'An advisor can explain each country’s rules and treatment path.', 'Un asesor puede explicarte las normas y el camino de tratamiento de cada país.'))}</p></div>
-          <div class="buttons"><a href="${lang === 'zh' ? '/contact' : '/' + lang + '/contact'}" data-link class="btn btn-primary">${esc(L(lang, '免费咨询顾问', 'Ask an advisor', 'Consultar a un asesor'))} ${ARROW}</a></div>
-        </div>
-      </div></section>`;
+      ${ctaBanner(lang)}`;
   }
 
-  global.PolicyView = { html, buildModel };
+  function tocBar(lang, links, activeIdx) {
+    return `<nav class="policy-toc" aria-label="${esc(L(lang, '本页目录', 'On this page', 'En esta página'))}"><div class="policy-toc-inner">
+      <span class="policy-toc-label">${esc(L(lang, '本页导航', 'On this page', 'En esta página'))}</span>
+      <div class="policy-toc-links">${links.map((it, i) => `<a href="${esc(it.href)}" data-link class="policy-toc-link${i === activeIdx ? ' active' : ''}">${esc(it.label)}</a>`).join('')}</div>
+    </div></nav>`;
+  }
+
+  function ctaBanner(lang) {
+    return `<section class="section-sm"><div class="container">
+      <div class="cta-banner">
+        <div><h2>${esc(L(lang, '需要一对一咨询？', 'Need one-on-one advice?', '¿Necesitas asesoramiento personal?'))}</h2><p>${esc(L(lang, '顾问可协助解读各国政策与就诊路径。', 'An advisor can explain each country’s rules and treatment path.', 'Un asesor puede explicarte las normas y el camino de tratamiento de cada país.'))}</p></div>
+        <div class="buttons"><a href="${lang === 'zh' ? '/contact' : '/' + lang + '/contact'}" data-link class="btn btn-primary">${esc(L(lang, '免费咨询顾问', 'Ask an advisor', 'Consultar a un asesor'))} ${ARROW}</a></div>
+      </div>
+    </div></section>`;
+  }
+
+  /* ---------------- 国家详情页：所有法规按时间倒序 ---------------- */
+  function country(lang, CONTENT, slug) {
+    const p = (CONTENT[lang] || CONTENT.zh).policy;
+    const model = buildModel(p);
+    const idx = model.findIndex(x => x.slug === slug);
+    if (idx < 0) return null;
+    const item = model[idx];
+    const regs = regulationsFor(item, p, lang);
+    const base = lang === 'zh' ? '' : '/' + lang;
+    const back = base + '/policy';
+
+    const links = [
+      { href: back, label: '← ' + L(lang, '返回国家列表', 'All countries', 'Todos los países') },
+      { href: back + '#' + model[Math.max(0, idx - 1)].slug, label: L(lang, '上一国', 'Previous', 'Anterior') },
+      { href: back + '#' + model[Math.min(model.length - 1, idx + 1)].slug, label: L(lang, '下一国', 'Next', 'Siguiente') },
+      ...(item.focus ? [{ href: '#cd-focus', label: L(lang, '专题解读', 'In-depth', 'Análisis') }] : [])
+    ];
+
+    const timelineHtml = regs.map((e) => `
+      <li class="cd-item cd-${esc(e.kind)} cd-tone-${esc(e.tone)}">
+        <div class="cd-when">
+          <span class="cd-date">${esc((e.date && e.date !== 'current') ? e.date : (p.currentLabel || L(lang, '现行', 'Current', 'Vigente')))}</span>
+          <span class="cd-label">${esc(e.label)}</span>
+        </div>
+        <div class="cd-dot" aria-hidden="true"></div>
+        <div class="cd-body"><p>${esc(e.text)}</p></div>
+      </li>`).join('');
+
+    let focusHtml = '';
+    if (item.focus) {
+      const f = item.focus;
+      const sections = (f.sections || []).map(sec => `<section class="pf-sec"><h3>${esc(sec.h)}</h3><p>${esc(sec.p)}</p></section>`).join('');
+      const sources = (f.sources || []).map(src => `<li>${esc(src)}</li>`).join('');
+      focusHtml = `
+        <section class="section" id="cd-focus"><div class="container-narrow">
+          <div class="pf-head"><span class="pf-badge">${esc(f.badge)}</span><h2>${esc(f.title)}</h2><p class="pf-lead">${esc(f.lead)}</p></div>
+          <div class="pf-body">${sections}</div>
+          <div class="pf-sources"><h3>${esc(f.sourcesTitle)}</h3><ul>${sources}</ul></div>
+          ${f.note ? `<p class="pf-note">${esc(f.note)}</p>` : ''}
+          ${f.readMore ? `<div class="pf-readmore"><a href="${esc(f.readMore.href)}" data-link class="btn btn-outline">${esc(f.readMore.text)}</a></div>` : ''}
+        </div></section>`;
+    }
+
+    const lastUpdate = item.timeline && item.timeline.date && item.timeline.date !== 'current'
+      ? '　·　' + esc(L(lang, '最近更新', 'Last update', 'Última actualización')) + ' ' + esc(item.timeline.date) : '';
+
+    return `
+      <section class="page-hero cd-hero"><div class="container">
+        <span class="eyebrow">${esc(L(lang, '国家法规详情', 'Country law detail', 'Detalle legal por país'))}</span>
+        <h1>${esc(item.name)} · ${esc(L(lang, '辅助生殖与代孕法规', 'Assisted reproduction & surrogacy law', 'Ley de reproducción asistida y gestación subrogada'))}</h1>
+        <p class="lead">${esc(item.groupName)}${lastUpdate}</p>
+      </div></section>
+      ${tocBar(lang, links, -1)}
+      <section class="section"><div class="container-narrow">
+        <p class="cd-summary">${esc(item.summary)}</p>
+        <div class="cd-section-head"><h2>${esc(L(lang, '法规与政策时间线', 'Regulations & policy timeline', 'Cronología de normativas y políticas'))}</h2><p>${esc(L(lang, '按时间倒序排列，最新动态在前；「现行」为长期有效的法规框架与准入规则。', 'Newest first; “Current” entries are long-standing frameworks and access rules.', 'Más reciente primero; «Vigente» son marcos y reglas de acceso de larga vigencia.'))}</p></div>
+        <ol class="cd-timeline">${timelineHtml}</ol>
+      </div></section>
+      ${focusHtml}
+      <section class="section-sm"><div class="container-narrow"><a href="${esc(back)}" data-link class="cd-back">← ${esc(L(lang, '返回国家列表', 'Back to all countries', 'Volver a todos los países'))}</a></div></section>
+      ${ctaBanner(lang)}`;
+  }
+
+  /* 兼容旧调用 */
+  const html = (lang, CONTENT) => list(lang, CONTENT);
+
+  global.PolicyView = { list, country, html, buildModel, regulationsFor, SLUGS };
 })(typeof window !== 'undefined' ? window : globalThis);
