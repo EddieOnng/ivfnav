@@ -576,6 +576,7 @@ p { color: var(--muted); }
 .policy-summary { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; padding:20px 26px; background:var(--ink); color:#fff; border-radius:var(--radius); margin-bottom:52px; font-size:.9rem; }
 .policy-summary-num { font-family:var(--serif); font-size:2.2rem; color:var(--gold); line-height:1; }
 .policy-summary-sep { color:rgba(255,255,255,.35); margin:0 6px; }
+.page-hero .hero-note { margin-top:22px; font-size:.8rem; color:var(--muted); line-height:1.85; max-width:720px; padding-top:16px; border-top:1px solid var(--line); }
 .policy-group { margin-bottom:56px; }
 /* ---- Policy page: compact timeline with status badges ---- */
 .pt-head { margin-bottom: 22px; }

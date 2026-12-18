@@ -12,12 +12,13 @@
   const L = (lang, zh, en, es) => lang === 'zh' ? zh : lang === 'es' ? es : en;
   const ARROW = '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
 
-  const pageHero = (eyebrow, title, sub) => `
-    <section class="page-hero"><div class="container">
-      <span class="eyebrow">${esc(eyebrow)}</span>
-      <h1>${esc(title)}</h1>
-      <p class="lead">${esc(sub)}</p>
-    </div></section>`;
+  const pageHero = (eyebrow, title, sub, note) => `
+      <section class="page-hero"><div class="container">
+        <span class="eyebrow">${esc(eyebrow)}</span>
+        <h1>${esc(title)}</h1>
+        <p class="lead">${esc(sub)}</p>
+        ${note ? `<p class="hero-note">${esc(note)}</p>` : ''}
+      </div></section>`;
 
   /* 稳定 slug：按 groups 展平顺序（三语一致）。URL 用英文 slug，跨语言共用。 */
   const SLUGS = [
@@ -93,10 +94,6 @@
   function list(lang, CONTENT) {
     const p = (CONTENT[lang] || CONTENT.zh).policy;
     const model = buildModel(p);
-    const links = [
-      { href: lang === 'zh' ? '/policy' : '/' + lang + '/policy', label: L(lang, '国家列表', 'By country', 'Por país') },
-      ...(p.ivfTable ? [{ href: '#policy-ivf', label: L(lang, 'IVF 速查表', 'IVF quick guide', 'Guía rápida de FIV') }] : [])
-    ];
     const base = lang === 'zh' ? '' : '/' + lang;
 
     const cards = model.map(item => {
@@ -126,9 +123,7 @@
       </div></section>` : '';
 
     return `
-      ${pageHero(p.eyebrow, p.title, p.subtitle)}
-      ${tocBar(lang, links, 0)}
-      <section class="section-sm section-cream"><div class="container-narrow"><p class="policy-note">${esc(p.note)}</p></div></section>
+      ${pageHero(p.eyebrow, p.title, p.subtitle, p.note)}
       <section class="section" id="country-list"><div class="container">
         <div class="policy-summary"><span class="policy-summary-num">${model.length}</span><span>${esc(p.countLabel)}</span><span class="policy-summary-sep">·</span><span>${esc(L(lang, '点击国家查看全部法规', 'Open a country for all its regulations', 'Abre un país para ver todas sus normativas'))}</span></div>
         <div class="cc-grid">${cards}</div>
