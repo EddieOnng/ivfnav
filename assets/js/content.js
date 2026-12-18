@@ -271,7 +271,8 @@ const CONTENT = {
           name: '收紧或关停中', tone: 'warn', clinicHint: true,
           desc: '已出台禁令、草案或收紧措施，后续过渡期与实施细则仍不确定。',
           countries: [
-            { name: '格鲁吉亚', summary: '2026 年 11 月宣布全面禁止决定，草案尚未提交，后续推进与过渡期安排均不确定。' },
+            { name: '俄罗斯', summary: '2022 年 12 月第 538-FZ 号法律生效：禁止外国公民与无国籍人士在俄使用代孕，代母须为俄籍且满 35 岁，所生子女出生即获俄籍；2023 年第 882 号决议进一步规范基因母亲 / 父亲认定程序。外国人仅在俄公民与其登记结婚的特定情形下可适用例外。' },
+            { name: '格鲁吉亚', summary: '2026 年 12 月 10 日议会以 84 票赞成、0 票反对三读通过全面禁止代孕法案（商业与利他代孕、本国人与外国人同等适用），待总统签署后生效；组织代孕可处 3 至 8 年监禁，代母本人不担刑责，常规 IVF 保留。已公证协议可在 2027 年 6 月 1 日前实施胚胎移植，相关儿童可在 2028 年 4 月 1 日前按原规则登记。' },
             { name: '哥伦比亚', summary: '2026 年 11 月通过全面禁止一审，仍需经过后续三轮辩论与合宪审查。' },
             { name: '吉尔吉斯斯坦', summary: '2026 年 8 月议会已提交禁止外国人前来代孕的法案，处于关停前夜。' },
             { name: '哈萨克斯坦', summary: '2026 年 7 月签署相关法案，已正式关停，目前仅限本国已婚公民。' },
@@ -313,6 +314,45 @@ const CONTENT = {
           ]
         }
       ],
+      policyFocus: [{
+        badge: '俄罗斯法规专题',
+        title: '俄罗斯代孕法规综述（2022–2023 年）',
+        lead: '以下依据俄罗斯联邦公开法律文本与官方解读整理，聚焦 2022 年底起对境外人士使用代孕的限制性改革，供跨境咨询前了解法律边界。内容以俄方最新官方公布为准，不构成法律意见。',
+        sections: [
+          { h: '一、核心禁令：第 538-FZ 号联邦法律', p: '2022 年 12 月 19 日，俄罗斯总统签署第 538-FZ 号联邦法律《关于修改俄罗斯联邦若干立法法案》，自公布之日起生效，同年 12 月 22 日刊载于《俄罗斯报》。该法由国家杜马于 12 月 8 日通过、联邦委员会 12 月 14 日批准，集中修订了《家庭法典》《民事身份行为法》《公民身份法》及《公民健康保护基本原则》四部法律。最受关注的改动是：禁止外国公民和无国籍人士在俄罗斯境内使用代孕；仅具有俄罗斯国籍的女性可担任代孕母亲；在俄境内经由代孕所生子女，自出生起即自动取得俄罗斯国籍。法律同时明确，以代孕形式使用辅助生殖技术的权利不适用于未婚男女。' },
+          { h: '二、例外情形与父母身份认定', p: '根据官方解读，若俄罗斯公民与外国公民或无国籍人士登记结婚，则上述代孕禁令不适用。但父母登记规则同步收紧：已书面同意将胚胎植入另一女性体内者，只有在代孕母亲同意的情况下方可被登记为子女父母，即便在出生登记册登记父母时也须取得该女性同意。若配偶一方死亡、夫妻一方或双方（或单身女性）的俄罗斯国籍依 2002 年第 62-FZ 号《公民身份法》规定的理由被终止，或取得俄籍的决定被撤销，仍须代母同意。若在出生登记时婚姻关系已解除或被宣告无效（配偶死亡除外），则须经代母同意并经法院判决方可登记为父母，且法院不得认定该婚姻系为订立代孕协议而非组建家庭——否则法院应承认因该婚姻权利受侵害的合法配偶为子女父母。上述解释由莫斯科州检察院相关高级检察官 G.B. Kasharina 编写。' },
+          { h: '三、配套细则：第 882 号政府决议', p: '2023 年 5 月 31 日，俄罗斯联邦政府通过第 882 号决议，批准《确定潜在父母为基因母亲和基因父亲、以及单身女性为基因母亲的规则》，自 2023 年 9 月 1 日起生效。规则要求确认用于受精的生殖细胞或胚胎与潜在父母的遗传关系，并对代孕母亲所生子女进行出生后的分子遗传检测。由具备资质的医疗机构出具证明，载明当事人身份、配子采集或胚胎移植的日期地点、医务人员及机构信息；检测须以代母及各方知情同意为前提。婴儿生物样本应在出生机构采集后直接送检，禁止交由代母、委托父母或单身女性。检测结果出具医学报告一式三份：一份交潜在父母或单身女性，一份留存检测机构，一份送交出生医疗机构。' },
+          { h: '四、过渡安排与实务提示', p: '538-FZ 设有过渡条款：在本法生效之日代孕母亲已依原协议怀孕的，新法关于婚姻与俄罗斯国籍的强制性条件不适用；出生即获俄籍的规定同样适用于生效时已怀孕或已依协议生育的情形。实务上请特别注意：自 2022 年底起，外国公民已基本无法在俄罗斯合法使用代孕；代母须为俄罗斯籍且年满 35 岁，潜在父母或单身女性亦须为俄罗斯公民，仅有俄公民与外籍人士登记结婚的特定情形可适用例外。第 882 号决议进一步以基因检测与医疗文件强化了亲子关系认定程序。' }
+        ],
+        sourcesTitle: '资料来源',
+        sources: [
+          '莫斯科州检察院法律解读（G.B. Kasharina）：https://epp.genproc.gov.ru/ru/proc_50/activity/legal-education/explain/e474156/',
+          '第 538-FZ 号联邦法律全文，《俄罗斯报》：https://rg.ru/documents/2022/12/22/document-federalnyj-zakon-538.html',
+          '俄罗斯联邦政府第 882 号决议，garant.ru：https://www.garant.ru/products/ipo/prime/doc/406872600/'
+        ],
+        note: '以上为对公开法律法规的整理与解读，各国政策处于动态调整中，具体适用以俄方主管部门最新官方公布及个案法律意见为准。'
+      },
+        {
+          badge: '格鲁吉亚法规专题',
+          title: '格鲁吉亚代孕法规综述（2026 年 12 月全面禁令）',
+          lead: '以下依据格鲁吉亚议会立法信息及当地影响力媒体整理，综述这个自 1997 年起以合法商业代孕闻名的目的地在 2026 年 11 至 12 月间迅速转向全面禁止的过程，供跨境咨询前了解法律边界。内容以格方最新官方公布为准，不构成法律意见。',
+          sections: [
+            { h: '一、立法进程：从「宽松中心」到「全面封禁」', p: '自 1997 年起，格鲁吉亚《卫生保健法》第 143 条允许符合条件的异性已婚夫妇通过妊娠型商业代孕生育。2022 年俄乌冲突后，大量国际代孕机构迁至第比利斯，市场急剧扩张；2023 年时任总理曾提出禁止外国人使用代孕的草案但未获通过。2026 年 11 月 22 日，执政党议会多数党领袖基尔茨哈利亚在与格鲁吉亚东正教牧首府磋商后宣布推动全面禁止；12 月 6 日一揽子草案提交议会主席团，12 月 9 日完成一读，12 月 10 日议会以 84 票赞成、0 票反对三读通过，待总统卡韦拉什维利签署后生效。' },
+            { h: '二、核心内容与刑事罚则', p: '此次修订涉及《卫生保健法》《刑法典》以及出入境、外国人和民事登记等法规。新法同时禁止商业代孕与利他代孕，且平等适用于本国公民与外国人。刑法典明确：组织、协助代孕、招募代孕母亲及实施代孕相关医疗程序均构成犯罪，可处 3 至 6 年监禁，存在加重情节的处 6 至 8 年；涉事诊所与中介面临罚款、停业乃至清算，但代孕母亲本人不承担刑事责任。作为不孕治疗手段的常规体外受精（IVF）仍被允许，但将受到更严格监管。' },
+            { h: '三、存量家庭的过渡期安排', p: '为减少对新规生效前已进入流程家庭的影响，新法设定过渡期：在法律生效前已正式签署并经公证的代孕协议，获准医疗机构可在 2027 年 6 月 1 日前继续实施胚胎移植；在 2027 年 6 月 1 日前通过代孕受孕或出生的儿童，在 2028 年 4 月 1 日前仍可按原有规则办理出生登记，将意向父母列为法定父母并带离格鲁吉亚。' },
+            { h: '四、政策动因与争议', p: '政府与卫生部门指出，代孕产业失控带来人口贩卖、妇女剥削与儿童权益风险。官方数据显示，格鲁吉亚代孕出生婴儿从 2021 年约 300 名升至 2023 年逾 1100 名，2026 年预计超过 3000 名（2012 年至 2026 年 10 月累计记录 13618 名代孕母亲），约 98% 的服务使用者为外国人。东正教教会对禁令表示欢迎，但当地医疗界与部分民间团体批评立法未经充分公众咨询与专家论证，主张应建立符合欧洲标准的行业监管而非一刀切。' }
+          ],
+          sourcesTitle: '资料来源',
+          sources: [
+            '格鲁吉亚议会官网立法背景新闻：https://www.parliament.ge/en/media/news/zaza-lominadze-israelis-sagangebo-da-sruluflebian-elchs-shekhvda',
+            'JAMnews：格鲁吉亚计划禁止代孕及各界反弹：https://jam-news.net/my-last-hope-has-died-georgia-plans-to-ban-surrogacy-prompting-backlash/',
+            'JAMnews：格鲁吉亚代孕历史调查：https://jam-news.net/surrogacy-in-georgia/',
+            '海峡时报 / 路透社：格鲁吉亚议会投票通过禁令：https://www.straitstimes.com/world/europe/georgian-lawmakers-vote-to-ban-surrogacy',
+            'VivaFert：三读票数、罚则与过渡期汇总（引述 Georgia Today 及 OCCRP）：https://vivafert.com/georgia-surrogacy-ban/'
+          ],
+          note: '以上为对公开立法信息与媒体报道的整理，格鲁吉亚政策处于动态调整中，具体适用以格方主管部门最新官方公布及个案法律意见为准。'
+        }
+      ],
       ivfTable: {
         title: '辅助生殖（IVF）准入与配子捐赠速查',
         subtitle: '仅整理常规体外受精的准入条件与配子捐赠规则；代孕是否合法请以本页上方的分组（更新至 2026 年）为准。',
@@ -327,8 +367,8 @@ const CONTENT = {
             ['泰国', '仅限合法已婚夫妇', '合法，受数量及亲属 / 匿名规定限制', '泰国卫生部（DHSS）'],
             ['哈萨克斯坦', '已婚夫妇及单身女性均可', '合法（匿名或非匿名均可）', '哈萨克斯坦卫生部'],
             ['吉尔吉斯斯坦', '已婚夫妇及单身人士均可', '合法', '吉尔吉斯斯坦卫生部'],
-            ['格鲁吉亚', '已婚夫妇及单身女性均可', '合法', '格鲁吉亚卫生、劳动和社会事务部'],
-            ['俄罗斯', '已婚夫妇、未婚伴侣及单身女性均可', '合法', '俄罗斯联邦卫生部（第 323-FZ 号法）'],
+            ['格鲁吉亚', '常规 IVF 仍允许（受更严格监管）；2026 年 12 月三读通过全面禁止商业与利他代孕法案（待总统签署生效），本国人与外国人同等适用', '合法（仅限常规试管；代孕禁止）', '格鲁吉亚卫生、劳动和社会事务部'],
+            ['俄罗斯', '仅限俄罗斯公民：已婚夫妇或单身女性（代母须俄籍且满 35 岁）；外国公民与无国籍人士不得在俄使用代孕', '合法但限本国公民', '俄罗斯联邦卫生部（第 323-FZ 号法，经第 538-FZ 号修订）'],
             ['亚美尼亚', '已婚夫妇及单身人士均可', '合法', '亚美尼亚卫生部'],
             ['乌克兰', '已婚夫妇及单身女性均可', '合法', '乌克兰卫生部（MOH）'],
             ['希腊', '已婚 / 同居伴侣及单身女性均可（女性年龄上限 54 岁）', '合法（以匿名为主）', '希腊国家辅助生殖管理局'],
@@ -803,7 +843,8 @@ const CONTENT = {
           name: 'Tightening or winding down', tone: 'warn', clinicHint: true,
           desc: 'Bans, draft bills or restrictions have been introduced; transition periods and implementing rules remain uncertain.',
           countries: [
-            { name: 'Georgia', summary: 'A full ban was announced in November 2026; no bill has been tabled yet and the timeline and transitional terms are uncertain.' },
+            { name: 'Russia', summary: 'Federal Law 538-FZ took effect in December 2022: foreign nationals and stateless persons are barred from surrogacy, the surrogate must be a Russian citizen aged 35+, and children acquire Russian citizenship at birth. Decree 882 (2023) further regulates genetic parentage determination. An exception applies where a Russian citizen is married to a foreign national.' },
+            { name: 'Georgia', summary: 'On 10 December 2026 parliament passed a total surrogacy ban in its third reading (84 in favour, 0 against), covering commercial and altruistic surrogacy for citizens and foreigners alike, pending presidential signature. Organising surrogacy carries 3 to 8 years of imprisonment while the surrogate herself is not liable; routine IVF remains allowed. Notarised agreements may proceed with embryo transfer until 1 June 2027, and affected children can be registered under the previous rules until 1 April 2028.' },
             { name: 'Colombia', summary: 'A first reading passed a full ban in November 2026; three further debates and a constitutional review are still required.' },
             { name: 'Kyrgyzstan', summary: 'A bill banning foreigners from commissioning surrogacy was formally submitted to parliament in August 2026 — on the eve of shutdown.' },
             { name: 'Kazakhstan', summary: 'Officially closed following a July 2026 signing; now limited to married citizens.' },
@@ -845,6 +886,45 @@ const CONTENT = {
           ]
         }
       ],
+      policyFocus: [{
+        badge: 'Russia legal update',
+        title: 'Surrogacy Law in Russia: The 2022–2023 Reform',
+        lead: 'Based on published Russian federal legal texts and official commentary, this section focuses on the restrictions on surrogacy for overseas intended parents introduced from late 2022, to help you understand the legal boundaries before cross-border consultation. Always rely on the latest official Russian publications; this is not legal advice.',
+        sections: [
+          { h: '1. The core ban: Federal Law No. 538-FZ', p: 'On 19 December 2022 the President of Russia signed Federal Law No. 538-FZ "On Amendments to Certain Legislative Acts of the Russian Federation", effective from the date of publication and officially published in Rossiyskaya Gazeta on 22 December. Passed by the State Duma on 8 December and approved by the Federation Council on 14 December, it amended four statutes: the Family Code, the Law on Civil Status Acts, the Citizenship Law, and the Fundamentals of Citizens’ Health Protection. The most notable change: foreign citizens and stateless persons are prohibited from using surrogacy in Russia; only Russian citizens may act as surrogate mothers; and children born through surrogacy in Russia acquire Russian citizenship at birth. The law also states that the right to use assisted reproductive technology in the form of surrogacy does not apply to unmarried men and women.' },
+          { h: '2. Exceptions and parentage', p: 'According to the official commentary, the surrogacy ban does not apply where a Russian citizen is married to a foreign citizen or a stateless person. Parentage registration, however, is tightened: a person who gave written consent to embryo implantation may be registered as a parent only with the surrogate mother’s consent, including when registering the child’s parents in the birth register. Where a spouse has died, where Russian citizenship is terminated on grounds set out in Federal Law No. 62-FZ of 31 May 2002, or where a decision granting Russian citizenship is revoked, the surrogate’s consent is still required. If the marriage was dissolved or annulled at the time of birth registration (except in the case of a spouse’s death), registration as a parent additionally requires a court ruling, and the court must not find that the marriage was entered into for a surrogacy agreement rather than to form a family — otherwise the court shall recognise the lawful spouse whose rights were infringed as the parent. This commentary was prepared by senior prosecutor G.B. Kasharina of the Moscow Region Prosecutor’s Office.' },
+          { h: '3. Implementing rules: Government Decree No. 882', p: 'On 31 May 2023 the Government of the Russian Federation adopted Decree No. 882 approving the Rules for Determining Intended Parents as the Genetic Mother and Genetic Father, and a Single Woman as the Genetic Mother, effective 1 September 2023. The rules require confirmation of the genetic relationship between the reproductive cells or embryos used for fertilisation and the intended parents, plus postnatal molecular genetic testing of the child born to the surrogate. An accredited medical institution issues a certificate stating the parties’ identity, the dates and locations of gamete collection or embryo transfer, the medical staff and institution details; testing requires the informed consent of the surrogate and all parties. Infant biological samples must be collected at the birth facility and transferred directly for testing, and must not be handed to the surrogate, intended parents or single woman. A medical report is issued in three copies: one to the intended parents or single woman, one retained by the testing institution, and one sent to the birth institution.' },
+          { h: '4. Transitional rules and practical notes', p: 'Law No. 538-FZ includes transitional provisions: where the surrogate mother was already pregnant under a qualifying agreement on the law’s effective date, the new mandatory conditions on marriage and Russian citizenship do not apply; the citizenship-at-birth provision likewise applies to children already conceived or born under such agreements. In practice, note that since late 2022 foreign citizens have essentially been unable to use surrogacy lawfully in Russia; the surrogate must be a Russian citizen aged at least 35, and intended parents or a single woman must also be Russian citizens, with a narrow exception for a Russian citizen married to a foreign national. Decree No. 882 further strengthens parentage determination through genetic testing and medical documentation.' }
+        ],
+        sourcesTitle: 'Sources',
+        sources: [
+          'Legal commentary, Moscow Region Prosecutor’s Office (G.B. Kasharina): https://epp.genproc.gov.ru/ru/proc_50/activity/legal-education/explain/e474156/',
+          'Full text of Federal Law No. 538-FZ, Rossiyskaya Gazeta: https://rg.ru/documents/2022/12/22/document-federalnyj-zakon-538.html',
+          'Government Decree No. 882, garant.ru: https://www.garant.ru/products/ipo/prime/doc/406872600/'
+        ],
+        note: 'The above is a summary of publicly available laws and regulations. Policies change over time; the specific application is subject to the latest official publications of the Russian authorities and case-specific legal advice.'
+      },
+        {
+          badge: 'Georgia legal update',
+          title: 'Georgia surrogacy law review (December 2026 total ban)',
+          lead: 'The following is compiled from Georgian parliamentary legislative information and influential local media. It reviews how a destination known for lawful commercial surrogacy since 1997 moved rapidly to a total ban between November and December 2026, to help you understand the legal boundaries before cross-border consultation. Content is subject to the latest official Georgian publications and does not constitute legal advice.',
+          sections: [
+            { h: 'I. Legislative path: from a permissive hub to a total ban', p: 'Since 1997, Article 143 of Georgia’s Law on Healthcare allowed eligible heterosexual married couples to have a child through gestational commercial surrogacy. After the 2022 Russia–Ukraine conflict, many international surrogacy agencies relocated to Tbilisi and the market expanded sharply; a 2023 draft by the then prime minister to bar foreigners failed to pass. On 22 November 2026, the parliamentary majority leader of the ruling party, Irakli Kirtskhalia, announced a push for a total ban after consulting the Georgian Orthodox Patriarchate. A legislative package was tabled on 6 December, cleared its first reading on 9 December, and passed its third reading on 10 December by 84 votes to 0, pending signature by President Mikheil Kavelashvili.' },
+            { h: 'II. Core provisions and criminal penalties', p: 'The amendments revise the Law on Healthcare, the Criminal Code, and laws on migration, foreigners and civil registration. The new law bans both commercial and altruistic surrogacy and applies equally to Georgian citizens and foreigners. The Criminal Code makes organising or assisting surrogacy, recruiting surrogate mothers and performing related medical procedures criminal offences, punishable by 3 to 6 years of imprisonment, or 6 to 8 years with aggravating circumstances. Clinics and agencies involved face fines, closure or liquidation, while the surrogate mother herself bears no criminal liability. Routine in vitro fertilisation (IVF) as an infertility treatment remains allowed but will be subject to tighter government oversight.' },
+            { h: 'III. Transitional arrangements for existing families', p: 'To limit the impact on families already in the process, the law sets clear transitional terms: medical institutions may still perform embryo transfer under notarised surrogacy agreements signed before the law takes effect until 1 June 2027; children conceived or born through surrogacy before 1 June 2027 may still be registered under the previous rules until 1 April 2028, with the intended parents listed as legal parents and able to leave Georgia with the child.' },
+            { h: 'IV. Drivers and controversy', p: 'The government and health authorities cited risks of human trafficking, exploitation of women and children’s rights linked to the unchecked surrogacy industry. Official figures show births through surrogacy rising from about 300 in 2021 to over 1,100 in 2023, with more than 3,000 expected in 2026 (13,618 surrogate mothers recorded between 2012 and October 2026), and roughly 98% of clients being foreigners. The Orthodox Church welcomed the ban, while parts of the medical community and civil groups criticised the lack of thorough public consultation and expert review, arguing for regulation to European standards rather than a blanket prohibition.' }
+          ],
+          sourcesTitle: 'Sources',
+          sources: [
+            'Parliament of Georgia — legislative background news: https://www.parliament.ge/en/media/news/zaza-lominadze-israelis-sagangebo-da-sruluflebian-elchs-shekhvda',
+            'JAMnews — Georgia plans to ban surrogacy and the backlash: https://jam-news.net/my-last-hope-has-died-georgia-plans-to-ban-surrogacy-prompting-backlash/',
+            'JAMnews — historical investigation of surrogacy in Georgia: https://jam-news.net/surrogacy-in-georgia/',
+            'The Straits Times / Reuters — Georgian lawmakers vote to ban surrogacy: https://www.straitstimes.com/world/europe/georgian-lawmakers-vote-to-ban-surrogacy',
+            'VivaFert — third-reading vote, penalties and transitional deadlines (citing Georgia Today and OCCRP): https://vivafert.com/georgia-surrogacy-ban/'
+          ],
+          note: 'The above compiles public legislative information and media reports. Georgian policy is subject to change; specific application depends on the latest official publications by Georgian authorities and case-specific legal advice.'
+        }
+      ],
       ivfTable: {
         title: 'IVF access & gamete donation quick reference',
         subtitle: 'Covers only access to conventional IVF and the rules on gamete donation; whether surrogacy is lawful is governed by the groups above (updated to 2026).',
@@ -859,8 +939,8 @@ const CONTENT = {
             ['Thailand', 'Legally married couples only', 'Lawful, subject to limits on numbers and on kinship / anonymity rules', 'Department of Health Service Support (DHSS)'],
             ['Kazakhstan', 'Married couples and single women', 'Lawful (anonymous or non-anonymous)', 'Ministry of Health of Kazakhstan'],
             ['Kyrgyzstan', 'Married couples and single individuals', 'Lawful', 'Ministry of Health of Kyrgyzstan'],
-            ['Georgia', 'Married couples and single women', 'Lawful', 'Ministry of Labour, Health and Social Affairs of Georgia'],
-            ['Russia', 'Married couples, unmarried partners and single women', 'Lawful', 'Russian Federal Ministry of Health (Federal Law 323-FZ)'],
+            ['Georgia', 'Routine IVF remains allowed under tighter oversight; a total ban on commercial and altruistic surrogacy was passed in December 2026 (pending presidential signature) for citizens and foreigners alike', 'Lawful for routine IVF only; surrogacy banned', 'Ministry of Labour, Health and Social Affairs of Georgia'],
+            ['Russia', 'Russian citizens only: married couples or single women (surrogate must be Russian and aged 35+); foreign nationals and stateless persons barred from surrogacy', 'Lawful, citizens only', 'Russian Ministry of Health (323-FZ as amended by 538-FZ)'],
             ['Armenia', 'Married couples and single individuals', 'Lawful', 'Ministry of Health of Armenia'],
             ['Ukraine', 'Married couples and single women', 'Lawful', 'Ministry of Health (MOH)'],
             ['Greece', 'Married or cohabiting partners and single women (female age limit 54)', 'Lawful (mostly anonymous)', 'Hellenic National Authority of Assisted Reproduction'],
@@ -1335,7 +1415,8 @@ const CONTENT = {
           name: 'Restricción o cierre en curso', tone: 'warn', clinicHint: true,
           desc: 'Se han introducido prohibiciones, proyectos de ley o restricciones; los periodos de transición y las normas de aplicación siguen siendo inciertos.',
           countries: [
-            { name: 'Georgia', summary: 'En noviembre de 2026 se anunció una prohibición total; aún no se ha presentado ningún proyecto de ley y el calendario y las condiciones transitorias son inciertos.' },
+            { name: 'Rusia', summary: 'La Ley Federal n.º 538-FZ entró en vigor en diciembre de 2022: prohibe la gestación subrogada a extranjeros y apátridas, exige madre de alquiler rusa de al menos 35 años y confiere la ciudadanía rusa desde el nacimiento. El Decreto n.º 882 (2023) regula la determinación genética. Existe una excepción cuando un ruso está casado con un extranjero.' },
+            { name: 'Georgia', summary: 'El 10 de diciembre de 2026 el parlamento aprobó en tercera lectura una prohibición total de la gestación subrogada (84 a favor, 0 en contra), aplicable por igual a ciudadanos y extranjeros, tanto comercial como altruista, pendiente de firma presidencial. Organizar la gestación subrogada conlleva de 3 a 8 años de prisión, mientras que la madre gestante no responde penalmente; la FIV convencional sigue permitida. Los acuerdos notariados pueden realizar transferencias hasta el 1 de junio de 2027 y los niños afectados pueden inscribirse con las normas anteriores hasta el 1 de abril de 2028.' },
             { name: 'Colombia', summary: 'En noviembre de 2026 se aprobó en primer lugar una prohibición total; faltan tres debates más y una revisión constitucional.' },
             { name: 'Kirguistán', summary: 'En agosto de 2026 se presentó al parlamento un proyecto para prohibir la gestación subrogada a extranjeros: a las puertas del cierre.' },
             { name: 'Kazajistán', summary: 'Cerrado oficialmente tras una firma en julio de 2026; ahora limitado a ciudadanos casados.' },
@@ -1377,6 +1458,45 @@ const CONTENT = {
           ]
         }
       ],
+      policyFocus: [{
+        badge: 'Actualización legal: Rusia',
+        title: 'Ley de gestación subrogada en Rusia: la reforma de 2022–2023',
+        lead: 'Basado en textos legales federales rusos publicados y en interpretaciones oficiales, esta sección se centra en las restricciones a la gestación subrogada para personas extranjeras introducidas desde finales de 2022, para ayudarte a comprender los límites legales antes de una consulta transfronteriza. Rigete siempre por las últimas publicaciones oficiales rusas; esto no constituye asesoramiento legal.',
+        sections: [
+          { h: '1. La prohibición central: Ley Federal n.º 538-FZ', p: 'El 19 de diciembre de 2022 el Presidente de Rusia firmó la Ley Federal n.º 538-FZ «Sobre modificaciones de diversos actos legislativos de la Federación de Rusia», vigente desde su publicación y publicada oficialmente en Rossiyskaya Gazeta el 22 de diciembre. Aprobada por la Duma Estatal el 8 de diciembre y por el Consejo de la Federación el 14 de diciembre, modificó cuatro leyes: el Código de la Familia, la Ley sobre Actos del Estado Civil, la Ley de Ciudadanía y los Fundamentos de Protección de la Salud Ciudadana. El cambio más relevante: se prohíbe a ciudadanos extranjeros y apátridas recurrir a la gestación subrogada en Rusia; solo mujeres con ciudadanía rusa pueden ser madres de alquiler; y los niños nacidos por gestación subrogada en Rusia adquieren la ciudadanía rusa desde el nacimiento. La ley también establece que el derecho a usar técnicas de reproducción asistida en forma de gestación subrogada no se aplica a personas solteras.' },
+          { h: '2. Excepciones y determinación de la filiación', p: 'Según la interpretación oficial, la prohibición no se aplica cuando un ciudadano ruso está casado con un ciudadano extranjero o apátrida. Sin embargo, el registro de la filiación se endurece: quien haya dado su consentimiento por escrito a la implantación de un embrión en otra mujer solo puede ser inscrito como progenitor con el consentimiento de la madre de alquiler, también al inscribir a los padres en el registro de nacimientos. Si fallece un cónyuge, si la ciudadanía rusa se extingue por los motivos previstos en la Ley Federal n.º 62-FZ de 31 de mayo de 2002, o si se revoca la decisión de conceder la ciudadanía rusa, se sigue requiriendo el consentimiento de la madre de alquiler. Si al inscribir el nacimiento el matrimonio estaba disuelto o anulado (salvo fallecimiento del cónyuge), se requiere además resolución judicial, y el tribunal no debe considerar que el matrimonio se contrató para un acuerdo de gestación subrogada y no para formar una familia; de lo contrario, debe reconocer como progenitor al cónyuge legítimo cuyos derechos resultaron lesionados. Esta interpretación fue elaborada por la fiscal superior G.B. Kasharina de la Fiscalía de la Región de Moscú.' },
+          { h: '3. Normativa de aplicación: Decreto gubernamental n.º 882', p: 'El 31 de mayo de 2023 el Gobierno de la Federación de Rusia aprobó el Decreto n.º 882 con las Reglas para determinar a los padres intencionales como madre y padre genéticos, y a una mujer soltera como madre genética, vigente desde el 1 de septiembre de 2023. Las reglas exigen confirmar la relación genética entre los gametos o embriones utilizados para la fecundación y los padres intencionales, además de realizar pruebas genéticas moleculares al niño nacido de la madre de alquiler. Una institución médica acreditada emite un certificado con la identidad de las partes, las fechas y lugares de extracción de gametos o transferencia de embriones, y los datos del personal y la institución; las pruebas requieren el consentimiento informado de la madre de alquiler y de todas las partes. Las muestras biológicas del recién nacido deben recogerse en el centro de nacimiento y enviarse directamente a analizar, sin entregarse a la madre de alquiler, a los padres intencionales ni a la mujer soltera. El informe médico se emite por triplicado: una copia para los padres intencionales o la mujer soltera, otra para la institución que realiza la prueba y otra para el centro de nacimiento.' },
+          { h: '4. Disposiciones transitorias y notas prácticas', p: 'La Ley n.º 538-FZ incluye disposiciones transitorias: si la madre de alquiler ya estaba embarazada en la fecha de entrada en vigor según un acuerdo válido, no se aplican las nuevas condiciones obligatorias sobre matrimonio y ciudadanía rusa; la disposición sobre ciudadanía desde el nacimiento también aplica a los niños ya concebidos o nacidos según dichos acuerdos. En la práctica, ten en cuenta que desde finales de 2022 los ciudadanos extranjeros prácticamente no pueden acceder legalmente a la gestación subrogada en Rusia; la madre de alquiler debe ser rusa y tener al menos 35 años, y los padres intencionales o la mujer soltera también deben ser ciudadanos rusos, con una excepción limitada para el cónyuge extranjero de un ciudadano ruso. El Decreto n.º 882 refuerza además la determinación de la filiación mediante pruebas genéticas y documentación médica.' }
+        ],
+        sourcesTitle: 'Fuentes',
+        sources: [
+          'Interpretación legal, Fiscalía de la Región de Moscú (G.B. Kasharina): https://epp.genproc.gov.ru/ru/proc_50/activity/legal-education/explain/e474156/',
+          'Texto completo de la Ley Federal n.º 538-FZ, Rossiyskaya Gazeta: https://rg.ru/documents/2022/12/22/document-federalnyj-zakon-538.html',
+          'Decreto gubernamental n.º 882, garant.ru: https://www.garant.ru/products/ipo/prime/doc/406872600/'
+        ],
+        note: 'Lo anterior es un resumen de leyes y normativas públicas. Las políticas cambian con el tiempo; la aplicación concreta está sujeta a las últimas publicaciones oficiales de las autoridades rusas y al asesoramiento legal caso por caso.'
+      },
+        {
+          badge: 'Actualidad legal de Georgia',
+          title: 'Resumen de la ley de gestación subrogada en Georgia (prohibición total, diciembre de 2026)',
+          lead: 'Lo siguiente se elabora a partir de información legislativa del Parlamento de Georgia y de medios locales influyentes. Repasa cómo un destino conocido por la gestación subrogada comercial legal desde 1997 pasó rápidamente a una prohibición total entre noviembre y diciembre de 2026, para ayudarte a comprender los límites legales antes de una consulta transfronteriza. El contenido está sujeto a las últimas publicaciones oficiales georgianas y no constituye asesoramiento jurídico.',
+          sections: [
+            { h: 'I. Trayectoria legislativa: de centro permisivo a prohibición total', p: 'Desde 1997, el artículo 143 de la Ley de Salud de Georgia permitía a parejas casadas heterosexuales elegibles tener un hijo mediante gestación subrogada comercial gestacional. Tras el conflicto entre Rusia y Ucrania de 2022, muchas agencias internacionales se trasladaron a Tbilisi y el mercado creció con rapidez; un proyecto de 2023 del entonces primer ministro para prohibir a extranjeros fracasó. El 22 de noviembre de 2026, el líder de la mayoría parlamentaria del partido gobernante, Irakli Kirtskhalia, anunció una prohibición total tras consultar con el Patriarcado de la Iglesia Ortodoxa de Georgia. El paquete legislativo se presentó el 6 de diciembre, superó el primer debate el 9 de diciembre y aprobó el tercer debate el 10 de diciembre por 84 votos a favor y 0 en contra, pendiente de la firma del presidente Mikheil Kavelashvili.' },
+            { h: 'II. Contenido esencial y penas criminales', p: 'Las enmiendas revisan la Ley de Salud, el Código Penal y las leyes de migración, extranjería y registro civil. La nueva ley prohíbe tanto la gestación subrogada comercial como la altruista y se aplica por igual a ciudadanos georgianos y extranjeros. El Código Penal tipifica como delitos organizar o asistir la gestación subrogada, reclutar madres gestantes y realizar procedimientos médicos relacionados, con penas de 3 a 6 años de prisión, o de 6 a 8 años en casos agravados. Las clínicas y agencias implicadas se enfrentan a multas, cierre o liquidación, mientras que la madre gestante no asume responsabilidad penal. La fecundación in vitro (FIV) convencional como tratamiento de infertilidad sigue permitida, pero quedará bajo un control gubernamental más estricto.' },
+            { h: 'III. Disposiciones transitorias para familias en curso', p: 'Para limitar el impacto en las familias ya iniciadas en el proceso, la ley establece plazos claros: las instituciones médicas pueden seguir realizando transferencias de embriones con acuerdos notariados firmados antes de la entrada en vigor hasta el 1 de junio de 2027; los niños concebidos o nacidos por gestación subrogada antes del 1 de junio de 2027 pueden inscribirse con las normas anteriores hasta el 1 de abril de 2028, constando los padres intencionales como padres legales y pudiendo salir de Georgia con el niño.' },
+            { h: 'IV. Motivos y controversia', p: 'El gobierno y las autoridades sanitarias señalaron riesgos de trata de personas, explotación de mujeres y vulneración de los derechos del niño asociados a una industria de gestación subrogada sin control. Las cifras oficiales muestran un aumento de los nacimientos por gestación subrogada de unos 300 en 2021 a más de 1.100 en 2023, con más de 3.000 previstos en 2026 (13.618 madres gestantes registradas entre 2012 y octubre de 2026), y aproximadamente el 98 % de los clientes son extranjeros. La Iglesia Ortodoxa acogió la prohibición, mientras parte del ámbito médico y grupos civiles criticaron la ausencia de una consulta pública y un debate experto suficientes, abogando por una regulación conforme a estándares europeos en lugar de una prohibición absoluta.' }
+          ],
+          sourcesTitle: 'Fuentes',
+          sources: [
+            'Parlamento de Georgia — noticias sobre el contexto legislativo: https://www.parliament.ge/en/media/news/zaza-lominadze-israelis-sagangebo-da-sruluflebian-elchs-shekhvda',
+            'JAMnews — Georgia planea prohibir la gestación subrogada y la reacción social: https://jam-news.net/my-last-hope-has-died-georgia-plans-to-ban-surrogacy-prompting-backlash/',
+            'JAMnews — investigación histórica sobre la gestación subrogada en Georgia: https://jam-news.net/surrogacy-in-georgia/',
+            'The Straits Times / Reuters — el Parlamento georgiano vota la prohibición: https://www.straitstimes.com/world/europe/georgian-lawmakers-vote-to-ban-surrogacy',
+            'VivaFert — votación de la tercera lectura, penas y plazos transitorios (cita Georgia Today y OCCRP): https://vivafert.com/georgia-surrogacy-ban/'
+          ],
+          note: 'Lo anterior compila información legislativa pública y reportes de prensa. La política de Georgia está en cambio constante; la aplicación concreta depende de las últimas publicaciones oficiales de las autoridades georgianas y del asesoramiento jurídico caso por caso.'
+        }
+      ],
       ivfTable: {
         title: 'Acceso a FIV y donación de gametos: referencia rápida',
         subtitle: 'Solo recoge las condiciones de acceso a la FIV convencional y las normas de donación de gametos; la legalidad de la gestación subrogada se rige por los grupos anteriores (actualizados a 2026).',
@@ -1391,8 +1511,8 @@ const CONTENT = {
             ['Tailandia', 'Solo parejas legalmente casadas', 'Legal, con límites de número y normas de parentesco / anonimato', 'Departamento de Apoyo a Servicios de Salud (DHSS)'],
             ['Kazajistán', 'Parejas casadas y mujeres solteras', 'Legal (anónima o no anónima)', 'Ministerio de Salud de Kazajistán'],
             ['Kirguistán', 'Parejas casadas y personas solteras', 'Legal', 'Ministerio de Salud de Kirguistán'],
-            ['Georgia', 'Parejas casadas y mujeres solteras', 'Legal', 'Ministerio de Trabajo, Salud y Asuntos Sociales de Georgia'],
-            ['Rusia', 'Parejas casadas, parejas no casadas y mujeres solteras', 'Legal', 'Ministerio Federal de Salud de Rusia (Ley 323-FZ)'],
+            ['Georgia', 'La FIV convencional sigue permitida con mayor control; en diciembre de 2026 se aprobó una prohibición total de la gestación subrogada, comercial y altruista (pendiente de firma presidencial), aplicable a ciudadanos y extranjeros', 'Legal solo para FIV; gestación subrogada prohibida', 'Ministerio de Trabajo, Salud y Asuntos Sociales de Georgia'],
+            ['Rusia', 'Solo ciudadanos rusos: parejas casadas o mujeres solteras (la madre de alquiler debe ser rusa y tener al menos 35 años); extranjeros y apátridas no pueden usar gestación subrogada', 'Legal, solo ciudadanos', 'Ministerio de Salud de Rusia (Ley 323-FZ modificada por 538-FZ)'],
             ['Armenia', 'Parejas casadas y personas solteras', 'Legal', 'Ministerio de Salud de Armenia'],
             ['Ucrania', 'Parejas casadas y mujeres solteras', 'Legal', 'Ministerio de Salud (MOH)'],
             ['Grecia', 'Parejas casadas o de hecho y mujeres solteras (edad límite 54 años)', 'Legal (mayoritariamente anónima)', 'Autoridad Nacional Helénica de Reproducción Asistida'],

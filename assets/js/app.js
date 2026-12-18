@@ -787,6 +787,23 @@
               </article>`).join('')}</div>
           </div>`).join('')}
       </div></section>
+      ${(Array.isArray(p.policyFocus) ? p.policyFocus : (p.policyFocus ? [p.policyFocus] : [])).map(focus => `
+      <section class="section policy-focus"><div class="container-narrow">
+        <div class="pf-head">
+          <span class="pf-badge">${esc(focus.badge)}</span>
+          <h2>${esc(focus.title)}</h2>
+          <p class="pf-lead">${esc(focus.lead)}</p>
+        </div>
+        <div class="pf-body">
+          ${focus.sections.map(sec => `
+          <section class="pf-sec"><h3>${esc(sec.h)}</h3><p>${esc(sec.p)}</p></section>`).join('')}
+        </div>
+        <div class="pf-sources">
+          <h4>${esc(focus.sourcesTitle)}</h4>
+          <ul>${focus.sources.map(src => `<li>${esc(src)}</li>`).join('')}</ul>
+        </div>
+        <p class="pf-note">${esc(focus.note)}</p>
+      </div></section>`).join('')}
       ${p.ivfTable ? `
       <section class="section section-cream"><div class="container">
         <div class="policy-table-head"><h2>${esc(p.ivfTable.title)}</h2><p>${esc(p.ivfTable.subtitle)}</p></div>

@@ -693,6 +693,21 @@ p { color: var(--muted); }
 .clinic-policy-hint.clinic-policy-risk { border-left-color: #b4453d; background: #f9ecea; }
 .clinic-policy-hint a { color: inherit; text-decoration: underline; }
 
+/* ---- Policy page: Russia legal focus ---- */
+.policy-focus { background: var(--cream); }
+.pf-head { margin-bottom: 30px; }
+.pf-badge { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; color: var(--green); background: var(--sage-light); padding: 6px 13px; border-radius: 999px; margin-bottom: 16px; }
+.pf-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.3; color: var(--ink); margin-bottom: 14px; }
+.pf-lead { font-size: .92rem; line-height: 1.85; color: var(--text); }
+.pf-body { display: grid; gap: 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 34px; box-shadow: var(--shadow-sm); }
+.pf-sec h3 { font-size: 1.02rem; color: var(--ink); margin-bottom: 9px; line-height: 1.5; }
+.pf-sec p { font-size: .88rem; line-height: 1.95; color: var(--text); margin: 0; }
+.pf-sources { margin-top: 26px; padding: 22px 26px; border-left: 3px solid var(--sage); background: #fff; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.pf-sources h4 { font-size: .9rem; color: var(--ink); margin-bottom: 12px; }
+.pf-sources ul { list-style: none; display: grid; gap: 9px; }
+.pf-sources li { font-size: .78rem; line-height: 1.7; color: var(--muted); word-break: break-all; }
+.pf-note { font-size: .78rem; line-height: 1.8; color: var(--muted); margin-top: 18px; }
+
 /* ---- Policy page: IVF access quick-reference table ---- */
 .policy-table-head h2 { font-size: 1.5rem; color: var(--ink); margin-bottom: 8px; }
 .policy-table-head p { font-size: .86rem; color: var(--muted); margin: 0 0 20px; line-height: 1.7; }
