@@ -327,7 +327,10 @@ p { color: var(--muted); }
 .number-item .label { font-size: .84rem; color: rgba(255,255,255,.72); margin-top: 10px; }
 
 /* ---------- Contact ---------- */
-.contact-grid { display: grid; grid-template-columns: 1.06fr .94fr; gap: 60px; align-items: start; }
+.contact-grid { display: grid; grid-template-columns: 1.06fr .94fr; grid-template-areas: "form benefits" "form direct"; column-gap: 60px; row-gap: 0; align-items: start; }
+.contact-grid .form-card { grid-area: form; }
+.contact-benefits { grid-area: benefits; }
+.contact-direct { grid-area: direct; }
 .benefit-list { display: grid; gap: 18px; margin: 30px 0 44px; }
 .benefit { display: flex; gap: 14px; align-items: flex-start; }
 .benefit .ico { width: 24px; height: 24px; margin-top: 4px; }
@@ -345,8 +348,6 @@ p { color: var(--muted); }
 .form-card h2 { font-size: 1.5rem; margin-bottom: 6px; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
 .form-grid .full { grid-column: 1 / -1; }
-/* 联系方式与联系渠道并排，减少一整行高度 */
-.form-grid .field:nth-child(3), .form-grid .field:nth-child(4) { grid-column: auto; }
 .form-card .field { gap: 5px; }
 .form-card .field input, .form-card .field select { padding: 10px 12px; }
 .form-card .field textarea { min-height: 76px; padding: 10px 12px; }
@@ -432,6 +433,12 @@ p { color: var(--muted); }
   .stat { border-bottom: 1px solid rgba(255,255,255,.1); padding: 28px 10px; }
   .grid-2, .grid-3, .grid-4, .why-list, .form-grid, .sd-points { grid-template-columns: 1fr; }
   .why-grid, .contact-grid, .story-grid, .service-detail { grid-template-columns: 1fr; gap: 36px; }
+  /* 联系页手机端：直接联系 → 表单 → 卖点，让低门槛入口优先可见 */
+  .contact-grid { display: flex; flex-direction: column; }
+  .contact-grid .contact-direct { order: 1; }
+  .contact-grid .form-card { order: 2; }
+  .contact-grid .contact-benefits { order: 3; }
+  .contact-benefits .benefit-list { margin: 0 0 36px; }
   .service-detail:nth-child(even) .sd-visual { order: 0; }
   .process-grid, .numbers-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
   .cta-banner { flex-direction: column; align-items: flex-start; padding: 40px 28px; }

@@ -728,7 +728,6 @@
                 <div class="field"><label>${esc(f.name)}</label><input name="name" placeholder="${esc(f.namePh)}"></div>
                 <div class="field"><label>${esc(f.email)}</label><input name="email" type="email" placeholder="${esc(f.emailPh)}"></div>
                 <div class="field full"><label>${esc(f.phone)}</label><input name="phone" placeholder="${esc(f.phonePh)}"></div>
-                <div class="field full"><label>${esc(f.channel)}</label><select name="channel">${f.channelOptions.map(o => `<option>${esc(o)}</option>`).join('')}</select></div>
                 <div class="field full"><label>${esc(f.interest)}</label><div class="check-group">${f.interests.map((o, i) => `<div class="check-chip"><input type="checkbox" id="int-${i}" name="interest" value="${esc(o)}"><label for="int-${i}">${esc(o)}</label></div>`).join('')}</div></div>
                 <div class="field full"><label>${esc(f.message)}</label><textarea name="message" placeholder="${esc(f.messagePh)}"></textarea></div>
               </div>
@@ -738,8 +737,10 @@
             </form>
           </div>
         </div>
-        <div>
+        <div class="contact-benefits">
           <div class="benefit-list">${d.benefits.map(b => `<div class="benefit">${icon(b.icon)}<div><strong>${esc(b.title)}</strong><p>${esc(b.desc)}</p></div></div>`).join('')}</div>
+        </div>
+        <div class="contact-direct">
           <h2 style="font-size:1.6rem;margin-bottom:8px">${esc(d.directTitle)}</h2>
           <p style="font-size:.88rem;margin-bottom:18px">${esc(d.directSubtitle)}</p>
           <div class="channel-list">${d.channels.map(ch => `
