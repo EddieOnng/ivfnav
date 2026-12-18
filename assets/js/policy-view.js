@@ -164,14 +164,6 @@
       .map((r, i) => `<button type="button" class="flt-btn${i === 0 ? ' active' : ''}" data-filter-group="region" data-value="${esc(r.key)}">${esc(metas.label(r, lang))}</button>`).join('');
     const statusBtns = metas.STATUS.map((s, i) => `<button type="button" class="flt-btn${i === 0 ? ' active' : ''}" data-filter-group="status" data-value="${esc(s.key)}">${esc(metas.label(s, lang))}</button>`).join('');
 
-    // 图例：只保留状态名称徽章，不展示解释文字
-    const toneGroup = {};
-    (p.groups || []).forEach(g => { if (!toneGroup[g.tone || '']) toneGroup[g.tone || ''] = g.name; });
-    const legendOrder = ['open', 'info', 'warn', 'risk'].filter(k => toneGroup[k]);
-    const legendHtml = legendOrder.map(k =>
-      `<span class="cl-badge cl-${esc(k)}"><i></i>${esc(toneGroup[k])}</span>`
-    ).join('');
-
     // 表格行
     const ps = (typeof global !== 'undefined' && (global.PolicySources || (typeof window !== 'undefined' && window.PolicySources))) || null;
     const rows = model.map((x, i) => {
@@ -207,7 +199,6 @@
       ${pageHero(p.eyebrow, p.title, p.subtitle, p.note)}
       <section class="section" id="country-list"><div class="container">
         <div class="policy-summary"><span class="policy-summary-num">${model.length}</span><span>${esc(p.countLabel)}</span><span class="policy-summary-sep">·</span><span>${esc(L(lang, '点击国家查看全部法规', 'Open a country for all its regulations', 'Abre un país para ver todas sus normativas'))}</span></div>
-        <div class="cl-legend">${legendHtml}</div>
         <div class="cl-filters">
           <div class="flt-group"><span class="flt-label">${esc(L(lang, '地区', 'Region', 'Región'))}</span><div class="flt-opts">${regionBtns}</div></div>
           <div class="flt-group"><span class="flt-label">${esc(L(lang, '状态', 'Status', 'Estado'))}</span><div class="flt-opts">${statusBtns}</div></div>

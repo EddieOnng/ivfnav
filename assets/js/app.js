@@ -145,7 +145,7 @@
       <div class="container inner">
         <a class="brand" href="/" data-link aria-label="IVFNAV"><img src="/assets/img/logo.png" alt="IVFNAV" width="666" height="203"></a>
         <nav class="nav" id="main-nav">
-          ${[['/clinics', c.nav.clinics], ['/services', c.nav.services], ['/knowledge', c.nav.knowledge], ['/policy', c.nav.policy], ['/faq', c.nav.faq], ['/about', c.nav.about], ['/contact', c.nav.contact]]
+          ${[['/clinics', c.nav.clinics], ['/policy', c.nav.policy], ['/services', c.nav.services], ['/knowledge', c.nav.knowledge], ['/faq', c.nav.faq], ['/about', c.nav.about], ['/contact', c.nav.contact]]
             .map(([h, label]) => `<a href="${h}" data-link class="${state.path === h ? 'active' : ''}">${esc(label)}</a>`).join('')}
         </nav>
         <div class="header-actions">

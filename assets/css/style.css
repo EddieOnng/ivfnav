@@ -973,7 +973,6 @@ p { color: var(--muted); }
 }
 
 /* ================= 政策首页：可筛选国家列表（参考 gsurrogacy） ================= */
-.cl-legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 26px; }
 .cl-badge { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 .cl-badge i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
 .cl-badge.cl-open { color: #1f6b5c; background: #e7f2ee; } .cl-badge.cl-open i { background: #1f6b5c; }
@@ -1048,7 +1047,6 @@ p { color: var(--muted); }
   .cd-aside { position: static; grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 620px) {
-  .cl-legend { gap: 8px; }
   .cl-filters { gap: 16px; padding: 14px; }
   .cd-keyfacts { grid-template-columns: 1fr; }
   .cd-fact { border-right: 0; border-bottom: 1px solid var(--line); }
