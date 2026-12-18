@@ -768,10 +768,21 @@
   function policy() {
     const p = t().policy;
     const total = p.groups.reduce((n, g) => n + g.countries.length, 0);
+    const focuses = Array.isArray(p.policyFocus) ? p.policyFocus : (p.policyFocus ? [p.policyFocus] : []);
+    // 页内目录：吸顶横向标签条，点击直达各区块
+    const tocItems = [
+      { id: 'policy-overview', label: L('政策分组', 'Policy groups', 'Grupos de políticas') },
+      ...focuses.map((f, i) => ({ id: 'policy-focus-' + i, label: (f.badge || '').replace(/法规专题|legal update|Actualidad legal de |Actualización legal: /g, '').trim() || L('法规专题', 'Legal focus', 'Enfoque legal') })),
+      ...(p.ivfTable ? [{ id: 'policy-ivf', label: L('IVF 速查表', 'IVF quick guide', 'Guía rápida de FIV') }] : [])
+    ];
     return `
       ${pageHero(p.eyebrow, p.title, p.subtitle)}
+      <nav class="policy-toc" aria-label="${esc(L('本页目录', 'On this page', 'En esta página'))}"><div class="policy-toc-inner">
+        <span class="policy-toc-label">${esc(L('本页导航', 'On this page', 'En esta página'))}</span>
+        <div class="policy-toc-links">${tocItems.map((it, i) => `<a href="#${it.id}" class="policy-toc-link${i === 0 ? ' active' : ''}">${esc(it.label)}</a>`).join('')}</div>
+      </div></nav>
       <section class="section-sm section-cream"><div class="container-narrow"><p class="policy-note">${esc(p.note)}</p></div></section>
-      <section class="section"><div class="container">
+      <section class="section" id="policy-overview"><div class="container">
         <div class="policy-summary"><span class="policy-summary-num">${total}</span><span>${esc(p.countLabel)}</span><span class="policy-summary-sep">·</span><span>${esc(p.groups.length)}</span><span>${esc(L('类政策状态', 'policy categories', 'categorías de estado'))}</span></div>
         ${p.groups.map(g => `
           <div class="policy-group">
@@ -787,8 +798,8 @@
               </article>`).join('')}</div>
           </div>`).join('')}
       </div></section>
-      ${(Array.isArray(p.policyFocus) ? p.policyFocus : (p.policyFocus ? [p.policyFocus] : [])).map(focus => `
-      <section class="section policy-focus"><div class="container-narrow">
+      ${focuses.map((focus, fi) => `
+      <section class="section policy-focus" id="policy-focus-${fi}"><div class="container-narrow">
         <div class="pf-head">
           <span class="pf-badge">${esc(focus.badge)}</span>
           <h2>${esc(focus.title)}</h2>
@@ -805,7 +816,7 @@
         <p class="pf-note">${esc(focus.note)}</p>
       </div></section>`).join('')}
       ${p.ivfTable ? `
-      <section class="section section-cream"><div class="container">
+      <section class="section section-cream" id="policy-ivf"><div class="container">
         <div class="policy-table-head"><h2>${esc(p.ivfTable.title)}</h2><p>${esc(p.ivfTable.subtitle)}</p></div>
         <div class="policy-table-wrap"><table class="policy-table">
           <thead><tr>${p.ivfTable.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
@@ -954,6 +965,41 @@
     const m = p.match(/^\/knowledge\/([a-z0-9-]+)$/);
     return m ? m[1] : null;
   };
+
+  let policyTocObserver = null;
+  function bindPolicyToc() {
+    if (policyTocObserver) { policyTocObserver.disconnect(); policyTocObserver = null; }
+    const nav = document.querySelector('.policy-toc');
+    if (!nav) return;
+    const links = Array.from(nav.querySelectorAll('.policy-toc-link'));
+    const setActive = (id) => links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    // 点击：精确滚动到目标（预留 header+toc 高度），并即时高亮
+    links.forEach(a => a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      setActive(id);
+      if (!target) return;
+      e.preventDefault();
+      const offset = 145; // header(79) + toc(54) + 余量
+      const dest = Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - offset);
+      try {
+        window.scrollTo({ top: dest, behavior: 'smooth' });
+        if (history.replaceState) history.replaceState(null, '', '#' + id);
+      } catch (err) {
+        window.scrollTo(0, dest); // 老浏览器兜底：无平滑滚动参数
+      }
+    }));
+    // 滚动自动高亮（渐进增强；不支持 IntersectionObserver 时无影响）
+    if (typeof IntersectionObserver === 'function') {
+      const sections = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+      policyTocObserver = new IntersectionObserver((entries) => {
+        const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) setActive(visible[0].target.id);
+      }, { rootMargin: '-140px 0px -55% 0px', threshold: 0 });
+      sections.forEach(s => policyTocObserver.observe(s));
+    }
+  }
+
   function renderRoute(keepScroll) {
     const cid = clinicRoute(state.path);
     const iid = cid ? null : instituteRoute(state.path);
@@ -967,6 +1013,7 @@
     bindCopyButtons();
     if (state.path === '/clinics') bindClinicFilters();
     if (state.path === '/knowledge') bindKnowledgeFilters();
+    if (state.path === '/policy') bindPolicyToc();
     if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   }
 
