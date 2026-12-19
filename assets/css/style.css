@@ -336,7 +336,7 @@ p { color: var(--muted); }
 .contact-grid .form-card { grid-area: form; }
 .contact-benefits { grid-area: benefits; }
 .contact-direct { grid-area: direct; }
-.benefit-list { display: grid; gap: 18px; margin: 30px 0 44px; }
+.benefit-list { display: grid; gap: 18px; margin: 0 0 44px; }
 .benefit { display: flex; gap: 14px; align-items: flex-start; }
 .benefit .ico { width: 24px; height: 24px; margin-top: 4px; }
 .benefit strong { display: block; color: var(--ink); font-size: .95rem; }
@@ -400,8 +400,6 @@ p { color: var(--muted); }
 .detail-editorial { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
 .clinic-site-text { color: var(--muted); word-break: break-all; }
 .article-editorial { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); line-height: 1.6; }
-.editorial-note { margin: 30px 0 4px; padding: 16px 18px; background: var(--cream); border-left: 3px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: .78rem; color: var(--muted); line-height: 1.75; }
-@media (max-width: 620px) { .editorial-note { margin: 24px 16px 4px; padding: 14px; font-size: .75rem; } }
 
 /* Toast */
 .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 999px; font-size: .84rem; opacity: 0; pointer-events: none; transition: .3s; z-index: 999; box-shadow: var(--shadow); }
@@ -975,6 +973,7 @@ p { color: var(--muted); }
 }
 
 /* ================= 政策首页：可筛选国家列表（参考 gsurrogacy） ================= */
+.cl-legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 26px; }
 .cl-badge { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 .cl-badge i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
 .cl-badge.cl-open { color: #1f6b5c; background: #e7f2ee; } .cl-badge.cl-open i { background: #1f6b5c; }
@@ -1027,25 +1026,12 @@ p { color: var(--muted); }
 .cd-fact:last-child { border-right: 0; }
 .cd-fact-k { display: block; font-size: .74rem; color: var(--muted); font-weight: 700; letter-spacing: .03em; margin-bottom: 7px; }
 .cd-fact-v { display: block; font-size: .9rem; color: var(--ink); font-weight: 600; line-height: 1.45; }
-/* 关键信息卡与正文紧凑衔接；覆盖通用 section 的大留白 */
-.section-sm.cd-facts-wrap { padding: 22px 0 8px; }
-.cd-layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 40px; align-items: start; padding: 14px 0 0; }
+.cd-layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 40px; align-items: start; padding-top: 8px; }
 .cd-main { min-width: 0; }
-/* 正文区块紧凑：去掉全局 .section 的 100px 上下留白，改为统一的小间距 */
-.cd-main > .section { padding: 0 0 4px; }
-.cd-main > .section + .section { padding-top: 30px; }
-.cd-main .cd-block { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
-.cd-main > .section:last-child .cd-block { border-bottom: 0; padding-bottom: 0; }
 .cd-block h2 { font-size: 1.35rem; color: var(--ink); margin: 0 0 16px; line-height: 1.35; }
 .cd-block-sub { font-size: .84rem; color: var(--muted); margin: -8px 0 20px; line-height: 1.7; }
 .cd-disclaimer { font-size: .78rem; color: var(--muted); line-height: 1.75; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
 .cd-aside { position: sticky; top: 100px; display: grid; gap: 16px; }
-/* 目录卡片内边距 16px，用负 margin 抵消，使「本页目录」与左侧「国家概览」标题精确对齐 */
-.cd-aside-card.cd-aside-toc { margin-top: -16px; }
-/* 返回国家列表：紧凑且与正文左对齐 */
-.cd-back-wrap { padding: 22px 0 6px; }
-/* 详情页中声明块紧跟返回链接，收紧上间距 */
-.cd-back-wrap + .container-narrow .editorial-note { margin-top: 6px; }
 .cd-aside-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 16px 14px; }
 .cd-aside-title { font-size: .82rem; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
 .cd-aside-links { display: flex; flex-direction: column; align-items: stretch; gap: 2px; overflow: visible; }
@@ -1060,9 +1046,9 @@ p { color: var(--muted); }
   .cd-fact:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .cd-layout { grid-template-columns: 1fr; gap: 24px; }
   .cd-aside { position: static; grid-template-columns: 1fr 1fr; }
-  .cd-aside-card.cd-aside-toc { margin-top: 0; }
 }
 @media (max-width: 620px) {
+  .cl-legend { gap: 8px; }
   .cl-filters { gap: 16px; padding: 14px; }
   .cd-keyfacts { grid-template-columns: 1fr; }
   .cd-fact { border-right: 0; border-bottom: 1px solid var(--line); }

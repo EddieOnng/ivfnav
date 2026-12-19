@@ -217,7 +217,6 @@
         <p class="cl-empty" hidden>${esc(L(lang, '没有符合当前筛选条件的国家 / 地区。', 'No countries / regions match the current filters.', 'No hay países / regiones que coincidan con los filtros.'))}</p>
       </div></section>
       ${ivfHtml}
-      ${editorialNote(lang, CONTENT)}
       ${ctaBanner(lang)}`;
   }
 
@@ -246,13 +245,6 @@
         <div class="buttons"><a href="${lang === 'zh' ? '/contact' : '/' + lang + '/contact'}" data-link class="btn btn-primary">${esc(L(lang, '免费咨询顾问', 'Ask an advisor', 'Consultar a un asesor'))} ${ARROW}</a></div>
       </div>
     </div></section>`;
-  }
-
-  // 统一编辑署名 + 免责声明（与 app.js / content.js 共用同一文案字段）
-  function editorialNote(lang, CONTENT) {
-    const c = (CONTENT && CONTENT[lang]) || CONTENT && CONTENT.zh || {};
-    const text = (c.common && c.common.editorNotice) || '';
-    return text ? `<div class="container-narrow"><p class="editorial-note">${esc(text)}</p></div>` : '';
   }
 
   /* ---------------- 国家详情页：参考 gsurrogacy 国别页结构，仅用真实数据 ---------------- */
@@ -349,7 +341,7 @@
         ${verified ? `<p class="cd-verified">${esc(L(lang, '最后核实', 'Last verified', 'Última verificación'))} ${esc(verified)}</p>` : ''}
       </div></section>
 
-      <section class="section-sm cd-facts-wrap"><div class="container">
+      <section class="section-sm"><div class="container">
         <div class="cd-keyfacts">${keyFactsHtml}</div>
       </div></section>
 
@@ -394,8 +386,7 @@
         </aside>
       </div>
 
-      <section class="cd-back-wrap"><div class="container"><a href="${esc(back)}" data-link class="cd-back">← ${esc(L(lang, '返回国家列表', 'Back to all countries', 'Volver a todos los países'))}</a></div></section>
-      ${editorialNote(lang, CONTENT)}
+      <section class="section-sm"><div class="container-narrow"><a href="${esc(back)}" data-link class="cd-back">← ${esc(L(lang, '返回国家列表', 'Back to all countries', 'Volver a todos los países'))}</a></div></section>
       ${ctaBanner(lang)}`;
   }
 
