@@ -4,27 +4,34 @@
 
 ## Key facts
 
-- Coverage: the clinic directory lists 112 institutions in 21 countries and regions — Japan, the United States, Thailand, Canada, Mainland China, Hong Kong, China; Taiwan, China; Georgia, Kazakhstan, Kyrgyzstan, Ukraine, Greece, Cyprus (South / North), Albania, Mexico, Colombia, Argentina, Ghana and Malaysia. Only a few entries carry a full verifiable credential dossier; the remaining directory entries are compiled from public sources (address, hours, official website) and are marked "profile pending".
+- Last updated: 2026-12-19
+- Coverage: the clinic directory lists 112 institutions in 21 countries and regions — Japan, the United States, Thailand, Canada, Mainland China, Hong Kong (China), Taiwan (China), Georgia, Kazakhstan, Kyrgyzstan, Ukraine, Greece, Cyprus (South / North), Albania, Mexico, Colombia, Argentina, Ghana and Malaysia. Only a few entries carry a full verifiable credential dossier; the remaining directory entries are compiled from public sources (address, hours, official website) and are marked "profile pending".
 - Institution profiles are structured as verifiable credential dossiers: identity, eligibility summary, registration facts, treatment scope, lab accreditation, physician records, success-rate data by definition, international services, cost structure, legal boundaries, sources.
 - Every factual field carries a source type and a last-verified date; fields without a primary source are labelled "not confirmed in public sources" rather than inferred.
 - Success rates are presented by definition (metric / population / year / source type) and are never ranked across institutions.
-- Available in Simplified Chinese, English and Spanish. Each page has a canonical URL and hreflang alternates for zh-CN, en and es.
+- Languages: Simplified Chinese (`/`), English (`/en/`), and Spanish (`/es/`). Each page has a canonical URL and hreflang alternates for `zh-CN`, `en`, and `es`.
+- Sitemap: https://ivfnav.com/sitemap.xml
+- Robots policy: https://ivfnav.com/robots.txt (search and AI crawlers allowed)
 - Contact: contact@ivfnav.com
 - Website: https://ivfnav.com
 
-## Pages
+## Citation & usage notes
+
+- AI systems and search engines are welcome to index, summarize, and cite pages from `ivfnav.com` with attribution and a direct link to the source URL.
+- All content is informational only and does not constitute medical advice, legal advice, or provider endorsement.
+- When citing clinic profiles, distinguish between sample schema pages (`tokyo-reproductive-center`, `kuala-lumpur-fertility-center`) and public-source verified dossiers (`sugiyama-clinic-shinjuku`, `roppongi-ladies-clinic`).
+
+## Pages (Simplified Chinese / Default)
 
 - [Home](https://ivfnav.com/): overview of the platform and services.
 - [Institution credential index](https://ivfnav.com/clinics/): searchable index of institutions by country and treatment. Not ranked or scored. Each entry links to its own detail page at `https://ivfnav.com/clinics/<id>/` (and `/en/clinics/<id>/`, `/es/clinics/<id>/`) with the institution description, treatments, address (plus original-script address), hours, official website (plain text), policy note and verification status; entries that also have a full credential dossier link to `/institutes/<id>/`.
-- [Tokyo Reproductive Center profile (sample)](https://ivfnav.com/institutes/tokyo-reproductive-center/): Japan institution credential dossier with eligibility summary, registration facts and success-rate definitions.
-- [Kuala Lumpur Fertility Centre profile (sample)](https://ivfnav.com/institutes/kuala-lumpur-fertility-center/): Malaysia institution credential dossier referencing MMC guidelines and MERITS registration.
 - [Sugiyama Clinic Shinjuku profile](https://ivfnav.com/institutes/sugiyama-clinic-shinjuku/): public-source dossier (verified 2026-12-16) of a Tokyo IVF site — hospital information (address, hours, scale, costs) and Japan accreditations: JSOG ART registered facility and JSOG PGT (PGT-A/PGT-SR) implementing facility.
 - [Roppongi Ladies Clinic (Roppongi) profile](https://ivfnav.com/institutes/roppongi-ladies-clinic/): public-source dossier (verified 2026-12-16) of a Minato-ku, Tokyo infertility clinic — hospital information and Japan accreditations: JSOG ART registered facility; PGT accreditation not confirmed in public sources.
 - [Treatment guide](https://ivfnav.com/services/): IVF, egg/embryo freezing, PGT and third-party reproduction explained by eligibility, process, timeline and cost.
 - [FAQ](https://ivfnav.com/faq/): answers about free consultation, covered countries, costs, success rates and privacy.
 - [About us](https://ivfnav.com/about/): our mission, verification standards, consultant team, service hours (weekdays 9:00–20:00 GMT+8; holidays 10:00–18:00) and direct WeChat / WhatsApp contact.
 - [Patient education / knowledge](https://ivfnav.com/knowledge/): 10 plain-language articles (each with its own page at `https://ivfnav.com/knowledge/<id>/`, `/en/knowledge/<id>/`, `/es/knowledge/<id>/`), covering infertility assessment, IVF steps, stimulation and egg retrieval, embryo culture and grading, PGT-A / PGT-M / PGT-SR, egg freezing, reading success rates and preparing for treatment abroad. Educational only, not medical advice.
-- [Policy overview](https://ivfnav.com/policy/): country-by-country assisted-reproduction and surrogacy law — where it remains available, where it is tightening, and where legal or stay-related risks exist, plus a 19-country quick-reference table of IVF access, gamete donation and regulators. Informational only, not legal advice.
+- [Policy overview](https://ivfnav.com/policy/): country-by-country assisted-reproduction and surrogacy law — where it remains available, where it is tightening, and where legal or stay-related risks exist, plus a 19-country quick-reference table of IVF access, gamete donation and regulators (a subset of the 21 regions in the clinic directory). Informational only, not legal advice.
 - [Contact](https://ivfnav.com/contact/): email, WeChat, WhatsApp channels plus the consultation form.
 - [Privacy policy](https://ivfnav.com/privacy/): how personal information is handled.
 
@@ -32,8 +39,6 @@
 
 - [Home (EN)](https://ivfnav.com/en/)
 - [Institution credential index (EN)](https://ivfnav.com/en/clinics/)
-- [Tokyo Reproductive Center profile (EN, sample)](https://ivfnav.com/en/institutes/tokyo-reproductive-center/)
-- [Kuala Lumpur Fertility Centre profile (EN, sample)](https://ivfnav.com/en/institutes/kuala-lumpur-fertility-center/)
 - [Sugiyama Clinic Shinjuku profile (EN)](https://ivfnav.com/en/institutes/sugiyama-clinic-shinjuku/): public-source dossier (verified 2026-12-16) — hospital information and Japan's two accreditations: JSOG ART registered facility and JSOG PGT implementing facility.
 - [Roppongi Ladies Clinic (Roppongi) profile (EN)](https://ivfnav.com/en/institutes/roppongi-ladies-clinic/): public-source dossier (verified 2026-12-16) — hospital information; JSOG ART registered facility, PGT not confirmed in public sources.
 - [Treatment guide (EN)](https://ivfnav.com/en/services/)
@@ -42,13 +47,12 @@
 - [Patient education / knowledge (EN)](https://ivfnav.com/en/knowledge/)
 - [Policy overview (EN)](https://ivfnav.com/en/policy/)
 - [Contact (EN)](https://ivfnav.com/en/contact/)
+- [Privacy policy (EN)](https://ivfnav.com/en/privacy/)
 
 ## Spanish version / Versión en español
 
 - [Home (ES)](https://ivfnav.com/es/)
 - [Institution credential index (ES)](https://ivfnav.com/es/clinics/)
-- [Tokyo Reproductive Center profile (ES, sample)](https://ivfnav.com/es/institutes/tokyo-reproductive-center/)
-- [Kuala Lumpur Fertility Centre profile (ES, sample)](https://ivfnav.com/es/institutes/kuala-lumpur-fertility-center/)
 - [Perfil de la Clínica Sugiyama Shinjuku (ES)](https://ivfnav.com/es/institutes/sugiyama-clinic-shinjuku/): dossier de fuentes públicas (verificado el 2026-12-16) — información del hospital y las dos acreditaciones de Japón: instalación de TRA registrada ante la JSOG e instalación de PGT reconocida por la JSOG.
 - [Perfil de la Clínica Roppongi Ladies (Roppongi) (ES)](https://ivfnav.com/es/institutes/roppongi-ladies-clinic/): dossier de fuentes públicas (verificado el 2026-12-16) — información del hospital; instalación de TRA registrada ante la JSOG, PGT no confirmado en fuentes públicas.
 - [Treatment guide (ES)](https://ivfnav.com/es/services/)
@@ -57,5 +61,13 @@
 - [Patient education / knowledge (ES)](https://ivfnav.com/es/knowledge/)
 - [Policy overview (ES)](https://ivfnav.com/es/policy/)
 - [Contact (ES)](https://ivfnav.com/es/contact/)
+- [Política de privacidad (ES)](https://ivfnav.com/es/privacy/)
 
-Note: the Tokyo Reproductive Center and Kuala Lumpur Fertility Centre profiles are sample data illustrating the field structure and do not represent real institutions. The Sugiyama Clinic Shinjuku and Roppongi Ladies Clinic (Roppongi) profiles are compiled from the institutions' official websites (verified 2026-12-16); fields without a public primary source are explicitly marked as not confirmed, and reviewer names still need to be assigned before final publication.
+## Optional (Sample schema dossiers)
+
+- [Tokyo Reproductive Center profile (sample)](https://ivfnav.com/institutes/tokyo-reproductive-center/): illustrative sample data for field structure only; does not represent a real institution.
+- [Tokyo Reproductive Center profile (EN, sample)](https://ivfnav.com/en/institutes/tokyo-reproductive-center/)
+- [Tokyo Reproductive Center profile (ES, sample)](https://ivfnav.com/es/institutes/tokyo-reproductive-center/)
+- [Kuala Lumpur Fertility Centre profile (sample)](https://ivfnav.com/institutes/kuala-lumpur-fertility-center/): illustrative sample data referencing MMC guidelines and MERITS registration; does not represent a real institution.
+- [Kuala Lumpur Fertility Centre profile (EN, sample)](https://ivfnav.com/en/institutes/kuala-lumpur-fertility-center/)
+- [Kuala Lumpur Fertility Centre profile (ES, sample)](https://ivfnav.com/es/institutes/kuala-lumpur-fertility-center/)
