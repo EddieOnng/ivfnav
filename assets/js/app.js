@@ -380,6 +380,23 @@
       : L('政策提示：该国家 / 地区的代孕政策正在收紧或关停，详见', 'Policy note: surrogacy rules in this country / region are tightening or winding down — see the ', 'Aviso: las normas de gestación subrogada en este país / región se están endureciendo o cerrando; consulta la ');
   }
 
+  /* 合规前提与风险提示（ivf_2026_12.md，截至 2026-12）。返回 { level, text } 或 null。 */
+  function complianceFor(x) {
+    if (!x || !x.compliance || !x.complianceLevel) return null;
+    return { level: x.complianceLevel, text: x.compliance };
+  }
+  const compLevelLabel = {
+    risk: () => L('重大合规预警', 'Major compliance alert', 'Alerta de cumplimiento importante'),
+    warn: () => L('合规限制提示', 'Compliance restriction', 'Restricción de cumplimiento'),
+    info: () => L('合规核验提示', 'Compliance check', 'Verificación de cumplimiento')
+  };
+  function complianceChip(x) {
+    const cp = complianceFor(x);
+    if (!cp || cp.level === 'info') return '';
+    const lab = (compLevelLabel[cp.level] || compLevelLabel.info)();
+    return `<span class="clinic-chip clinic-chip-${cp.level}">${esc(lab)}</span>`;
+  }
+
   const serviceTag = (sv) => `<span class="tag" style="border-color:var(--sage);color:var(--green)">${esc(sv)}</span>`;
 
   function renderClinicCards() {
@@ -405,8 +422,9 @@
             ${x.nameLocal ? `<p class="clinic-local">${esc(x.nameLocal)}</p>` : ''}
           </div>
         </div>
-        <div class="clinic-location">${icon('pin', 'ico-sm')}${esc(x.city)} · ${esc(x.country)}${policyChip(policyHintFor(x.country))}</div>
+        <div class="clinic-location">${icon('pin', 'ico-sm')}${esc(x.city)} · ${esc(x.country)}${policyChip(policyHintFor(x.country))}${complianceChip(x)}</div>
         <p class="clinic-desc">${esc(x.desc)}</p>
+        ${complianceFor(x) ? `<p class="clinic-compact-comp clinic-comp-${complianceFor(x).level}"><strong>${esc((compLevelLabel[complianceFor(x).level] || compLevelLabel.info)())}：</strong>${esc(complianceFor(x).text)}</p>` : ''}
         <div class="clinic-card-foot">
           <div class="clinic-services-min">${shown.map(serviceTag).join('')}${rest > 0 ? `<span class="tag tag-more">+${rest}</span>` : ''}</div>
           <span class="clinic-more">${L('查看详情', 'View details', 'Ver detalles')} ${icon('arrow', 'ico-sm')}</span>
@@ -431,7 +449,7 @@
     const prof = iid ? profileFor(iid) : null;
     const tone = policyHintFor(x.country);
     const peers = CLINICS[state.lang].filter(y => y.country === x.country && y.id !== x.id).slice(0, 6);
-    const hasContact = !!(x.address || x.hours || x.website);
+    const hasContact = !!(x.address || x.hours || x.website || x.phone);
     return `
     <section class="clinic-hero"><div class="container">
       <nav class="crumb">
@@ -443,7 +461,7 @@
         <div>
           <h1>${esc(x.name)}</h1>
           ${x.nameLocal ? `<p class="clinic-local clinic-local-lg">${esc(x.nameLocal)}</p>` : ''}
-          <div class="clinic-location">${icon('pin', 'ico-sm')}${esc(x.city)} · ${esc(x.country)}${policyChip(tone)}</div>
+          <div class="clinic-location">${icon('pin', 'ico-sm')}${esc(x.city)} · ${esc(x.country)}${policyChip(tone)}${complianceChip(x)}</div>
         </div>
       </div>
       <div class="clinic-hero-actions">
@@ -459,6 +477,12 @@
           <p>${esc(x.desc)}</p>
         </section>
 
+        ${complianceFor(x) ? `<section class="detail-block clinic-compliance-block clinic-comp-${complianceFor(x).level}">
+          <h2>${L('合规前提与风险提示', 'Compliance prerequisites & risk notice', 'Requisitos de cumplimiento y aviso de riesgo')} <span class="cc-badge cc-badge-${complianceFor(x).level}">${esc((compLevelLabel[complianceFor(x).level] || compLevelLabel.info)())}</span></h2>
+          <p class="clinic-comp-full">${esc(complianceFor(x).text)}</p>
+          <p class="clinic-comp-meta">${L('本提示依据 IVFNAV 编辑团队整理的截至 2026 年 12 月各国法规动态；政策处于调整中，具体适用请以各国政府最新公布及当地执业律师意见为准。', 'This notice is based on IVFNAV editorial team’s compilation of legal developments up to December 2026; policies change — verify with the latest official publications and local legal counsel.', 'Este aviso se basa en la recopilación del equipo editorial de IVFNAV sobre la evolución legal hasta diciembre de 2026; las políticas cambian: verifica con las publicaciones oficiales más recientes y con asesoría jurídica local.')}</p>
+        </section>` : ''}
+
         <section class="detail-block">
           <h2>${L('服务项目', 'Treatments and services', 'Tratamientos y servicios')}</h2>
           <div class="clinic-services-min">${x.services.map(serviceTag).join('')}</div>
@@ -468,12 +492,13 @@
           <h2>${L('联系与就诊信息', 'Contact and visiting information', 'Contacto y visita')}</h2>
           ${hasContact ? `<dl class="clinic-meta clinic-meta-lg">
             ${x.address ? `<div><dt>${L('地址', 'Address', 'Dirección')}</dt><dd>${esc(x.address)}${x.addressLocal && normAddr(x.addressLocal) !== normAddr(x.address) ? `<span class="clinic-addr-local"><em>${L('原文', 'Original', 'Original')}</em>${esc(x.addressLocal)}</span>` : ''}</dd></div>` : ''}
+            ${x.phone ? `<div><dt>${L('联系方式', 'Contact', 'Contacto')}</dt><dd>${esc(x.phone)}</dd></div>` : ''}
             ${x.hours ? `<div><dt>${L('营业时间', 'Hours', 'Horario')}</dt><dd>${esc(x.hours)}</dd></div>` : ''}
             ${x.website ? `<div><dt>${L('官网', 'Website', 'Web')}</dt><dd class="clinic-site-text">${esc(x.website)}</dd></div>` : ''}
           </dl>` : `<p class="detail-note">${L('地址、营业时间与官网未在公开来源中确认，请以机构官方信息为准。', 'Address, hours and website were not confirmed in public sources — please check the institution’s official information.', 'La dirección, el horario y el sitio web no se pudieron confirmar en fuentes públicas; consulta la información oficial de la institución.')}</p>`}
         </section>
 
-        ${tone ? `<section class="detail-block">
+        ${(tone && !complianceFor(x)) ? `<section class="detail-block">
           <h2>${L('政策提示', 'Policy note', 'Aviso legal')}</h2>
           <p class="clinic-policy-hint clinic-policy-${tone}">${policyHintText(tone)}<a href="/policy" data-link>${L('各国最新政策', 'latest policies by country', 'últimas políticas por país')}</a></p>
         </section>` : ''}

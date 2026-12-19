@@ -1060,3 +1060,93 @@ p { color: var(--muted); }
 .cd-overview-list li { font-size: .88rem; line-height: 1.7; color: var(--text); padding-left: 16px; position: relative; }
 .cd-overview-list li::before { content: ''; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 .cd-overview-list strong { color: var(--ink); }
+
+/* ---- 法规原文与官方原文链接 ---- */
+.cd-law-name { font-size: .9rem; line-height: 1.75; color: var(--text); margin-bottom: 12px; }
+.cd-law-k { color: var(--muted); font-weight: 600; }
+.cd-law-name strong { color: var(--ink); font-weight: 600; }
+.cd-law-links { font-size: .9rem; line-height: 1.75; margin-bottom: 14px; }
+.cd-law-links .cd-sources-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.cd-law-body { border-left: 3px solid var(--sage); background: var(--cream, #f7f5ef); padding: 14px 18px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.cd-law-body p { font-size: .86rem; line-height: 1.85; color: var(--text); margin: 0 0 12px; }
+.cd-law-body p:last-child { margin-bottom: 0; }
+
+/* ---- 诊所合规前提与风险提示（ivf_2026_12.md，截至 2026-12） ---- */
+
+.clinic-chip-risk { border-color: #b4453d; background: #f9ecea; color: #8c2f28; }
+
+.clinic-chip-warn { border-color: #c8892f; background: #fbf1de; color: #8a5a11; }
+
+.clinic-compact-comp { margin: 10px 0 0; font-size: .75rem; line-height: 1.65; color: var(--muted); padding: 8px 11px; border-left: 3px solid var(--gold); background: var(--gold-light); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+
+.clinic-compact-comp strong { color: var(--ink); }
+
+.clinic-compact-comp.clinic-comp-risk { border-left-color: #b4453d; background: #f9ecea; }
+
+.clinic-compact-comp.clinic-comp-warn { border-left-color: #c8892f; background: #fbf1de; }
+
+.clinic-compact-comp.clinic-comp-info { border-left-color: var(--sage); }
+
+.clinic-compliance-block.clinic-comp-risk { border-left: 4px solid #b4453d; background: #fffafa; }
+
+.clinic-compliance-block.clinic-comp-warn { border-left: 4px solid #c8892f; background: #fffdf8; }
+
+.clinic-compliance-block.clinic-comp-info { border-left: 4px solid var(--sage); }
+
+.clinic-compliance-block h2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.cc-badge { font-size: .66rem; font-weight: 600; letter-spacing: .02em; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--gold); background: var(--gold-light); color: var(--ink); }
+
+.cc-badge-risk { border-color: #b4453d; background: #f9ecea; color: #8c2f28; }
+
+.cc-badge-warn { border-color: #c8892f; background: #fbf1de; color: #8a5a11; }
+
+.cc-badge-info { border-color: var(--sage); background: var(--cream, #f7f5ef); color: var(--green); }
+
+.clinic-comp-full { font-size: .92rem; line-height: 1.85; color: var(--text); margin: 0 0 12px; }
+
+.clinic-comp-meta { font-size: .76rem; line-height: 1.7; color: var(--muted); margin: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+
+/* 国家详情页：压缩各内容区块之间的垂直距离 */
+.cd-hero + .section-sm { padding: 28px 0; }
+
+.cd-layout { padding-top: 0; }
+
+.cd-layout .section { padding: 20px 0; }
+
+.cd-layout .section:first-child { padding-top: 4px; }
+
+.cd-layout .cd-block h2 { margin-bottom: 12px; }
+
+.cd-layout .cd-block-sub { margin: -6px 0 14px; }
+
+.cd-layout .cd-disclaimer { margin-top: 12px; padding-top: 10px; }
+
+.cd-layout .cd-item { padding-bottom: 20px; }
+
+.cd-layout .pf-head { margin-bottom: 18px; }
+
+.cd-layout .pf-badge { margin-bottom: 10px; }
+
+.cd-layout .pf-head h2 { margin-bottom: 10px; }
+
+.cd-layout .pf-body { padding: 22px 26px; gap: 16px; }
+
+.cd-layout .pf-sources { margin-top: 18px; padding: 18px 22px; }
+
+.cd-layout .pf-note { margin-top: 12px; }
+
+.cd-layout .cd-law-name { margin-bottom: 10px; }
+
+.cd-layout .cd-law-links { margin-bottom: 10px; }
+
+.cd-layout .cd-law-body { padding: 12px 16px; }
+
+.cd-layout .cd-sources { margin-top: 10px; }
+
+@media (max-width: 980px) {
+  .cd-layout .section { padding: 16px 0; }
+  .cd-layout .pf-body { padding: 18px 20px; }
+}
+
+

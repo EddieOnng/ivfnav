@@ -39,6 +39,27 @@
     return `<ul>${items}</ul>`;
   }
 
+  /* 法规原文与官方原文链接（policy-lawtexts.js） */
+  function PLT() { return global.PolicyLawTexts || (typeof window !== 'undefined' && window.PolicyLawTexts) || null; }
+  function lawTextSection(lang, slug) {
+    const plt = PLT();
+    const d = plt ? plt.forSlug(slug) : null;
+    if (!d) return '';
+    const lab = (k) => plt.label(lang, k);
+    const law = d.law[lang] || d.law.zh;
+    const texts = d.texts[lang] || d.texts.zh || [];
+    const paras = texts.map(t => `<p>${esc(t)}</p>`).join('');
+    const urls = (d.urls || []).map(u => `<a class="src-link" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer">${esc(u.label)} ${EXT}</a>`).join('');
+    return `
+      <section class="section" id="cd-lawtext"><div class="cd-block">
+        <h2>${esc(lab('title'))}</h2>
+        <div class="cd-law-name"><span class="cd-law-k">${esc(lab('law'))}：</span><strong>${esc(law)}</strong></div>
+        ${urls ? `<div class="cd-law-links"><span class="cd-law-k">${esc(lab('official'))}：</span><div class="cd-sources-links">${urls}</div></div>` : ''}
+        <div class="cd-law-body">${paras}</div>
+        <p class="cd-disclaimer">${esc(lab('note'))}</p>
+      </div></section>`;
+  }
+
   /* 格鲁吉亚一手报道：把知识库文章正文内嵌进详情页（不再是单独跳转） */
   function embeddedArticle(lang, CONTENT, slug) {
     if (slug !== 'georgia') return '';
@@ -282,6 +303,7 @@
       { id: 'cd-timeline', label: L(lang, '法规时间线', 'Legal timeline', 'Cronología legal') },
       ...(item.focus ? [{ id: 'cd-focus', label: L(lang, '专题解读', 'In-depth', 'Análisis') }] : []),
       ...(slug === 'georgia' ? [{ id: 'cd-report', label: L(lang, '一手报道', 'First-hand report', 'Reportaje') }] : []),
+      ...(PLT() && PLT().forSlug(slug) ? [{ id: 'cd-lawtext', label: PLT().label(lang, 'title') }] : []),
       { id: 'cd-sources', label: L(lang, '官方来源', 'Official sources', 'Fuentes oficiales') }
     ];
 
@@ -366,6 +388,7 @@
 
           ${focusHtml}
           ${embeddedArticle(lang, CONTENT, slug)}
+          ${lawTextSection(lang, slug)}
 
           <section class="section" id="cd-sources"><div class="cd-block">
             <h2>${esc(L(lang, '官方来源', 'Official sources', 'Fuentes oficiales'))}</h2>
